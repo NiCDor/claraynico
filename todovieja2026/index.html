@@ -91,7 +91,7 @@
   dialog{border:0;padding:0;background:transparent;max-width:min(640px,92vw);width:100%}
   dialog::backdrop{background:#10203099;backdrop-filter:blur(1px)}
   .dlg{padding:26px 28px 22px;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
-  .dlg h3{margin:0 0 14px;font-family:"Press Start 2P",monospace;font-size:clamp(14px,1.8vw,20px);font-weight:400;color:var(--purple)}
+  .dlg h3{margin:0 0 14px;padding-right:28px;font-family:"Press Start 2P",monospace;font-size:clamp(14px,1.8vw,20px);font-weight:400;color:var(--purple)}
   .dlg p{margin:.4em 0}
   .dlg ul{margin:.3em 0;padding-left:0;list-style:none}
   .dlg li{margin:.45em 0;padding-left:1.4em;position:relative}
@@ -173,7 +173,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia</button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.9</div>
+  <div class="ver" id="ver">v1.10</div>
 </div>
 
 <!-- ============ dialogs ============ -->
@@ -225,7 +225,9 @@
 <dialog id="d-rsvp"><div class="pixbox dlg">
   <button class="close" aria-label="Cerrar">X</button>
   <h3>&gt; CONFIRMA ASISTENCIA</h3>
-  <p>¿Te unes a la partida? Escríbenos a Clara o a Nico y te apuntamos al equipo.</p>
+  <p>¿Te unes a la partida?</p>
+  <p class="big">Contacta con Clara y Nico</p>
+  <p>y te apuntamos al equipo.</p>
   <p>Y recuerda: <b>sólo hielo</b>.</p>
 </div></dialog>
 
