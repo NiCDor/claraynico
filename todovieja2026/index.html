@@ -38,7 +38,7 @@
   /* ---------- title ---------- */
   .left{grid-column:1;padding-top:clamp(20px,5vh,60px)}
   h1{margin:0;font-family:"Press Start 2P",monospace;line-height:1.05;font-weight:400;
-     font-size:clamp(34px,6.4vw,118px);letter-spacing:.02em;
+     font-size:clamp(34px,4.5vw,96px);letter-spacing:.02em;
      background:
        repeating-linear-gradient(90deg,transparent 0 .17em,var(--yellow) .17em .2em),
        repeating-linear-gradient(0deg,transparent 0 .17em,var(--yellow) .17em .2em),
@@ -46,7 +46,7 @@
      -webkit-background-clip:text;background-clip:text;color:transparent;
      filter:drop-shadow(.04em 0 0 var(--yellow)) drop-shadow(-.04em 0 0 var(--yellow)) drop-shadow(0 .04em 0 var(--yellow)) drop-shadow(0 -.04em 0 var(--yellow)) drop-shadow(.05em .05em 0 #c25400)}
   h1 .yr{display:block}
-  .sub{font-family:"Press Start 2P",monospace;font-size:clamp(14px,2.1vw,38px);margin:.9em 0 0;line-height:1.3}
+  .sub{font-family:"Press Start 2P",monospace;font-size:clamp(14px,1.65vw,32px);margin:.9em 0 0;line-height:1.3}
   .sub.a{color:var(--purple);text-shadow:2px 2px 0 #fff8,-1px -1px 0 #fff8}
   .sub.b{color:var(--red);text-shadow:2px 2px 0 #fff9,-1px -1px 0 #fff9;margin-top:.6em}
 
@@ -138,6 +138,7 @@
     .inv{padding:22px 16px 16px}
     .sub{font-size:13px}
     .burst.wow{display:none}
+    .bubble.rsvp{font-size:20px;padding:8px 14px 10px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -491,11 +492,24 @@ document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",(
 document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close()});d.querySelector(".close").addEventListener("click",()=>d.close())});
 document.getElementById("rsvp").addEventListener("click",()=>{if(CONFIG.rsvpUrl)window.open(CONFIG.rsvpUrl,"_blank","noopener");else openDlg("d-rsvp")});
 
+const FS={
+  dog:{pal:{"g": "#4d4d52", "G": "#5e5e64", "h": "#3a3a3e", "D": "#2e2e32", "k": "#0e0e10", "t": "#ee7080"},rows:["...ggggg............", "..gggggggD..........", ".ggggkgggDD.........", "gggggggggDD.......g.", "ggggggggggDD.....gg.", "tgggggggggD......g..", "t..ggggggggg....gg..", "....gggggggggggggg..", "....ggggggggggggggg.", "....ggggggggggggggg.", "....hggggggggggggg..", "....gg.hh....gg.hh..", "....gg.hh....gg.hh..", "....gg.hh....gg.hh..", "...ggg.hhh..ggg.hhh."]},
+  capy:{pal:{"o": "#3e1e10", "b": "#d08a4e", "l": "#e0a066", "s": "#a8643a", "k": "#1e120a", "n": "#4a2414"},rows:["..oo.....oo....", ".obboooooobo...", ".obbbbbbbbbo...", ".obbbbbbbbbo...", ".obkbsssbkbo...", ".obbbsssbbbo...", ".obbsssssbbo...", ".obbsnnnsbbo...", ".obbssnssbbo...", ".obbbsssbbbbo..", ".obbbbbbbbbbbo.", "obbbbbbbbbbbbbo", "obbbbbbbbbsbbbo", "obbbbbbbbbbsbbo", "obbbbbbbbbbsbbo", "obbobbbobbbbbo.", ".oo.ooo.ooooo.."]},
+  capyO:{pal:{"o": "#3e1e10", "b": "#d08a4e", "l": "#e0a066", "s": "#a8643a", "k": "#1e120a", "n": "#4a2414", "f": "#ff8a1f", "F": "#ffb24a", "x": "#3f9a3a"},rows:["......x.x.......", "......xfx.......", "..oo.fFfff......", ".obboffffoo.....", ".obbbbbbbbbo....", ".obbbbbbbbbo....", ".olbbbbbbbbbo...", ".ollkbbbbbbbbo..", ".olllbbbbbsssbo.", ".onllbbbbbsbbbo.", "obllbbbbbbsbbbbo", "obbbbbbbbsbbbbbo", "obbbbbbbbbbbbbbo", "obbbbbbbbbbsssbo", "obbbbbbbbbsbbbbo", "obbbbbbbbbsbbbbo", "obbobbbbbbbsbbo.", ".oo.ooooooooooo."]},
+  shroom:{pal:{"o": "#2a1414", "r": "#e0303a", "R": "#b01f2a", "w": "#ffffff", "q": "#f6d9c8", "Q": "#d9b4a0"},rows:["....ooooo....", "..oorrrrroo..", ".orrwwrrwwro.", ".orrwwrrwwro.", "orrrrrrrrrrro", "owwrrwwwrrwwo", "owwrrwwwrrwwo", "oRrrrrrrrrrRo", ".ooooooooooo.", "..oqoqqqoqo..", "..oqqqqqqQo..", "...ooooooo..."]},
+  gshroom:{pal:{"o": "#5a3a08", "y": "#f6cc3a", "Y": "#d8a020", "r": "#e8862a", "w": "#f4f4f4", "W": "#c8c8c8"},rows:[".....oooooo.....", "...ooyyyyyyoo...", ".ooyyyyrryyyyoo.", "oyyyrryyyyyrryyo", "oYYYYYYYYYYYYYYo", ".oooooooooooooo.", ".....owwwwo.....", ".....owwwWo.....", ".....oooooo....."]},
+  chick:{pal:{"o": "#2a120a", "b": "#b8653a", "B": "#8e4626", "l": "#d48250", "r": "#e02a2a", "y": "#ff9a1a", "k": "#1b1b22", "s": "#7a3a1e"},rows:[".........orrro.....", "........orrrrro....", "........obbbbbo....", ".......obbbbkbbo...", ".......obbbbbbbyyy.", "oo.....obbbbbbbyo..", "olo...obbbbbbbbro..", "ollo.obbbbbbbbbbo..", "olllobbbbbbbbbbbbo.", "obllbbbbbbbbbbbbbo.", "obblbBBBBBbbbbbbbo.", ".obbBBlBlBBbbbbbo..", ".obbBlBlBBbbbbbbo..", "..obbBBBBbbbbbbo...", "...oobbbbbbbbbo....", ".....ooosssooo.....", "......yy...yy......"]},
+  nico:{pal:{"o": "#1b1b22", "h": "#2a2630", "H": "#3e3846", "s": "#fbd3b0", "k": "#1b1b22", "p": "#f4a0a8", "w": "#ffffff", "W": "#d8dce6", "r": "#e02a2a", "u": "#2f4fa8", "U": "#243e86", "b": "#8a5a32"},rows:["....oooooo......", "..oohhhhhhoo....", ".ohhhHhhhhhho...", "ohhhHhhhhhhhho..", "ohhhhhhhhhhhho..", "ohhshhhhhhshho..", "shssssssssssho..", "osskssssssksss..", "osskssssssksso..", "ospsssssssspso..", ".osssssssssso...", "..oossssssoob...", "...owrrwrrwo.b..", "..owwwrrrwwwo.b.", ".owwwrwrwrwwo.b.", ".oswrwwwwwrso.b.", ".oswwwwwwwwso.b.", ".ooWwwwwwwWo.b..", "..ouuuuuuuuob...", "..ouuuuuuuuo....", "..ouuuuoouuuo...", "..ouuuo.ouuuo...", "...osso..osso...", "...owwo..owwo...", "...oooo..oooo..."]},
+  clara:{pal:{"o": "#2a1418", "f": "#ef7a3a", "F": "#ff9a5a", "H": "#8a3a5a", "s": "#fbd3b0", "k": "#1b1b22", "p": "#6a2c4a", "P": "#4e1e36", "c": "#b06090"},rows:["............ooo....", "...........oFFFo...", "....ooooo.oFFFFo...", "...oFFFFFofFFFfo...", "..oFFffffffffffo...", ".oFfffffffffffffo..", ".offfoooofffffffo..", ".ofoossssoofffHfo..", ".oosssssssofffHHo..", ".osskssskssoffHHo..", ".osskssskssoffHHo..", ".ossssssssssoffHo..", "..osssssssssofHo...", "...ooossssoooHHo...", "...oPpcsscpPPo.....", "..oPppccccppPPo....", "..oPpppcppppPPo....", "..osppppppppPso....", "...oPPPPPPPPPo.....", "...ooooooooooo.....", "....oss...sso......", "....ooo...ooo......"]},
+  cryst:{pal:{"o": "#1d4e7a", "l": "#effeff", "c": "#a6e8ff", "d": "#55aee4"},rows:[".......oo......", "......ollo.....", ".....ollcco....", ".....olccco....", "....ollccddo...", "....olcccddo...", "....olcccddo...", "....olcccddo...", ".o..olccdddo.o.", "olo.olccdddoolo", "ollooolccddolco", "olcdoolccddolco", "olcddolccddocdo", "olcddolccddocdo", "oocddolccddoddo", ".ooooooooooooo."]},
+};
+function fsprite(n){const{pal,rows}=FS[n];const w=Math.max(...rows.map(r=>r.length)),h=rows.length;const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");
+  rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const col=pal[r[x]];if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}});return c}
 /* =====================================================================
    SCENE
    ===================================================================== */
-const SP={capy:mkCapy(false),capyO:mkCapy(true),dog:mkDog(),nico:mkNico(),clara:mkClara(),chick:mkChick(),
-  shroom:mkShroom(CAPR),gshroom:mkShroom(GOLD),log:mkLog(),fy:mkFlower(YELP),fp:mkFlower(PINKP)};
+const SP={capy:fsprite("capy"),capyO:fsprite("capyO"),dog:fsprite("dog"),nico:fsprite("nico"),clara:fsprite("clara"),chick:fsprite("chick"),
+  shroom:fsprite("shroom"),gshroom:fsprite("gshroom"),cryst:fsprite("cryst"),log:mkLog(),fy:mkFlower(YELP),fp:mkFlower(PINKP)};
 const cv=document.getElementById("scene"),ctx=cv.getContext("2d"),stage=document.getElementById("stage");
 let P=4,W=0,H=0,sky,terrain,L={};
 function layer(){const c=document.createElement("canvas");c.width=W;c.height=H;return c}
@@ -570,9 +584,9 @@ function blobs(r,M,x0,x1,y0,y1,clip,R,k=1){
 function build(){
   const rect=stage.getBoundingClientRect();
   const vw=rect.width,vh=Math.max(rect.height,innerHeight);
-  P=Math.max(2,Math.round(Math.min(innerHeight/220,vw/195)));
+  const narrow=vw<=820;P=narrow?Math.max(2,Math.round(vw/130)):Math.max(3,Math.round(Math.min(innerHeight/150,vw/260)));
   W=Math.ceil(vw/P);H=Math.ceil(vh/P);cv.width=W;cv.height=H;
-  const narrow=vw<=820,R=rng(42),k=narrow?0.6:1;
+  const R=rng(42),k=(narrow?0.6:1)*W/384;
 
   /* sky */
   sky=layer();const s=sky.getContext("2d");
@@ -586,7 +600,7 @@ function build(){
   const plateauR=Math.round(W*(narrow?0.56:0.445));
   const pillarX=Math.round(W*(narrow?0.80:0.70)),pillarW=narrow?24:Math.round(W*0.085);
   const pillarY=narrow?groundY-30:Math.round(H*0.745);
-  const canopyY=Math.round(H*0.55);
+  const canopyY=Math.round(H*0.46);
   L={groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow};
 
   terrain=layer();const g=terrain.getContext("2d");
@@ -603,8 +617,10 @@ function build(){
   blobs(r,ROCKP,-6,plateauR*0.9,groundY+3,H+8,(x,y)=>y>=groundY,R,0.6*k);
   /* rock tree on the right (under the inventory) */
   if(!narrow){
-    const left=y=>{const t=(y-canopyY)/(groundY-canopyY);const u=Math.max(0,Math.min(1,(t-0.1)/0.35)),sm=u*u*(3-2*u);return W*(0.62+0.16*sm-(t>0.78?(t-0.78)*0.5:0))+Math.sin(y*0.4)*1.5};
-    const tm=(x,y)=>y>=canopyY+Math.round(Math.max(0,(W*0.66-x))*0.25)&&y<=groundY&&x>=left(y);
+    const left=y=>{const t=(y-canopyY)/(groundY-canopyY);const u=Math.max(0,Math.min(1,(t-0.05)/0.4)),sm=u*u*(3-2*u);return W*(0.6+0.16*sm-(t>0.8?(t-0.8)*0.4:0))+Math.sin(y*0.4)*1.5};
+    const right=y=>{const t=(y-canopyY)/(groundY-canopyY);const u=Math.max(0,Math.min(1,(t-0.1)/0.4)),sm=u*u*(3-2*u);return W*(1.02-0.12*sm+(t>0.75?(t-0.75)*0.5:0))+Math.sin(y*0.3)*1.5};
+    const tm=(x,y)=>y>=canopyY+Math.round(Math.max(0,(W*0.64-x))*0.25)&&y<=groundY&&x>=left(y)&&x<right(y);
+    const cl=(x,y)=>x>=W*0.85+(y<groundY-9?2:0)&&y>=groundY-11&&y<=groundY;r.put({r:[W*0.84,groundY-12,W,groundY+1]},TREE,"cl",cl);blobs(r,TREE,W*0.84,W+8,groundY-11,groundY+4,cl,R,0.4);
     r.put({r:[W*0.55,canopyY,W,groundY+1]},TREE,"tb",tm);
     blobs(r,TREE,W*0.56,W+10,canopyY,groundY+6,tm,R,1);
     blobs(r,TREEG,W*0.6,W+10,canopyY-2,canopyY+10,tm,R,0.5);
@@ -631,7 +647,7 @@ function build(){
   /* low step bottom-left (golden mushroom) */
   let step=null;if(!narrow){const sw=Math.round(W*0.075),sy=groundY-11;const sm=(x,y)=>x<sw-(y<sy+3?2-(y-sy):0)&&y>=sy&&y<=groundY;r.put({r:[-1,sy,sw,groundY+1]},ROCKP2,"st",sm);blobs(r,ROCKP2,-4,sw,sy,groundY+3,sm,R,0.45);step={sw,sy}}
   /* cave hole */
-  const ch=narrow?24:Math.min(30,Math.round((groundY-plateauY)*0.45)),cx=Math.round(plateauR*(narrow?0.36:0.47)),cw=narrow?16:Math.round(ch*0.78);
+  const ch=narrow?18:Math.min(30,Math.round((groundY-plateauY)*0.5)),cx=Math.round(plateauR*(narrow?0.36:0.47)),cw=narrow?13:Math.round(ch*0.85);
   r.put({e:[cx,groundY+1,cw,ch],ymax:groundY},0);
   // ambient occlusion: darker toward bottom of cliff, around the cave and under grass
   const ao=(x,y)=>{let a=0;if(y>=plateauY&&y<groundY&&x<plateauR+6){a+=((y-plateauY)/(groundY-plateauY))*0.25;if(y<plateauY+5)a+=0.35;else if(y<plateauY+18)a-=0.35*(1-(y-plateauY-5)/13);
@@ -654,17 +670,17 @@ function build(){
   const TEAL=["#0c3c4a","#9af6f2","#5fe0e0","#d8ffff","#2fb8c4","#168a98"];
   [[0.93,6],[0.85,8],[0.74,5]].forEach(([fa,h])=>{const a=Math.PI*fa;shard(g,Math.round(cx+Math.cos(a)*(cw-2)),Math.round(groundY-Math.sin(a)*(ch-2))+4,h,1,0.3,TEAL)});
   crystals(g,cx-cw+4,groundY+1,9,TEAL);
-  crystals(g,cx+cw+7,groundY+1,Math.round(ch*0.85),ICEP);
+  g.drawImage(SP.cryst,cx+cw+1,groundY-SP.cryst.height+1);
 
   /* grass */
   grass(g,0,W,groundY,R);
   grass(g,-1,plateauR+jag(plateauY)+1,plateauY,R);
   grass(g,pillarX-6,pillarX+pillarW+7,pillarY-1,R);
-  if(!narrow){grass(g,Math.round(W*0.64),W+1,canopyY+Math.round(W*0.02*0.25)-1,R);
+  if(!narrow){
     const{lx,lw,ly}=mid;grass(g,lx-1,lx+lw+1,ly-1,R);g.drawImage(SP.fy,lx+4,ly-14);g.drawImage(SP.fy,lx+10,ly-13);}
   /* decoration */
   if(step){grass(g,-1,step.sw+1,step.sy-1,R);g.drawImage(SP.fp,3,step.sy-14);g.drawImage(SP.gshroom,12,step.sy-12)}else{g.drawImage(SP.fp,2,groundY-13);g.drawImage(SP.gshroom,10,groundY-12)}
-  if(!narrow)L.ledge={x:Math.round(W*0.9),y:groundY};
+  if(!narrow){L.ledge={x:Math.round(W*0.89),y:groundY-11};grass(g,Math.round(W*0.85),W+1,groundY-12,R)}
   L.cave={x:cx-cw,y:groundY-ch};
 }
 
@@ -680,18 +696,18 @@ function draw(now){
   ctx.drawImage(terrain,0,0);
   const{groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow}=L;
   const tick=Math.floor(t*2)%2,on=(img,x,yFeet,dy=0)=>ctx.drawImage(img,Math.round(x),Math.round(yFeet-img.height+1+dy));
-  const c1=Math.round(plateauR*(narrow?0.04:0.16)),c2=c1+30;
-  if(!narrow)on(SP.log,c1-12,plateauY+1);
+  const c1=Math.round(plateauR*(narrow?0.03:0.2)),c2=c1+18;
+  if(!narrow)on(SP.log,c1-13,plateauY+1);
   on(SP.capy,c1,plateauY+1);
   on(SP.capyO,c2,plateauY+1,Math.floor(t*1.3)%3===0?1:0);
-  const mStart=c2+34,mCount=narrow?2:3;let mEnd=mStart;
-  for(let i=0;i<mCount;i++){const mx=mStart+i*15;if(mx+14<plateauR-2){on(SP.shroom,mx,plateauY+1);mEnd=mx+14}}
-  L.wow={x:Math.round((mStart+mEnd)/2)+8,y:plateauY-30};
-  on(SP.dog,pillarX+Math.round(pillarW/2)-16,pillarY,Math.floor(t*3)%7===0?-1:0);
+  const mStart=c2+19,mCount=narrow?2:3;let mEnd=mStart;
+  for(let i=0;i<mCount;i++){const mx=mStart+i*15;if(mx+13<plateauR-2){on(SP.shroom,mx,plateauY+1);mEnd=mx+13}}
+  L.wow={x:Math.round((mStart+mEnd)/2)+4,y:plateauY-22};
+  on(SP.dog,pillarX+Math.round(pillarW/2)-10,pillarY,Math.floor(t*3)%7===0?-1:0);
   const chX=Math.round(W*(narrow?0.47:0.545));
   on(SP.nico,chX,groundY+1,tick?0:-1);
-  on(SP.clara,chX+24,groundY+1,tick?-1:0);
-  L.chars={x:chX+24,y:groundY-36};
+  on(SP.clara,chX+15,groundY+1,tick?-1:0);
+  L.chars={x:chX+16,y:groundY-25};
   if(!narrow&&L.ledge)on(SP.chick,L.ledge.x,L.ledge.y,Math.floor(t*1.5)%3===0?1:0);
 }
 
@@ -700,7 +716,7 @@ function place(){
   const{chars,wow:w,cave,narrow}=L;
   rsvp.style.left=Math.round(chars.x*P)+"px";rsvp.style.top=Math.round((chars.y-3)*P-18)+"px";
   wow.style.left=w.x*P+"px";wow.style.top=w.y*P+"px";wow.style.width=(narrow?64:Math.round(P*34))+"px";wow.style.height=(narrow?48:Math.round(P*26))+"px";
-  bang.style.left=Math.round((cave.x-6)*P)+"px";bang.style.top=Math.round((cave.y-8)*P)+"px";bang.style.width=(narrow?48:Math.round(P*22))+"px";bang.style.height=(narrow?40:Math.round(P*18))+"px";
+  bang.style.left=Math.round((cave.x-3)*P)+"px";bang.style.top=Math.round((cave.y-11)*P)+"px";bang.style.width=(narrow?48:Math.round(P*22))+"px";bang.style.height=(narrow?40:Math.round(P*18))+"px";
 }
 function resize(){build();seedClouds();draw(performance.now());place()}
 new ResizeObserver(resize).observe(stage);
