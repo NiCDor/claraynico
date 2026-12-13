@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23e02a2a' d='M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1b1b22; --paper:#efeee6; --orange:#ff8c1a; --yellow:#ffd84a;
@@ -29,8 +29,8 @@
   /* ---------- top bar ---------- */
   .hearts{display:flex;gap:4px;align-items:center}
   .hearts svg{width:30px;height:auto}
-  nav{grid-column:2;justify-self:end;display:flex;gap:clamp(14px,3vw,48px);flex-wrap:wrap;justify-content:flex-end}
-  nav button{all:unset;cursor:pointer;font-family:"VT323",monospace;font-size:clamp(22px,2vw,34px);
+  nav{grid-column:2;justify-self:end;display:flex;gap:clamp(12px,2.4vw,44px);flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap}
+  nav button{all:unset;cursor:pointer;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-size:clamp(18px,1.55vw,30px);
       color:#3a4a55;letter-spacing:1px;padding:2px 4px;position:relative}
   nav button:hover,nav button:focus-visible{color:var(--ink)}
   nav button:hover::before,nav button:focus-visible::before{content:"▶";position:absolute;left:-18px;font-size:.7em;top:.35em;animation:blink .6s steps(1) infinite}
@@ -38,7 +38,7 @@
   /* ---------- title ---------- */
   .left{grid-column:1;padding-top:clamp(20px,5vh,60px)}
   h1{margin:0;font-family:"Press Start 2P",monospace;line-height:1.05;font-weight:400;
-     font-size:clamp(34px,4.5vw,96px);letter-spacing:.02em;
+     font-size:clamp(30px,min(4.5vw,8.6vh),96px);letter-spacing:.02em;
      background:
        repeating-linear-gradient(90deg,transparent 0 .17em,var(--yellow) .17em .2em),
        repeating-linear-gradient(0deg,transparent 0 .17em,var(--yellow) .17em .2em),
@@ -46,7 +46,7 @@
      -webkit-background-clip:text;background-clip:text;color:transparent;
      filter:drop-shadow(.04em 0 0 var(--yellow)) drop-shadow(-.04em 0 0 var(--yellow)) drop-shadow(0 .04em 0 var(--yellow)) drop-shadow(0 -.04em 0 var(--yellow)) drop-shadow(.05em .05em 0 #c25400)}
   h1 .yr{display:block}
-  .sub{font-family:"Press Start 2P",monospace;font-size:clamp(14px,1.65vw,32px);margin:.9em 0 0;line-height:1.3}
+  .sub{font-family:"Press Start 2P",monospace;font-size:clamp(13px,min(1.65vw,3.1vh),32px);margin:.9em 0 0;line-height:1.3}
   .sub.a{color:var(--purple);text-shadow:2px 2px 0 #fff8,-1px -1px 0 #fff8}
   .sub.b{color:var(--red);text-shadow:2px 2px 0 #fff9,-1px -1px 0 #fff9;margin-top:.6em}
 
@@ -60,36 +60,27 @@
     margin:var(--px)}
 
   /* inventory panel */
-  .right{grid-column:2;padding-top:clamp(20px,6vh,70px);position:relative}
-  .inv{padding:28px 26px 22px;text-align:center}
-  .inv h2{margin:0 0 14px;font-weight:400;font-size:clamp(26px,2.4vw,40px);letter-spacing:2px}
+  .right{grid-column:2;padding-top:clamp(26px,6vh,70px);position:relative}
+  .inv{padding:clamp(16px,2.6vh,30px) clamp(18px,2vw,34px) clamp(16px,2.6vh,28px);text-align:center;background:none;box-shadow:none;isolation:isolate;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none}
+  .pxf{position:absolute;z-index:-1;image-rendering:pixelated;pointer-events:none}
+  .inv h2{margin:0 0 clamp(6px,1.4vh,14px);font-weight:400;font-size:clamp(20px,min(2vw,3.8vh),38px);letter-spacing:1px}
   .bag{position:absolute;left:-46px;top:-48px;width:112px;z-index:3;filter:drop-shadow(3px 3px 0 #0003)}
-  .spark{position:absolute;width:28px}
-  .items{display:flex;justify-content:space-around;gap:8px;margin-bottom:12px}
-  .items button{all:unset;cursor:pointer;display:grid;place-items:center;width:clamp(56px,5.6vw,96px);aspect-ratio:1;transition:transform .1s steps(2)}
+  .spark{position:absolute;z-index:2;pointer-events:none}
+  .items{display:flex;justify-content:space-around;gap:8px;margin-bottom:4px}
+  .items button{all:unset;cursor:pointer;display:grid;place-items:center;width:clamp(44px,min(5vw,8.6vh),92px);aspect-ratio:1;transition:transform .1s steps(2)}
   .items button:hover,.items button:focus-visible{transform:translateY(-6px)}
   .items svg{width:100%;height:auto}
-  .tip{min-height:1.2em;font-size:clamp(18px,1.6vw,24px);color:#5a5a66;margin:0 0 8px}
-  .addr{font-size:clamp(24px,2.3vw,38px);margin:6px 0;letter-spacing:1px}
-  .ice{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(26px,2.4vw,40px);margin-top:4px}
+  .tip{min-height:1.2em;font-size:clamp(14px,min(1.2vw,2.2vh),20px);color:#6a6a70;margin:0 0 2px}
+  .addr{font-size:clamp(18px,min(1.85vw,3.5vh),34px);margin:4px 0;letter-spacing:1px}
+  .ice{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,28px);font-size:clamp(18px,min(1.85vw,3.5vh),34px);margin-top:clamp(2px,1vh,10px)}
   .ice svg{width:34px}
 
   /* speech bubbles anchored to the scene */
   .bubble{position:absolute;z-index:3;font-family:"VT323",monospace;transform:translate(-50%,-100%)}
-  .bubble.rsvp{all:unset;position:absolute;z-index:3;transform:translate(-50%,-100%);cursor:pointer;
-      background:#fff;padding:10px 22px 12px;text-align:center;font-family:"VT323",monospace;
-      font-size:clamp(26px,3vw,54px);line-height:1.05;color:var(--ink);padding:14px 34px 16px;
-      box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),8px 8px 0 0 #0003;
+  .bubble.rsvp{all:unset;position:absolute;z-index:3;cursor:pointer;isolation:isolate;
+      text-align:center;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;
+      font-size:clamp(20px,min(2.2vw,4.2vh),44px);line-height:1.15;color:var(--ink);padding:.45em 1.1em .5em;
       animation:bob 1.2s steps(2) infinite}
-  .bubble.rsvp::after{content:"";position:absolute;left:50%;bottom:-20px;width:24px;height:16px;margin-left:-12px;background:
-      linear-gradient(var(--ink),var(--ink)) 0 0/4px 8px no-repeat,
-      linear-gradient(var(--ink),var(--ink)) 20px 0/4px 8px no-repeat,
-      linear-gradient(#fff,#fff) 4px 0/16px 8px no-repeat,
-      linear-gradient(var(--ink),var(--ink)) 4px 8px/4px 4px no-repeat,
-      linear-gradient(var(--ink),var(--ink)) 16px 8px/4px 4px no-repeat,
-      linear-gradient(#fff,#fff) 8px 8px/8px 4px no-repeat,
-      linear-gradient(var(--ink),var(--ink)) 8px 12px/8px 4px no-repeat}
-  .bubble.rsvp:hover,.bubble.rsvp:focus-visible{background:var(--yellow)}
   .burst{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:none}
   .burst svg{display:block}
   .burst span{position:absolute;inset:0;display:grid;place-items:center;font-family:"VT323",monospace;font-size:clamp(20px,2.6vw,46px)}
@@ -120,7 +111,9 @@
   .hearts img.px{width:39px}
   .bag img.px{width:100%}
   .spark img.px{width:100%}
-  .ice img.px{width:46px}
+  .spark.sp1{left:clamp(60px,7vw,140px);top:0;width:calc(var(--u)*11px);transform:translate(-50%,-50%)}
+  .spark.sp2{right:clamp(60px,8vw,160px);bottom:0;width:calc(var(--u)*11px);transform:translate(50%,50%)}
+  .ice img.px{width:clamp(32px,min(3vw,5.6vh),56px)}
   .ver{position:absolute;right:8px;bottom:4px;z-index:4;font-family:"VT323",monospace;font-size:13px;color:#fff;opacity:.55;pointer-events:none;letter-spacing:1px}
   @keyframes blink{50%{opacity:0}}
   @keyframes bob{50%{margin-top:-4px}}
@@ -131,15 +124,17 @@
     :root{--px:3px}
     .ui{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:14px 18px 250px}
     nav{grid-column:1;grid-row:2;justify-self:stretch;justify-content:space-between;gap:6px;margin-top:10px}
-    nav button{font-size:22px}
+    nav{flex-wrap:nowrap;justify-content:space-between;gap:6px}
+    nav button{font-size:16px;letter-spacing:0}
     .hearts{grid-row:1}
     .left{grid-row:3;padding-top:18px}
-    .right{grid-column:1;grid-row:4;padding-top:34px;padding-left:14px;padding-right:4px}
+    .right{grid-column:1;grid-row:4;padding-top:40px;padding-left:14px;padding-right:20px}
     .bag{width:76px;left:-20px;top:-40px}
+    .spark.sp1{left:90px}.spark.sp2{right:60px}
     .inv{padding:22px 16px 16px}
     .sub{font-size:13px}
-    .burst.wow{display:none}
-    .bubble.rsvp{font-size:20px;padding:8px 14px 10px}
+    .bubble.rsvp{font-size:18px}
+    .ice img.px{width:30px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -178,7 +173,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia</button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.0</div>
+  <div class="ver" id="ver">v1.1</div>
 </div>
 
 <!-- ============ dialogs ============ -->
@@ -457,12 +452,45 @@ const ICON={
     dots("#d08050",[[10,23],[12,23],[14,23],[16,23],[18,23],[20,23],[22,23],[24,23],[6,14],[6,17],[6,20],[6,23],[6,26],[6,29]])),
   spark:()=>sprite(9,9,[[{p:[[4.5,0],[5.6,3.4],[9,4.5],[5.6,5.6],[4.5,9],[3.4,5.6],[0,4.5],[3.4,3.4]]},GOLDS,"s"]]),
 };
+function flat(rows,pal){const w=Math.max(...rows.map(r=>r.length)),h=rows.length,c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");
+  rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const col=pal[r[x]];if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}});return c}
+ICON.ball=()=>flat([
+ ".....oooooo.....",
+ "...oorrrrrroo...",
+ "..orwwrrrrrrRo..",
+ ".orwwrrrrrrrrRo.",
+ ".orwrrrrrrrrrRo.",
+ "orrrrrrrrrrrrRRo",
+ "orrrrroooorrrRRo",
+ "ooooooqwwqoooooo",
+ "ooooooqwwqoooooo",
+ "owwwwwooooowwwgo",
+ ".owwwwwwwwwwwggo",
+ ".owwwwwwwwwwwgo.",
+ "..owwwwwwwwwggo.",
+ "...oogggggggoo..",
+ ".....oooooo....."],{o:"#1b1b22",r:"#e8333a",R:"#a8202a",w:"#f6f6f2",g:"#b8b8c4",q:"#d8d8e0"});
+ICON.star=()=>flat([
+ ".....kk.....",
+ ".....kk.....",
+ ".....kk.....",
+ "....kyyk....",
+ "....kyyk....",
+ "kkkkkyykkkkk",
+ "kyyyyyyyyyyk",
+ "kyyyyyyyyyyk",
+ "kkkkkyykkkkk",
+ "....kyyk....",
+ "....kyyk....",
+ ".....kk.....",
+ ".....kk.....",
+ ".....kk....."],{k:"#1c1e1b",y:"#fbed2c"});
 function iconImg(name,cls){const c=ICON[name]();const i=new Image();i.src=c.toDataURL();i.className="px "+(cls||"");i.alt="";return i}
 
 /* ---------- static UI ---------- */
 const hearts=document.getElementById("hearts");for(let i=0;i<3;i++)hearts.appendChild(iconImg("heart"));
 document.getElementById("bag").appendChild(iconImg("bag"));
-document.querySelectorAll(".ice .ico").forEach(e=>e.appendChild(iconImg("ice")));
+document.querySelectorAll(".ice .ico").forEach(e=>e.appendChild(iconImg("ball")));
 const ITEMS=[["coin","Moneda: la entrada es gratis"],["potion","Poción: la bebida la ponemos nosotros"],["gem","Gema: la comida también"],["key","Llave: 1ºD"]];
 const itemsEl=document.getElementById("items"),tip=document.getElementById("tip");
 ITEMS.forEach(([k,t])=>{
@@ -472,7 +500,52 @@ ITEMS.forEach(([k,t])=>{
   itemsEl.appendChild(b);
 });
 const inv=document.querySelector(".inv");
-[["left:150px;top:-22px"],["right:90px;bottom:-24px"]].forEach(([css])=>{const d=document.createElement("div");d.className="spark";d.style.cssText=css;d.appendChild(iconImg("spark"));inv.appendChild(d)});
+["sp1","sp2"].forEach(c=>{const d=document.createElement("div");d.className="spark "+c;d.appendChild(iconImg("star"));inv.appendChild(d)});
+
+/* ---------- pixel-art frames for the inventory panel and the RSVP bubble ---------- */
+let U=5; // css px per frame pixel
+function frameCanvas(el,cls){let c=el.querySelector(":scope>canvas.pxf");if(!c){c=document.createElement("canvas");c.className="pxf "+(cls||"");el.prepend(c)}return c}
+function stepInset(i,n,tab){return i<tab.length?tab[i]:(n-1-i<tab.length?tab[n-1-i]:0)}
+function drawInv(){
+  const el=inv,ow=el.offsetWidth,oh=el.offsetHeight,u=U,pad=3;
+  const w=Math.ceil(ow/u)+pad*2,h=Math.ceil(oh/u)+pad*2,c=frameCanvas(el);
+  c.width=w;c.height=h;c.style.left=(-pad*u)+"px";c.style.top=(-pad*u)+"px";c.style.width=w*u+"px";c.style.height=h*u+"px";
+  const g=c.getContext("2d"),T=[4,2,1,1];
+  // shape in box coords [x0,y0,x1,y1)
+  const shape=(x0,y0,x1,y1,col)=>{g.fillStyle=col;const n=y1-y0;for(let i=0;i<n;i++){const k=stepInset(i,n,T);g.fillRect(x0+k,y0+i,x1-x0-2*k,1)}};
+  const X0=pad-1,Y0=pad-1,X1=w-pad+1,Y1=h-pad+1;
+  shape(X0+2,Y0+2,X1+2,Y1+2,"rgba(20,30,40,.22)");          // drop shadow
+  shape(X0,Y0,X1,Y1,"#1f201b");                              // outline
+  shape(X0+1,Y0+1,X1-1,Y1-1,"#e4e4da");                      // paper
+  shape(X0+1,Y0+1,X1-1,Y0+3,"#f3f3ea");                      // top light
+  g.fillStyle="#e4e4da";g.fillRect(X0+3,Y0+3,X1-X0-6,1);
+  // inner shadow bottom & right
+  g.fillStyle="#cfd0c4";g.fillRect(X0+3,Y1-3,X1-X0-6,1);g.fillRect(X1-3,Y0+4,1,Y1-Y0-8);
+  g.fillStyle="#bfc0b2";g.fillRect(X0+2,Y1-2,X1-X0-4,1);g.fillRect(X1-2,Y0+3,1,Y1-Y0-6);
+  // second (outer) edge on the right side, like the flyer
+  g.fillStyle="#1f201b";g.fillRect(X1,Y0+8,1,Y1-Y0-16);g.fillStyle="#8b8c80";g.fillRect(X1-1,Y0+8,1,Y1-Y0-16);
+  // olive studs on the border
+  g.fillStyle="#b3a636";
+  [[0.38,0],[0.78,0],[0.52,1]].forEach(([fx,b])=>g.fillRect(Math.round(X0+(X1-X0)*fx),b?Y1-1:Y0,2,1));
+  [[0.25,0],[0.85,0],[0.7,1]].forEach(([fy,r])=>g.fillRect(r?X1:X0,Math.round(Y0+(Y1-Y0)*fy),1,2));
+}
+function drawBubble(hot){
+  const el=document.getElementById("rsvp"),ow=el.offsetWidth,oh=el.offsetHeight,u=U,pad=2,tailH=6;
+  const w=Math.ceil(ow/u)+pad*2,h=Math.ceil(oh/u)+pad*2+tailH,c=frameCanvas(el);
+  c.width=w;c.height=h;c.style.left=(-pad*u)+"px";c.style.top=(-pad*u)+"px";c.style.width=w*u+"px";c.style.height=h*u+"px";
+  const g=c.getContext("2d"),T=[4,3,2,1];
+  const X0=pad,Y0=pad,X1=w-pad,Y1=h-pad-tailH;
+  const shape=(x0,y0,x1,y1,col)=>{g.fillStyle=col;const n=y1-y0;for(let i=0;i<n;i++){const k=stepInset(i,n,T);g.fillRect(x0+k,y0+i,x1-x0-2*k,1)}};
+  const tx=Math.max(X0+8,Math.min(X1-10,Math.round((L.tailX!=null?L.tailX:ow/2)/u)+pad));
+  const tail=(dx,dy,col,grow)=>{g.fillStyle=col;for(let i=-1;i<tailH;i++){const hw=Math.max(0,Math.round((tailH-i)*0.7))+grow;g.fillRect(tx-hw+dx-Math.round(i*0.25),Y1-1+i+dy,hw*2,1)}};
+  shape(X0-1,Y0-1,X1-1,Y1-1,"#868686");tail(-1,-1,"#868686",1);   // offset grey shade (top-left) like the flyer
+  shape(X0,Y0,X1,Y1,"#000");tail(0,0,"#000",1);
+  const fill=hot?"#ffe46a":"#d2fbf9";
+  shape(X0+1,Y0+1,X1-1,Y1-1,fill);tail(0,-1,fill,0);
+  g.fillStyle=hot?"#fff4b0":"#effffe";g.fillRect(X0+5,Y0+1,X1-X0-10,1);
+}
+function drawFrames(){drawInv();drawBubble(rsvpHot)}
+let rsvpHot=false;
 
 /* ---------- content from CONFIG ---------- */
 document.getElementById("addr").textContent=CONFIG.address;
@@ -492,6 +565,7 @@ document.getElementById("bang").innerHTML=burstSVG(44,36)+"<span>!!!</span>";
 function openDlg(id){document.getElementById(id).showModal()}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openDlg(b.dataset.open)));
 document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close()});d.querySelector(".close").addEventListener("click",()=>d.close())});
+{const r=document.getElementById("rsvp");["mouseenter","focus"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=true;drawBubble(true)}));["mouseleave","blur"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=false;drawBubble(false)}))}
 document.getElementById("rsvp").addEventListener("click",()=>{if(CONFIG.rsvpUrl)window.open(CONFIG.rsvpUrl,"_blank","noopener");else openDlg("d-rsvp")});
 
 const FS={
@@ -550,6 +624,20 @@ function crag(g,x0,base,w,h){
     for(let y=top;y<base;y++){const chk=(Math.floor(x/4)+Math.floor(y/4))&1;g.fillStyle=chk?"#9fbbe8":"#b7cdf0";if(y<top+4)g.fillStyle=chk?"#d8e6fa":"#c4d6f4";g.fillRect(x,y,4,1)}
   }
 }
+function mountain(g,peakX,base,hw,h,cell,seed){
+  // blue mosaic mountain like the flyer's background peaks: dark on the left, lit on the right
+  const R=rng(seed),C=["#3f5f9a","#4f72a6","#6488b4","#7ea2c9","#9dbedf","#bcd6ee"];
+  const tops=[];for(let cx=Math.floor((peakX-hw)/cell);cx<=Math.ceil((peakX+hw)/cell);cx++){
+    const x=cx*cell+cell/2,d=Math.abs(x-peakX)/hw;if(d>1)continue;
+    const top=base-h*Math.pow(1-d,0.85)+(R()-0.5)*cell*1.4;
+    for(let y=Math.floor(base/cell)*cell;y>top-cell/2;y-=cell){
+      const side=(x-peakX)/hw,hgt=(base-y)/h;
+      let v=2+side*1.6+hgt*0.8+(R()-0.5)*2.2;
+      if(y-cell<top)v+=1;                       // light caps
+      g.fillStyle=C[Math.max(0,Math.min(5,Math.round(v)))];g.fillRect(cx*cell,y-cell,cell,cell);
+    }
+  }
+}
 function grass(g,x0,x1,y,R){
   const[c0,c1,c2,c3,c4]=TUNE.grass;
   for(let x=x0;x<x1;){const w=2+Math.floor(R()*5),dd=R()<0.5?1+Math.floor(R()*2):0;
@@ -601,7 +689,10 @@ function build(){
   const plateauY=narrow?groundY-52:Math.round(H*0.645);
   const plateauR=Math.round(W*(narrow?0.56:0.445));
   const pillarX=Math.round(W*(narrow?0.80:0.70)),pillarW=narrow?24:Math.round(W*0.085);
-  const pillarY=narrow?groundY-30:Math.round(H*0.745);
+  // keep the dog's pillar below the inventory panel so Laika is always visible
+  const sr=stage.getBoundingClientRect(),ir=document.querySelector(".inv").getBoundingClientRect();
+  const invB=Math.ceil((ir.bottom-sr.top)/P)+(narrow?0:4);
+  const pillarY=narrow?groundY-30:Math.min(groundY-14,Math.max(Math.round(H*0.745),invB+SP.dog.height+3));
   const canopyY=Math.round(H*0.46);
   L={groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow};
 
@@ -609,8 +700,10 @@ function build(){
   /* background: faint cloud bank + small checker crags */
   for(let i=0;i<6;i++)cloud(g,Math.round(W*(0.02+i*0.1)),Math.round(H*(0.42+(i%3)*0.04)),5+(i%2)*2,0.8);
   [[0.5,0.40,7],[0.58,0.47,6],[0.02,0.44,6],[0.36,0.36,5]].forEach(([fx2,fy,sz])=>cloud(g,Math.round(W*fx2),Math.round(H*fy),sz,1.6));
-  crag(g,Math.round(W*(narrow?0.2:0.13)),plateauY+2,Math.round(W*0.12),Math.round(H*(narrow?0.06:0.12)));
-  crag(g,Math.round(W*(narrow?0.45:0.47)),groundY,Math.round(W*(narrow?0.2:0.12)),Math.round(H*(narrow?0.08:0.16)));
+  const cell=narrow?3:Math.max(3,Math.round(W/110));
+  const c1x=Math.round(plateauR*(narrow?0.03:0.2));
+  mountain(g,c1x+(narrow?30:24),plateauY+2,narrow?26:Math.round(W*0.075),narrow?24:Math.round(H*0.15),cell,5);
+  mountain(g,Math.round(W*(narrow?0.5:0.52)),groundY,narrow?44:Math.round(W*0.14),narrow?56:Math.round((groundY-plateauY)*1.12),cell,11);
 
   const r=new Rast(W,H);
   /* ground */
@@ -705,7 +798,8 @@ function draw(now){
   const mStart=c2+19,mCount=narrow?2:3;let mEnd=mStart;
   for(let i=0;i<mCount;i++){const mx=mStart+i*15;if(mx+13<plateauR-2){on(SP.shroom,mx,plateauY+1);mEnd=mx+13}}
   L.wow={x:Math.round((mStart+mEnd)/2)+4,y:plateauY-22};
-  on(SP.dog,pillarX+Math.round(pillarW/2)-10,pillarY,Math.floor(t*3)%7===0?-1:0);
+  L.dogX=pillarX+Math.round(pillarW/2)-10;
+  on(SP.dog,L.dogX,pillarY,Math.floor(t*3)%7===0?-1:0);
   const chX=Math.round(W*(narrow?0.47:0.545));
   on(SP.nico,chX,groundY+1,tick?0:-1);
   on(SP.clara,chX+15,groundY+1,tick?-1:0);
@@ -716,12 +810,33 @@ function draw(now){
 function place(){
   const rsvp=document.getElementById("rsvp"),wow=document.getElementById("wow"),bang=document.getElementById("bang");
   const{chars,wow:w,cave,narrow}=L;
-  rsvp.style.left=Math.round(chars.x*P)+"px";rsvp.style.top=Math.round((chars.y-3)*P-18)+"px";
-  wow.style.left=w.x*P+"px";wow.style.top=w.y*P+"px";wow.style.width=(narrow?64:Math.round(P*34))+"px";wow.style.height=(narrow?48:Math.round(P*26))+"px";
+  U=Math.max(3,Math.min(7,P));stage.style.setProperty("--u",U);
+  const sr=stage.getBoundingClientRect(),rel=e=>{const r=e.getBoundingClientRect();return{l:r.left-sr.left,t:r.top-sr.top,r:r.right-sr.left,b:r.bottom-sr.top}};
+  /* RSVP bubble: tail points at the characters; keep it clear of the inventory and of Laika */
+  const bw=rsvp.offsetWidth,bh=rsvp.offsetHeight,tx=chars.x*P,tipY=(chars.y-1)*P-4,tail=6*U;
+  let left=tx-bw*0.45,top=tipY-tail-bh;
+  const ir=rel(inv),dogL=(L.dogX-2)*P,dogT=(L.pillarY-SP.dog.height)*P;
+  if(!narrow){
+    if(left+bw>dogL-8&&top+bh>dogT-8)left=dogL-8-bw;
+    if(left+bw>ir.l-8&&top<ir.b+10)left=Math.min(left,ir.l-14-bw);
+  }
+  left=Math.max(6,Math.min(sr.width-bw-6,left));
+  rsvp.style.left=Math.round(left)+"px";rsvp.style.top=Math.round(top)+"px";
+  L.tailX=tx-left;
+  /* wow! burst above the mushrooms, never over the subtitle */
+  const ww=narrow?64:Math.round(P*34),wh=narrow?48:Math.round(P*26);
+  let wx=w.x*P,wy=w.y*P;const rg=document.createRange();rg.selectNodeContents(document.querySelector(".sub.b"));const sbr=rg.getBoundingClientRect(),sb={r:sbr.right-sr.left,b:sbr.bottom-sr.top};
+  if(wy-wh/2<sb.b+4&&wx-ww/2<sb.r+6)wx=sb.r+6+ww/2;
+  wow.style.display=(wx+ww/2>(narrow?sr.width:ir.l-4)&&!narrow)?"none":"";
+  if(narrow){wx=Math.min(wx,sr.width-ww/2-4)}
+  wow.style.left=wx+"px";wow.style.top=wy+"px";wow.style.width=ww+"px";wow.style.height=wh+"px";
   bang.style.left=Math.round((cave.x-3)*P)+"px";bang.style.top=Math.round((cave.y-11)*P)+"px";bang.style.width=(narrow?48:Math.round(P*22))+"px";bang.style.height=(narrow?40:Math.round(P*18))+"px";
+  drawFrames();
 }
 function resize(){build();seedClouds();draw(performance.now());place()}
-new ResizeObserver(resize).observe(stage);
+let rq=0;const later=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(resize)};
+new ResizeObserver(later).observe(stage);new ResizeObserver(later).observe(inv);
+if(document.fonts)document.fonts.ready.then(later);
 requestAnimationFrame(frame);
 </script>
 </body>
