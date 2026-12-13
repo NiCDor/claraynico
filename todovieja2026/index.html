@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>TODOVIEJA 2026 · Clara y Nico</title>
+<meta property="og:title" content="TODOVIEJA 2026">
+<meta property="og:description" content="Empieza la aventura… ¡desde las 14h! Sólo trae hielo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23e02a2a' d='M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1b22; --paper:#efeee6; --orange:#ff8c1a; --yellow:#ffd84a;
+    --purple:#4b2f9a; --red:#e0262b; --sky:#8ee6ee;
+    --px:4px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"VT323",monospace;color:var(--ink);background:var(--sky);overflow-x:hidden}
+  .stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+  #scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+  .ui{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;
+      grid-template-columns:1fr minmax(300px,40%);grid-template-rows:auto 1fr;
+      padding:clamp(16px,3vw,40px) clamp(16px,4vw,64px) 0;gap:0 3vw}
+
+  /* ---------- top bar ---------- */
+  .hearts{display:flex;gap:4px;align-items:center}
+  .hearts svg{width:30px;height:auto}
+  nav{grid-column:2;justify-self:end;display:flex;gap:clamp(14px,3vw,48px);flex-wrap:wrap;justify-content:flex-end}
+  nav button{all:unset;cursor:pointer;font-family:"VT323",monospace;font-size:clamp(22px,2vw,34px);
+      color:#3a4a55;letter-spacing:1px;padding:2px 4px;position:relative}
+  nav button:hover,nav button:focus-visible{color:var(--ink)}
+  nav button:hover::before,nav button:focus-visible::before{content:"▶";position:absolute;left:-18px;font-size:.7em;top:.35em;animation:blink .6s steps(1) infinite}
+
+  /* ---------- title ---------- */
+  .left{grid-column:1;padding-top:clamp(20px,5vh,60px)}
+  h1{margin:0;font-family:"Press Start 2P",monospace;line-height:1.05;font-weight:400;
+     font-size:clamp(34px,6.4vw,118px);letter-spacing:.02em;
+     background:
+       repeating-linear-gradient(90deg,transparent 0 .17em,var(--yellow) .17em .2em),
+       repeating-linear-gradient(0deg,transparent 0 .17em,var(--yellow) .17em .2em),
+       linear-gradient(var(--orange),#ff7410);
+     -webkit-background-clip:text;background-clip:text;color:transparent;
+     filter:drop-shadow(.04em 0 0 var(--yellow)) drop-shadow(-.04em 0 0 var(--yellow)) drop-shadow(0 .04em 0 var(--yellow)) drop-shadow(0 -.04em 0 var(--yellow)) drop-shadow(.05em .05em 0 #c25400)}
+  h1 .yr{display:block}
+  .sub{font-family:"Press Start 2P",monospace;font-size:clamp(14px,2.1vw,38px);margin:.9em 0 0;line-height:1.3}
+  .sub.a{color:var(--purple);text-shadow:2px 2px 0 #fff8,-1px -1px 0 #fff8}
+  .sub.b{color:var(--red);text-shadow:2px 2px 0 #fff9,-1px -1px 0 #fff9;margin-top:.6em}
+
+  /* ---------- pixel boxes ---------- */
+  .pixbox{background:var(--paper);position:relative;
+    box-shadow:
+      0 calc(var(--px)*-1) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink),
+      calc(var(--px)*-1) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink),
+      0 0 0 calc(var(--px)*2) #fff0,
+      calc(var(--px)*2) calc(var(--px)*2) 0 0 #0003;
+    margin:var(--px)}
+
+  /* inventory panel */
+  .right{grid-column:2;padding-top:clamp(20px,6vh,70px);position:relative}
+  .inv{padding:28px 26px 22px;text-align:center}
+  .inv h2{margin:0 0 14px;font-weight:400;font-size:clamp(26px,2.4vw,40px);letter-spacing:2px}
+  .bag{position:absolute;left:-34px;top:-30px;width:76px;z-index:3;filter:drop-shadow(3px 3px 0 #0003)}
+  .spark{position:absolute;width:28px}
+  .items{display:flex;justify-content:space-around;gap:8px;margin-bottom:12px}
+  .items button{all:unset;cursor:pointer;display:grid;place-items:center;width:clamp(46px,4.5vw,70px);aspect-ratio:1;transition:transform .1s steps(2)}
+  .items button:hover,.items button:focus-visible{transform:translateY(-6px)}
+  .items svg{width:100%;height:auto}
+  .tip{min-height:1.2em;font-size:clamp(18px,1.6vw,24px);color:#5a5a66;margin:0 0 8px}
+  .addr{font-size:clamp(24px,2.3vw,38px);margin:6px 0;letter-spacing:1px}
+  .ice{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(26px,2.4vw,40px);margin-top:4px}
+  .ice svg{width:34px}
+
+  /* speech bubbles anchored to the scene */
+  .bubble{position:absolute;z-index:3;font-family:"VT323",monospace;transform:translate(-50%,-100%)}
+  .bubble.rsvp{all:unset;position:absolute;z-index:3;transform:translate(-50%,-100%);cursor:pointer;
+      background:#fff;padding:10px 22px 12px;text-align:center;font-family:"VT323",monospace;
+      font-size:clamp(24px,2.6vw,44px);line-height:1.05;color:var(--ink);
+      box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),8px 8px 0 0 #0003;
+      animation:bob 1.2s steps(2) infinite}
+  .bubble.rsvp::after{content:"";position:absolute;left:50%;bottom:-20px;width:24px;height:16px;margin-left:-12px;background:
+      linear-gradient(var(--ink),var(--ink)) 0 0/4px 8px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) 20px 0/4px 8px no-repeat,
+      linear-gradient(#fff,#fff) 4px 0/16px 8px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) 4px 8px/4px 4px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) 16px 8px/4px 4px no-repeat,
+      linear-gradient(#fff,#fff) 8px 8px/8px 4px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) 8px 12px/8px 4px no-repeat}
+  .bubble.rsvp:hover,.bubble.rsvp:focus-visible{background:var(--yellow)}
+  .burst{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:none}
+  .burst svg{display:block}
+  .burst span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Press Start 2P",monospace;font-size:clamp(11px,1.2vw,18px)}
+  .burst.wow{animation:pop 2.4s steps(1) infinite}
+  .burst.bang{animation:blink 1s steps(1) infinite}
+
+  /* ---------- dialogs ---------- */
+  dialog{border:0;padding:0;background:transparent;max-width:min(640px,92vw);width:100%}
+  dialog::backdrop{background:#10203099;backdrop-filter:blur(1px)}
+  .dlg{padding:26px 28px 22px;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+  .dlg h3{margin:0 0 14px;font-family:"Press Start 2P",monospace;font-size:clamp(14px,1.8vw,20px);font-weight:400;color:var(--purple)}
+  .dlg p{margin:.4em 0}
+  .dlg ul{margin:.3em 0;padding-left:0;list-style:none}
+  .dlg li{margin:.45em 0;padding-left:1.4em;position:relative}
+  .dlg li::before{content:"▶";position:absolute;left:0;font-size:.7em;top:.3em;color:var(--red)}
+  .dlg b{color:var(--red);font-weight:400}
+  .dlg .big{font-family:"Press Start 2P",monospace;font-size:clamp(13px,1.6vw,18px);color:var(--red);line-height:1.6}
+  .dlg dt{color:var(--purple);margin-top:.6em}
+  .dlg dd{margin:0 0 .2em}
+  .btn{all:unset;cursor:pointer;display:inline-block;margin-top:14px;padding:10px 16px;background:var(--orange);color:#fff;
+       font-family:"Press Start 2P",monospace;font-size:13px;text-shadow:2px 2px 0 #a24500;
+       box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),inset -4px -4px 0 #c25400}
+  .btn:hover,.btn:focus-visible{background:#ffa53d}
+  .close{all:unset;cursor:pointer;position:absolute;top:8px;right:12px;font-family:"Press Start 2P",monospace;font-size:14px;padding:6px}
+  .more{display:block;text-align:right;font-size:20px;color:#777;margin-top:10px;animation:blink .8s steps(1) infinite}
+
+  @keyframes blink{50%{opacity:0}}
+  @keyframes bob{50%{margin-top:-4px}}
+  @keyframes pop{0%{opacity:1}70%{opacity:1}71%{opacity:0}}
+
+  /* ---------- small screens ---------- */
+  @media (max-width:820px){
+    :root{--px:3px}
+    .ui{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:14px 18px 250px}
+    nav{grid-column:1;grid-row:2;justify-self:stretch;justify-content:space-between;gap:6px;margin-top:10px}
+    nav button{font-size:22px}
+    .hearts{grid-row:1}
+    .left{grid-row:3;padding-top:18px}
+    .right{grid-column:1;grid-row:4;padding-top:34px;padding-left:14px;padding-right:4px}
+    .bag{width:58px;left:-18px;top:-26px}
+    .inv{padding:22px 16px 16px}
+    .sub{font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="ui">
+    <div class="hearts" id="hearts" aria-label="3 vidas"></div>
+    <nav aria-label="Menú">
+      <button data-open="d-mapa">Mapa</button>
+      <button data-open="d-instr">Instrucciones</button>
+      <button data-open="d-playlist">Playlist</button>
+      <button data-open="d-ayuda">Ayuda</button>
+    </nav>
+
+    <section class="left">
+      <h1>TODOVIEJA<span class="yr">2026</span></h1>
+      <p class="sub a">EMPIEZA LA AVENTURA...</p>
+      <p class="sub b">DESDE LAS 14H!</p>
+    </section>
+
+    <aside class="right">
+      <div class="pixbox inv">
+        <div class="bag" id="bag"></div>
+        <h2>Inventario</h2>
+        <div class="items" id="items"></div>
+        <p class="tip" id="tip">&nbsp;</p>
+        <p class="addr" id="addr"></p>
+        <div class="ice"><span class="ico"></span><span>Sólo hielo</span><span class="ico"></span></div>
+      </div>
+    </aside>
+  </div>
+
+  <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia</button>
+  <div class="burst wow" id="wow"></div>
+  <div class="burst bang" id="bang"></div>
+</div>
+
+<!-- ============ dialogs ============ -->
+<dialog id="d-mapa"><div class="pixbox dlg">
+  <button class="close" aria-label="Cerrar">X</button>
+  <h3>&gt; MAPA</h3>
+  <p class="big" data-addr></p>
+  <p id="metro"></p>
+  <a class="btn" id="maps" target="_blank" rel="noopener">ABRIR EN MAPS ▶</a>
+</div></dialog>
+
+<dialog id="d-instr"><div class="pixbox dlg">
+  <button class="close" aria-label="Cerrar">X</button>
+  <h3>&gt; INSTRUCCIONES</h3>
+  <ul>
+    <li id="when"></li>
+    <li>Dónde: <span data-addr></span>.</li>
+    <li><b>NO</b> traigáis nada de comer ni de beber. Ya está todo en el inventario.</li>
+    <li>El único objeto que necesitas para entrar:</li>
+  </ul>
+  <p class="big" style="text-align:center">🧊 SÓLO HIELO 🧊</p>
+  <p style="text-align:center">(una bolsa por cabeza y llegamos al final de la partida)</p>
+  <span class="more">▼</span>
+</div></dialog>
+
+<dialog id="d-playlist"><div class="pixbox dlg">
+  <button class="close" aria-label="Cerrar">X</button>
+  <h3>&gt; PLAYLIST</h3>
+  <p>La banda sonora la ponemos entre todos.</p>
+  <p>Añade 2 o 3 canciones a la playlist colaborativa: las que no pueden faltar para cerrar el año.</p>
+  <div id="pl"></div>
+</div></dialog>
+
+<dialog id="d-ayuda"><div class="pixbox dlg">
+  <button class="close" aria-label="Cerrar">X</button>
+  <h3>&gt; AYUDA</h3>
+  <dl>
+    <dt>¿Tengo que llegar a las 14h?</dt>
+    <dd>No. La partida dura todo el día: entra cuando puedas.</dd>
+    <dt>¿Puedo traer a alguien?</dt>
+    <dd>Pregúntanos antes, que el mapa es pequeño.</dd>
+    <dt>¿Hay que disfrazarse?</dt>
+    <dd>No es obligatorio, pero los outfits retro dan vida extra.</dd>
+    <dt>¿Me he perdido?</dt>
+    <dd>Escríbenos a Clara o a Nico.</dd>
+  </dl>
+</div></dialog>
+
+<dialog id="d-rsvp"><div class="pixbox dlg">
+  <button class="close" aria-label="Cerrar">X</button>
+  <h3>&gt; CONFIRMA ASISTENCIA</h3>
+  <p>¿Te unes a la partida? Escríbenos a Clara o a Nico y te apuntamos al equipo.</p>
+  <p>Y recuerda: <b>sólo hielo</b>.</p>
+</div></dialog>
+
+<script>
+/* =====================================================================
+   CONFIG — edita aquí
+   ===================================================================== */
+const CONFIG = {
+  address: "c/ de la Palma 42, 1ºD",
+  mapsQuery: "Calle de la Palma 42, 28004 Madrid",
+  metro: "Metro: Noviciado (L2) · Tribunal (L1, L10)",
+  when: "Cuándo: 31 de diciembre, desde las 14:00 hasta que se acaben las vidas.",
+  spotifyUrl: "",      // p.ej. "https://open.spotify.com/playlist/XXXX"
+  rsvpUrl: "",         // p.ej. un Google Form o "https://wa.me/34600000000?text=Me%20apunto%20a%20TODOVIEJA%202026"
+};
+
+/* ---------- sprite helpers ---------- */
+const PAL = {
+  o:"#1b1b22", w:"#ffffff", W:"#dfe8ee", k:"#1b1b22",
+  r:"#e0262b", R:"#a3171b", y:"#ffcf2e", Y:"#e59a00", s:"#f6c9a0", S:"#d9a27a",
+  h:"#2b2226", f:"#f07a2a", F:"#c2531a", p:"#6b3a6e", P:"#4c2650", u:"#2f4fa3",
+  b:"#b8743c", B:"#8a5227", l:"#d9a066", n:"#4a2a14",
+  g:"#3b3b44", G:"#5a5a66", t:"#e86a8a",
+  e:"#33c46b", E:"#1f8a48", L:"#a6f0c0",
+  v:"#b060e0", V:"#7a2fb0", c:"#e8d0ff",
+  i:"#bfefff", I:"#7cc8ea", m:"#6a3d24", M:"#8b5533", z:"#a8723f",
+  q:"#ffe7a0", Q:"#f5b335", x:"#2a8a3a",
+};
+const SPR = {
+  heart:[".oo...oo.","orro.orro","orwrorrro","orrrrrrro",".orrrrro.","..orrro..","...oro...","....o...."],
+  coin:["..oooooo..",".oyyyyyyo.","oyyyYyyyYo","oyyYYYyyYo","oyYYYYYyYo","oyyYYYyyYo","oyyYyYyyYo","oyyyyyyyYo",".oYYYYYYo.","..oooooo.."],
+  potion:["...oooo...","...oWWo...","....oo....","...oWwo...","..oWwwWo..",".oWwwwwWo.","ovvvvvvcvo","ovvcvvvvvo","oVvvvvvvVo",".oooooooo."],
+  gem:["...oooo...","..oLeeEo..",".oLeeeeEo.","oLeeeeeeEo","oeLeeeeeEo","oeeLeeeeEo",".oeeeeeEo.","..oeeeEo..","...oEEo...","....oo...."],
+  key:["......ooo.",".....oyyyo",".....oy.yo",".....oyyyo","....oyoo..","...oyo....","..oyo.....",".oyyo.....","oyoyo.....",".o.o......"],
+  ice:[".oooooooo.","oiwwiiiiIo","oiwiiiiiIo","oiiiiiiiIo","oiiiiiiiIo","oiiiiiiiIo","oiiiiiiIIo","oIIIIIIIIo",".oooooooo."],
+  bag:["....oooooo....","...ommmmmmo...","..om......mo..",".ooooooooooooo.","oMMMMMMMMMMMMMo","oMzzzzzzzzzzMo","oMzMMMMMMMMzMo","oMzMoooooMMzMo","oMzMoqqqoMMzMo","oMzMoooooMMzMo","oMzMMMMMMMMzMo","oMzzzzzzzzzzMo","omMMMMMMMMMMmo",".oooooooooooo."],
+  spark:["..o..","..y..","oyYyo","..y..","..o.."],
+  capy:["........oo.oo.....",".......obboblo....","..ooooobbbbbbboo..",".obbbbbbbbbbkbbbo.","obbbbbbbbbbbbbbnno","obbbbbbbbbbbbbbbbo","obBbbbbbbbbbbbbbo.","obBBbbbbbbbbbbbo..",".oBBBBBBBBBBBBo...",".oBo.oBo..oBo.oBo.",".oo..oo...oo..oo.."],
+  capyOrange:[".........yy.......","........oyyo.oo...",".......obboboblo..","..oooooobbbbbbboo.",".obbbbbbbbbbbkbbbo","obbbbbbbbbbbbbbbnn","obbbbbbbbbbbbbbbbo","obBbbbbbbbbbbbbbo.","obBBbbbbbbbbbbbo..",".oBBBBBBBBBBBBo...",".oBo.oBo..oBo.oBo.",".oo..oo...oo..oo.."],
+  shroom:["..ooooo..",".orrwrro.","orwrrrwro","orrrwrrro","oRRRRRRRo",".ooooooo.","..owwwo..","..oWwwo..","..ooooo.."],
+  dog:["..oo............","..ogo...........",".oggo...........","oggkgo.........o","gggggo........og","otgggoooooooooo.",".ogggGgggggggg..","..ogggggggggggo.","..ogggggggggggo.","..og.og...og.og.","..og.og...og.og.","..oo.oo...oo.oo."],
+  chick:["..rr........",".rrro.......",".obbbo......","yobkbo......","yyobbo....oo",".obbbbo..obo",".obbbbboobbo",".obBbbbbbbbo","..obBBbbbbo.","...obbbbbo..","....y..y....","...yy.yy...."],
+  nico:["...oooooo...","..ohhhhhho..",".ohhhhhhhho.",".ohhhhhhhhho",".ohssshhhsho",".osskssksso.",".osssssssso.","..osssSsso..","...orrrro...","..owwrrwwo..",".oswwrwwwso.",".oswwwwwwso.","..owwwwwwo..","..ouuuuuuo..","..ouuoouuo..","...ss..ss...","...ss..ss...","..ooo..ooo.."],
+  clara:[".....ooo....","....offFo...","..oooffFoo..",".offffffffo.",".offfffffffo",".offsssssffo",".ofskssksffo",".ofsssssso.F","..osssSso.F.","...osssso...","..oppppppo..",".osppppppso.",".osPppppPso.","..opppppppo.","..oppppppppo","...ss..ss...","...ss..ss...","..ooo..ooo.."],
+  flower:[".y.y.",".yqy.","..y..","x.x.x",".xxx."],
+  pflower:[".v.v.",".vcv.","..v..","x.x.x",".xxx."],
+};
+function spriteSVG(rows, scale=1){
+  const w=Math.max(...rows.map(r=>r.length)), h=rows.length;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">`;
+  rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=PAL[r[x]];if(c)s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`}});
+  return s+"</svg>";
+}
+function burstSVG(w,h,fill="#fff"){
+  // pixel starburst
+  const pts=[];const n=10;
+  for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2;const r=(i%2?0.72:1);pts.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}
+  const poly=pts.map(p=>p.map(v=>Math.round(v)).join(",")).join(" ");
+  return `<svg viewBox="-2 -2 ${w+4} ${h+4}" width="100%" height="100%" shape-rendering="crispEdges"><polygon points="${poly}" fill="${fill}" stroke="#1b1b22" stroke-width="2"/></svg>`;
+}
+
+/* ---------- static UI sprites ---------- */
+document.getElementById("hearts").innerHTML=[0,1,2].map(()=>spriteSVG(SPR.heart)).join("");
+document.getElementById("bag").innerHTML=spriteSVG(SPR.bag);
+document.querySelectorAll(".ice .ico").forEach(e=>e.innerHTML=spriteSVG(SPR.ice));
+const ITEMS=[
+  ["coin","Moneda: la entrada es gratis"],
+  ["potion","Poción: la bebida la ponemos nosotros"],
+  ["gem","Gema: la comida también"],
+  ["key","Llave: 1ºD"],
+];
+const itemsEl=document.getElementById("items"), tip=document.getElementById("tip");
+ITEMS.forEach(([k,t])=>{
+  const b=document.createElement("button");b.innerHTML=spriteSVG(SPR[k]);b.setAttribute("aria-label",t);
+  const show=()=>tip.textContent=t, hide=()=>tip.innerHTML="&nbsp;";
+  b.addEventListener("mouseenter",show);b.addEventListener("focus",show);
+  b.addEventListener("mouseleave",hide);b.addEventListener("blur",hide);
+  b.addEventListener("click",show);
+  itemsEl.appendChild(b);
+});
+const inv=document.querySelector(".inv");
+const sp1=document.createElement("div");sp1.className="spark";sp1.style.cssText="left:150px;top:-26px";sp1.innerHTML=spriteSVG(SPR.spark);inv.appendChild(sp1);
+const sp2=document.createElement("div");sp2.className="spark";sp2.style.cssText="right:90px;bottom:-30px";sp2.innerHTML=spriteSVG(SPR.spark);inv.appendChild(sp2);
+
+/* ---------- content from CONFIG ---------- */
+document.getElementById("addr").textContent=CONFIG.address;
+document.querySelectorAll("[data-addr]").forEach(e=>e.textContent=CONFIG.address);
+document.getElementById("metro").textContent=CONFIG.metro;
+document.getElementById("when").textContent=CONFIG.when;
+document.getElementById("maps").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.mapsQuery);
+document.getElementById("pl").innerHTML=CONFIG.spotifyUrl
+  ? `<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ABRIR EN SPOTIFY ▶</a>`
+  : `<p><b>Cargando playlist...</b> (muy pronto)</p>`;
+document.getElementById("wow").innerHTML=burstSVG(60,44)+"<span>wow!</span>";
+document.getElementById("bang").innerHTML=burstSVG(44,36)+"<span>!!!</span>";
+
+/* ---------- dialogs ---------- */
+function openDlg(id){const d=document.getElementById(id);d.showModal()}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openDlg(b.dataset.open)));
+document.querySelectorAll("dialog").forEach(d=>{
+  d.addEventListener("click",e=>{if(e.target===d)d.close()});
+  d.querySelector(".close").addEventListener("click",()=>d.close());
+});
+document.getElementById("rsvp").addEventListener("click",()=>{
+  if(CONFIG.rsvpUrl) window.open(CONFIG.rsvpUrl,"_blank","noopener"); else openDlg("d-rsvp");
+});
+
+/* =====================================================================
+   SCENE (canvas pixel art)
+   ===================================================================== */
+const cv=document.getElementById("scene"), ctx=cv.getContext("2d"), stage=document.getElementById("stage");
+let P=4,W=0,H=0,sky,terrain,L={};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function layer(){const c=document.createElement("canvas");c.width=W;c.height=H;return c}
+function blit(g,rows,x,y,flip=false){
+  const w=Math.max(...rows.map(r=>r.length));
+  rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=PAL[r[i]];if(c){g.fillStyle=c;g.fillRect(Math.round(x+(flip?w-1-i:i)),Math.round(y+j),1,1)}}});
+}
+function disc(g,cx,cy,r,col){g.fillStyle=col;for(let y=-r;y<=r;y++){const hw=Math.floor(Math.sqrt(r*r-y*y));g.fillRect(cx-hw,cy+y,hw*2+1,1)}}
+
+function build(){
+  const rect=stage.getBoundingClientRect();
+  const vw=rect.width, vh=Math.max(rect.height,innerHeight);
+  P=Math.max(3,Math.round(Math.min(innerHeight/180,vw/130)));
+  W=Math.ceil(vw/P); H=Math.ceil(vh/P);
+  cv.width=W; cv.height=H;
+  const narrow=vw<=820;
+  const R=rng(42);
+
+  /* --- sky --- */
+  sky=layer();const s=sky.getContext("2d");
+  const bands=["#6fd8e8","#84e2ec","#9beaf0","#b4f1f2","#ccf6f3"];
+  const bh=H/bands.length;
+  bands.forEach((c,i)=>{s.fillStyle=c;s.fillRect(0,Math.floor(i*bh),W,Math.ceil(bh)+1)});
+  for(let i=1;i<bands.length;i++){const y0=Math.floor(i*bh);s.fillStyle=bands[i];for(let x=0;x<W;x+=2)s.fillRect(x+(i%2),y0-1,1,1);s.fillStyle=bands[i-1];for(let x=1;x<W;x+=2)s.fillRect(x,y0,1,1)}
+
+  /* --- layout --- */
+  const groundY=narrow?H-10:H-Math.max(10,Math.round(H*0.07));
+  const plateauY=narrow?groundY-34:Math.round(H*0.64);
+  const plateauR=Math.round(W*(narrow?0.52:0.45));
+  const pillarX=Math.round(W*(narrow?0.80:0.71)), pillarW=Math.max(22,Math.round(W*0.11));
+  const pillarY=narrow?groundY-24:Math.round(H*0.74);
+  L={groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow};
+
+  terrain=layer();const g=terrain.getContext("2d");
+
+  /* mountains (checkered, behind) */
+  const mt=(cx,base,hgt,wid)=>{for(let y=0;y<hgt;y++){const hw=Math.round(wid*(y/hgt)/2);for(let x=-hw;x<=hw;x++){const px=cx+x,py=base-hgt+y;const chk=((Math.floor(px/3)+Math.floor(py/3))%2===0);g.fillStyle=y<hgt*0.18?(chk?"#ffffff":"#e4eefa"):(chk?"#8fb0ea":"#a9c3f2");g.fillRect(px,py,1,1)}}};
+  mt(Math.round(W*0.25),plateauY+2,Math.round(H*0.2),Math.round(W*0.22));
+  mt(Math.round(W*0.52),groundY,Math.round(H*0.3),Math.round(W*0.26));
+
+  /* lower ground */
+  for(let x=0;x<W;x++){for(let y=groundY;y<H;y++){const t=R();g.fillStyle=x<plateauR+6?(t<.2?"#6e737c":t<.5?"#878c96":"#7a7f89"):(t<.2?"#6b3f22":t<.55?"#8a5532":"#7a4a2a");g.fillRect(x,y,1,1)}}
+  g.fillStyle="#5fbf4a";g.fillRect(0,groundY,W,2);g.fillStyle="#3c8f35";g.fillRect(0,groundY+2,W,1);
+  for(let x=0;x<W;x+=3){if(R()<.5){g.fillStyle="#3c8f35";g.fillRect(x,groundY+3,1,1)}if(R()<.4){g.fillStyle="#7ad45f";g.fillRect(x+1,groundY-1,1,1)}}
+
+  /* plateau (rock) */
+  for(let y=plateauY;y<groundY;y++){
+    const jag=Math.round(Math.sin(y*0.45)*2+R()*2);
+    for(let x=0;x<plateauR+jag;x++){
+      const bx=Math.floor(x/4),by=Math.floor(y/4);const t=((bx*73+by*151)%7)/7;
+      g.fillStyle=t<.2?"#6c717b":t<.45?"#8d929b":t<.8?"#7e838d":"#a1a6ae";g.fillRect(x,y,1,1)}
+    g.fillStyle="#4f535b";g.fillRect(plateauR+jag,y,1,1);
+  }
+  g.fillStyle="#5fbf4a";g.fillRect(0,plateauY-1,plateauR+2,3);g.fillStyle="#3c8f35";g.fillRect(0,plateauY+2,plateauR+1,1);
+  for(let x=0;x<plateauR;x+=2){if(R()<.45){g.fillStyle="#3c8f35";g.fillRect(x,plateauY+3,1,1+Math.floor(R()*2))}if(R()<.3){g.fillStyle="#7ad45f";g.fillRect(x,plateauY-2,1,1)}}
+
+  /* cave + crystals */
+  const cx=Math.round(plateauR*0.45), cy=groundY-2, cr=Math.round(Math.min(14,(groundY-plateauY)*0.45));
+  L.cave={x:cx,y:cy-cr};
+  for(let y=-cr;y<=0;y++){const hw=Math.round(Math.sqrt(cr*cr-y*y)*0.9);g.fillStyle="#3a2350";g.fillRect(cx-hw-2,cy+y,hw*2+5,1);g.fillStyle="#1a0f28";g.fillRect(cx-hw+1,cy+y+1,hw*2-1,1)}
+  const crystal=(x,y,h,w2)=>{for(let j=0;j<h;j++){const hw=Math.min(w2,Math.floor(j/2));for(let i=-hw;i<=hw;i++){g.fillStyle=i<0?"#bff6ff":i===0?"#ffffff":"#58b9e0";g.fillRect(x+i,y-h+j,1,1)}}g.fillStyle="#1b1b22";g.fillRect(x-w2,y,w2*2+1,1)};
+  crystal(cx+cr+4,groundY,Math.round(cr*0.9),3);crystal(cx+cr+9,groundY,Math.round(cr*0.6),2);crystal(cx-cr-3,groundY,Math.round(cr*0.5),2);
+  for(let k=0;k<6;k++){const a=Math.PI*(0.1+k*0.16);g.fillStyle=k%2?"#5fd6e6":"#9ff2fa";g.fillRect(Math.round(cx+Math.cos(a)*(cr+1))-1,Math.round(cy-Math.sin(a)*(cr+1))-1,2,2)}
+
+  /* right pillar */
+  for(let y=pillarY;y<groundY;y++){
+    const flare=Math.max(0,Math.round((pillarY+8-y)*0.8));const x0=pillarX-flare-(y>groundY-6?3:0),x1=pillarX+pillarW+flare+(y>groundY-6?3:0);
+    for(let x=x0;x<x1;x++){const bx=Math.floor(x/3),by=Math.floor(y/3);const t=((bx*37+by*91)%5)/5;g.fillStyle=x<x0+2?"#c9774a":x>x1-4?"#6b3a22":t<.3?"#8a4a2c":t<.7?"#a0583a":"#b46a44";g.fillRect(x,y,1,1)}
+  }
+  g.fillStyle="#5fbf4a";g.fillRect(pillarX-9,pillarY-1,pillarW+18,3);g.fillStyle="#3c8f35";g.fillRect(pillarX-8,pillarY+2,pillarW+16,1);
+
+  /* small grass ledge middle with flowers */
+  const lx=plateauR+Math.round(W*0.02), ly=groundY-Math.round(H*0.05);
+  if(!narrow){
+    for(let y=ly;y<groundY;y++)for(let x=lx;x<lx+Math.round(W*0.06);x++){g.fillStyle=((x+y)%5)?"#7e838d":"#6c717b";g.fillRect(x,y,1,1)}
+    g.fillStyle="#5fbf4a";g.fillRect(lx-1,ly-1,Math.round(W*0.06)+2,2);
+    blit(g,SPR.flower,lx+3,ly-6);blit(g,SPR.flower,lx+8,ly-6);
+  }
+  /* flowers + mushroom on plateau left */
+  blit(g,SPR.pflower,4,groundY-6);blit(g,SPR.flower,10,groundY-6);blit(g,SPR.pflower,Math.round(W*0.9),groundY-6);
+}
+
+/* clouds */
+let clouds=[];
+function seedClouds(){const R=rng(7);clouds=[];const n=Math.max(4,Math.round(W/55));for(let i=0;i<n;i++)clouds.push({x:R()*W,y:4+R()*H*0.55,s:4+Math.round(R()*5),v:0.02+R()*0.05})}
+function drawCloud(c){
+  const x=Math.round(c.x),y=Math.round(c.y),s=c.s;
+  disc(ctx,x,y,s,"#ffffff");disc(ctx,x+s+2,y+1,s-1,"#ffffff");disc(ctx,x-s-1,y+2,s-2,"#ffffff");disc(ctx,x+2*s,y+3,s-3,"#ffffff");
+  ctx.fillStyle="#c9e9f5";ctx.fillRect(x-2*s,y+s-1,4*s+3,2);
+}
+
+let t0=performance.now();
+function frame(now){if(sky)draw(now);requestAnimationFrame(frame)}
+function draw(now){
+  const t=(now-t0)/1000;
+  ctx.drawImage(sky,0,0);
+  clouds.forEach(c=>{c.x+=c.v;if(c.x-3*c.s>W)c.x=-3*c.s;drawCloud(c)});
+  ctx.drawImage(terrain,0,0);
+  const {groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow}=L;
+  const tick=Math.floor(t*2)%2;
+  // capybaras + mushrooms on plateau
+  const capW=18;
+  const c1=Math.round(plateauR*(narrow?0.12:0.2)), c2=c1+capW+3;
+  blit(ctx,SPR.capy,c1,plateauY-11);
+  blit(ctx,SPR.capyOrange,c2,plateauY-12+(tick&&Math.floor(t)%4===0?1:0));
+  const mStart=c2+capW+4, mCount=narrow?2:3;
+  for(let i=0;i<mCount;i++){if(mStart+i*11+9<plateauR)blit(ctx,SPR.shroom,mStart+i*11,plateauY-9)}
+  L.wow={x:mStart+(mCount*11)/2+4,y:plateauY-(narrow?20:17)};
+  // dog on pillar
+  blit(ctx,SPR.dog,pillarX+Math.round(pillarW/2)-8,pillarY-12+(Math.floor(t*3)%6===0?-1:0));
+  // characters
+  const chX=narrow?Math.round(W*0.56):Math.round(W*0.55);
+  blit(ctx,SPR.nico,chX,groundY-18+(tick?0:-1));
+  blit(ctx,SPR.clara,chX+13,groundY-18+(tick?-1:0));
+  L.chars={x:chX+12,y:groundY-18};
+  // chicken
+  if(!narrow){const pk=Math.floor(t*1.5)%3===0;blit(ctx,SPR.chick,Math.round(W*0.92),groundY-12+(pk?1:0))}
+}
+
+function place(){
+  const rsvp=document.getElementById("rsvp"), wow=document.getElementById("wow"), bang=document.getElementById("bang");
+  const {chars,wow:w,cave,narrow}=L;
+  rsvp.style.left=Math.round(chars.x*P)+"px";rsvp.style.top=Math.round((chars.y-6)*P-16)+"px";
+  wow.style.left=w.x*P+"px";wow.style.top=w.y*P+"px";wow.style.width=(narrow?64:Math.round(P*18))+"px";wow.style.height=(narrow?48:Math.round(P*13))+"px";
+  bang.style.left=Math.round((cave.x-(narrow?4:16))*P)+"px";bang.style.top=Math.round((cave.y-8)*P)+"px";bang.style.width=(narrow?48:Math.round(P*13))+"px";bang.style.height=(narrow?40:Math.round(P*11))+"px";
+}
+
+function resize(){build();seedClouds();draw(performance.now());place()}
+new ResizeObserver(resize).observe(stage);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
