@@ -78,7 +78,7 @@
   .bubble{position:absolute;z-index:3;font-family:"VT323",monospace;transform:translate(-50%,-100%)}
   .bubble.rsvp{all:unset;position:absolute;z-index:3;transform:translate(-50%,-100%);cursor:pointer;
       background:#fff;padding:10px 22px 12px;text-align:center;font-family:"VT323",monospace;
-      font-size:clamp(24px,2.6vw,44px);line-height:1.05;color:var(--ink);
+      font-size:clamp(26px,3vw,54px);line-height:1.05;color:var(--ink);padding:14px 34px 16px;
       box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),8px 8px 0 0 #0003;
       animation:bob 1.2s steps(2) infinite}
   .bubble.rsvp::after{content:"";position:absolute;left:50%;bottom:-20px;width:24px;height:16px;margin-left:-12px;background:
@@ -92,7 +92,7 @@
   .bubble.rsvp:hover,.bubble.rsvp:focus-visible{background:var(--yellow)}
   .burst{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:none}
   .burst svg{display:block}
-  .burst span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Press Start 2P",monospace;font-size:clamp(11px,1.2vw,18px)}
+  .burst span{position:absolute;inset:0;display:grid;place-items:center;font-family:"VT323",monospace;font-size:clamp(20px,2.6vw,46px)}
   .burst.wow{animation:pop 2.4s steps(1) infinite}
   .burst.bang{animation:blink 1s steps(1) infinite}
 
@@ -272,7 +272,7 @@ class Rast{
         const i=y*this.w+x;if(m===0){this.m[i]=0;this.g[i]=-1}else{this.m[i]=m;this.g[i]=g;this.z[i]=z}
       }
   }
-  render(edgeOut=true){
+  render(edgeOut=true,O={}){
     const{w,h,m,g,z}=this,n=this.gids.size;
     const X0=new Float32Array(n).fill(1e9),X1=new Float32Array(n).fill(-1e9),Y0=new Float32Array(n).fill(1e9),Y1=new Float32Array(n).fill(-1e9);
     for(let i=0;i<w*h;i++)if(m[i]){const k=g[i],x=i%w,y=(i/w)|0;if(x<X0[k])X0[k]=x;if(x>X1[k])X1[k]=x;if(y<Y0[k])Y0[k]=y;if(y>Y1[k])Y1[k]=y}
@@ -284,10 +284,11 @@ class Rast{
       else{
         let line=false;
         for(const[xx,yy]of[[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){if(xx<0||yy<0||xx>=w||yy>=h)continue;const k=yy*w+xx;if(m[k]&&g[k]!==g[i]&&z[k]>z[i]){line=true;break}}
-        if(line)col=M.d;
+        if(line)col=O.soft?M.s:M.d;
         else{
           const k=g[i],gx=(X0[k]+X1[k]+1)/2,gy=(Y0[k]+Y1[k]+1)/2,rx=Math.max(1,(X1[k]-X0[k]+1)/2),ry=Math.max(1,(Y1[k]-Y0[k]+1)/2);
-          let v=0.55*((x+0.5-gx)/rx)+0.83*((y+0.5-gy)/ry)+(((x+y)&1)?0.06:-0.06);
+          let v=(O.dir||0.55)*((x+0.5-gx)/rx)+0.83*((y+0.5-gy)/ry)+(((x+y)&1)?0.06:-0.06);
+          if(O.flat)v*=O.flat;if(O.noise)v+=(hash(x>>1,y>>1)-0.5)*O.noise;if(O.ao)v+=O.ao(x,y);
           col=v<-0.78?M.h:v<-0.3?M.l:v>0.72?M.d:v>0.26?M.s:M.b;
         }
       }
@@ -354,18 +355,19 @@ const DIRTM=mat("#2a140a","#4a2614","#62341c","#7a4426","#945834","#a86a40");
 
 /* ---------- sprites ---------- */
 const K="#141418",WHT="#ffffff",BLUSH="#f39ab0";
+const FURCL=mat("#3b2212","#8a5228","#a8683a","#c8874f","#e0a46a","#f0c088");
 function mkCapy(orange){
   const dy=orange?5:0;
   const s=[
-    [{e:[13,15+dy,12.5,8.5]},FURC,"body"],
-    [{e:[7.5,18.5+dy,5,5]},FURC,"haunch"],[{r:[4,19+dy,9.5,23.5+dy]},FURC,"haunch"],
-    [{r:[19,17+dy,22.5,23.5+dy]},FURC,"leg"],
-    [{e:[22,10+dy,6.5,5.8]},FURC,"head"],[{e:[26,12+dy,3.8,4.2]},FURC,"head"],
-    [{e:[18.8,4.8+dy,1.9,1.7]},FURCD,"ear1"],[{e:[23.2,4.6+dy,1.9,1.7]},FURCD,"ear2"],
-    [{e:[28.3,11+dy,1.5,2.1]},NOSE,"nose"],
+    [{e:[13,18.5+dy,10.5,7.5]},FURC,"body"],
+    [{e:[8.5,24+dy,2.6,1.9]},FURC,"pawL"],[{e:[17.5,24+dy,2.6,1.9]},FURC,"pawR"],
+    [{c:[7.2,3.4+dy,1.7]},FURCD,"earL"],[{c:[18.8,3.4+dy,1.7]},FURCD,"earR"],
+    [{e:[13,8.6+dy,7,6]},FURC,"head"],
+    [{p:[[8.2,9.4+dy],[17.8,9.4+dy],[17.6,15.4+dy],[15.6,17+dy],[10.4,17+dy],[8.4,15.4+dy]]},FURCL,"snout"],
+    [{e:[13,11.6+dy,2.4,1.2]},NOSE,"nose"],
   ];
-  if(orange){s.push([{c:[21,6.6,3.1]},ORANGE,"or"],[{p:[[21,3.8],[24,1.4],[25.8,2.4],[22.6,4.6]]},LEAF,"leaf"])}
-  return sprite(30,24+dy,s,[...dots(K,[[23,8+dy],[23,9+dy]]),...dots("#4a2c18",[[27,15+dy],[28,15+dy]]),[29,10+dy,K],[22,8+dy,"#6a3b1c"]]);
+  if(orange){s.push([{c:[13,5.4,3.1]},ORANGE,"or"],[{p:[[13,2.5],[16,0.4],[17.6,1.4],[14.6,3.3]]},LEAF,"leaf"])}
+  return sprite(26,26+dy,s,[...dots(K,[[9,6+dy],[9,7+dy],[17,6+dy],[17,7+dy]]),[9,6+dy,"#8a6a5a"],[17,6+dy,"#8a6a5a"],...dots("#6a3b1c",[[12,14+dy],[14,14+dy],[13,13+dy]]),...dots("#7a4a2a",[[7,4+dy],[19,4+dy]])]);
 }
 function mkDog(){
   return sprite(32,24,[
@@ -499,47 +501,70 @@ let P=4,W=0,H=0,sky,terrain,L={};
 function layer(){const c=document.createElement("canvas");c.width=W;c.height=H;return c}
 function px(g,x,y,c){g.fillStyle=c;g.fillRect(x,y,1,1)}
 function disc(g,cx,cy,r,col){g.fillStyle=col;r=Math.round(r);for(let y=-r;y<=r;y++){const hw=Math.round(Math.sqrt(r*r-y*y));g.fillRect(Math.round(cx-hw),Math.round(cy+y),hw*2+1,1)}}
+/* ---------- landscape tuning (adjusted iteratively against the flyer) ---------- */
+const TUNE={
+  sky:["#6cd8da","#7cdedc","#8fe3df","#a3e8e3","#b8eee8","#cbf2ec"],
+  cloudA:0.55, cloudCols:["#bfe9ec","#dcf5f5","#f4fdfc"],
+  grass:["#98d06c","#74b555","#589a42","#447e38","#2e5e2c"],
+  rockNoise:0.12, rockSoft:true,
+  blob:[20,38,10,17], flat:0.55, ao:1.5, big:1.7,          // rx min,max ry min,max
+};
+const ROCKP=mat("#262a33","#363c48","#4b5260","#636b78","#7e8590","#9aa0a8");
+const ROCKP2=mat("#262a33","#3b3f4a","#525764","#6a707c","#868c96","#a3a8b0");
+const TREE=mat("#2a1814","#45291f","#62402f","#7e5644","#9a6e5a","#b88a74");
+const TREEG=mat("#2a2a30","#4a4448","#655c5e","#817676","#9e908c","#b8a8a2");
+const DIRT2=mat("#2a1810","#45281a","#5e3822","#7a4a2c","#946038","#a87448");
+const CRYST=mat("#0c3c4a","#147080","#1fa0b0","#3fd0d8","#86f0f0","#d8ffff");
+
 function cloud(g,x,y,s,alpha=1){
-  const parts=[[0,0,s],[s*1.15,-s*0.45,s*0.95],[s*2.2,0.05*s,s*0.8],[-s*1.05,s*0.25,s*0.7],[s*0.7,s*0.25,s*0.9],[s*3.0,s*0.35,s*0.55]];
-  g.globalAlpha=alpha;
-  parts.forEach(([dx,dy,r])=>disc(g,x+dx,y+dy+2,r,"#9fd3e6"));
-  parts.forEach(([dx,dy,r])=>disc(g,x+dx,y+dy+1,r,"#d4eef7"));
-  parts.forEach(([dx,dy,r])=>disc(g,x+dx-1,y+dy-0.5,r-1,"#ffffff"));
+  // soft, wispy pixel clouds: stacked rounded bars
+  const a=TUNE.cloudA*alpha,[c0,c1,c2]=TUNE.cloudCols;
+  const bars=[[0,0,s*4.2],[s*0.8,-s*0.7,s*2.6],[s*1.6,-s*1.3,s*1.2],[-s*1.2,s*0.6,s*3.2],[s*2.6,s*0.6,s*2.4]];
+  g.globalAlpha=a;
+  bars.forEach(([dx,dy,w])=>{g.fillStyle=c0;g.fillRect(Math.round(x+dx),Math.round(y+dy+1),Math.round(w),Math.max(1,Math.round(s*0.6)))});
+  bars.forEach(([dx,dy,w])=>{g.fillStyle=c1;g.fillRect(Math.round(x+dx+1),Math.round(y+dy),Math.round(w-2),Math.max(1,Math.round(s*0.5)))});
+  bars.forEach(([dx,dy,w])=>{g.fillStyle=c2;g.fillRect(Math.round(x+dx+2),Math.round(y+dy),Math.round(w*0.5),1)});
   g.globalAlpha=1;
 }
-function mountain(g,cx,base,h,w){
-  for(let y=0;y<h;y++){const hw=Math.round(w/2*(y/h));for(let x=-hw;x<=hw;x++){
-    const X=cx+x,Y=base-h+y,chk=(Math.floor(X/3)+Math.floor(Y/3))&1;
-    const snow=y<h*0.22+((X%4===0)?2:0)-((X%5===0)?1:0);
-    let c=snow?(x<=0?(chk?"#ffffff":"#eef5fc"):(chk?"#dbe7f5":"#ccdcf0")):(x<=0?(chk?"#a7c6f2":"#bcd5f7"):(chk?"#86a6e2":"#9ab7ec"));
-    if(Math.abs(x)>=hw)c=x<0?"#7d9ad6":"#6a86c8";
-    px(g,X,Y,c);
-  }}
+function crag(g,x0,base,w,h){
+  // small blue checker crag like the flyer's background blocks
+  const R=rng(x0*13+h);let top=base-h;
+  for(let x=x0;x<x0+w;x+=4){
+    top=Math.max(base-h,Math.min(base-4,top+Math.round((R()-0.5)*10)));
+    for(let y=top;y<base;y++){const chk=(Math.floor(x/4)+Math.floor(y/4))&1;g.fillStyle=chk?"#9fbbe8":"#b7cdf0";if(y<top+4)g.fillStyle=chk?"#d8e6fa":"#c4d6f4";g.fillRect(x,y,4,1)}
+  }
 }
 function grass(g,x0,x1,y,R){
-  for(let x=x0;x<x1;){const w=2+Math.floor(R()*5),dd=R()<0.65?1+Math.floor(R()*3):0;
-    for(let i=0;i<w&&x+i<x1;i++){const t=w>1?i/(w-1):0.5,d=Math.round(dd*Math.sin(Math.PI*t));for(let k=0;k<=d;k++)px(g,x+i,y+4+k,k===d?"#1f5a24":"#3a8a36")}
+  const[c0,c1,c2,c3,c4]=TUNE.grass;
+  for(let x=x0;x<x1;){const w=2+Math.floor(R()*5),dd=R()<0.5?1+Math.floor(R()*2):0;
+    for(let i=0;i<w&&x+i<x1;i++){const t=w>1?i/(w-1):0.5,d=Math.round(dd*Math.sin(Math.PI*t));for(let k=0;k<=d;k++)px(g,x+i,y+3+k,k===d?c4:c3)}
     x+=w}
-  for(let x=x0;x<x1;x++){px(g,x,y,"#b4f07a");px(g,x,y+1,"#86da55");px(g,x,y+2,"#5ebd45");px(g,x,y+3,"#47a03b");
-    if(R()<0.2){px(g,x,y-1,"#86da55");if(R()<0.35)px(g,x,y-2,"#b4f07a")}}
-  for(let k=0;k<4;k++){px(g,x0-1,y+1+k,"#1f5a24");px(g,x1,y+1+k,"#1f5a24")}
+  for(let x=x0;x<x1;x++){px(g,x,y,c0);px(g,x,y+1,c1);px(g,x,y+2,c2);
+    if(R()<0.18){px(g,x,y-1,c1);if(R()<0.3)px(g,x,y-2,c0)}}
 }
-function shard(g,x,by,h,w,lean){
+function shard(g,x,by,h,w,lean,pal){
+  const P2=pal||["#0c3c4a","#d8ffff","#86f0f0","#ffffff","#3fd0d8","#1fa0b0"];
   for(let j=0;j<h;j++){
     const y=by-h+j,ww=Math.min(w,Math.floor(j*0.75)),cx=x+Math.round(lean*(h-j)*0.3);
     for(let i=-ww-1;i<=ww+1;i++){
-      let c;
-      if(i<-ww||i>ww)c="#0f3d58";else if(i===-ww)c="#e6feff";else if(i<0)c="#aef3fb";else if(i===0)c="#ffffff";else if(i<ww)c="#5fd0ea";else c="#2b93c4";
-      if(j===0&&i!==0)continue;
-      px(g,cx+i,y,j===0?"#0f3d58":c);
+      let c;if(i<-ww||i>ww)c=P2[0];else if(i===-ww)c=P2[1];else if(i<0)c=P2[2];else if(i===0)c=P2[3];else if(i<ww)c=P2[4];else c=P2[5];
+      if(j===0&&i!==0)continue;px(g,cx+i,y,j===0?P2[0]:c);
     }
   }
 }
-function crystals(g,x,by,s){
-  shard(g,x-Math.round(s*0.3),by,Math.round(s*0.6),2,-1.1);
-  shard(g,x+Math.round(s*0.32),by,Math.round(s*0.72),3,1);
-  shard(g,x,by,s,3,0.1);
-  shard(g,x+Math.round(s*0.14),by,Math.round(s*0.38),1,0.4);
+const ICEP=["#123a5a","#e6feff","#bdf4fb","#ffffff","#7fd6ee","#3a9ccc"];
+function crystals(g,x,by,s,pal){
+  shard(g,x-Math.round(s*0.3),by,Math.round(s*0.6),2,-1.1,pal);
+  shard(g,x+Math.round(s*0.32),by,Math.round(s*0.72),3,1,pal);
+  shard(g,x,by,s,3,0.1,pal);
+  shard(g,x+Math.round(s*0.14),by,Math.round(s*0.38),1,0.4,pal);
+}
+function vnoise(x,y,s,seed=1){const X=Math.floor(x/s),Y=Math.floor(y/s),fx=x/s-X,fy=y/s-Y,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  const a=hash(X+seed,Y),b=hash(X+1+seed,Y),c=hash(X+seed,Y+1),d=hash(X+1+seed,Y+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function blobs(r,M,x0,x1,y0,y1,clip,R,k=1){
+  const[a,b,c,d]=TUNE.blob;
+  for(let y=y0;y<y1;y+=Math.round((c+d)/2*k*0.9)){for(let x=x0+R()*a*k;x<x1;x+=a*k+R()*(b-a)*k*0.8){
+    r.put({e:[x,y+R()*4,(a+R()*(b-a))*k,(c+R()*(d-c))*k]},M,null,clip)}}
 }
 
 function build(){
@@ -547,99 +572,99 @@ function build(){
   const vw=rect.width,vh=Math.max(rect.height,innerHeight);
   P=Math.max(2,Math.round(Math.min(innerHeight/220,vw/195)));
   W=Math.ceil(vw/P);H=Math.ceil(vh/P);cv.width=W;cv.height=H;
-  const narrow=vw<=820,R=rng(42),mh=Math.min(H,260);
+  const narrow=vw<=820,R=rng(42),k=narrow?0.6:1;
 
   /* sky */
   sky=layer();const s=sky.getContext("2d");
-  const bands=["#5fd2e6","#72dbea","#86e3ee","#9beaf1","#b2f0f3","#c9f5f3"],bh=H/bands.length;
+  const bands=TUNE.sky,bh=H/bands.length;
   bands.forEach((c,i)=>{s.fillStyle=c;s.fillRect(0,Math.floor(i*bh),W,Math.ceil(bh)+1)});
-  for(let i=1;i<bands.length;i++){const y0=Math.floor(i*bh);for(let x=0;x<W;x++){if((x&1)===0)px(s,x,y0-1,bands[i]);if(x&1)px(s,x,y0,bands[i-1]);if(x%4===0)px(s,x,y0-2,bands[i])}}
+  for(let i=1;i<bands.length;i++){const y0=Math.floor(i*bh);for(let x=0;x<W;x++){if((x&1)===0)px(s,x,y0-1,bands[i]);if(x&1)px(s,x,y0,bands[i-1])}}
 
-  /* layout */
-  const groundY=narrow?H-10:H-Math.max(12,Math.round(H*0.065));
-  const plateauY=narrow?groundY-52:Math.round(H*0.64);
-  const plateauR=Math.round(W*(narrow?0.56:0.45));
-  const pillarX=Math.round(W*(narrow?0.80:0.70)),pillarW=narrow?24:Math.round(W*0.08);
-  const pillarY=narrow?groundY-30:Math.round(H*0.75);
-  const fx=Math.round(W*0.84),ledgeY=groundY-22,topY=Math.round(H*0.5);
+  /* layout (mirrors the flyer) */
+  const groundY=narrow?H-10:H-Math.max(10,Math.round(H*0.055));
+  const plateauY=narrow?groundY-52:Math.round(H*0.645);
+  const plateauR=Math.round(W*(narrow?0.56:0.445));
+  const pillarX=Math.round(W*(narrow?0.80:0.70)),pillarW=narrow?24:Math.round(W*0.085);
+  const pillarY=narrow?groundY-30:Math.round(H*0.745);
+  const canopyY=Math.round(H*0.55);
   L={groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow};
 
   terrain=layer();const g=terrain.getContext("2d");
-  /* far: cloud bank + mountains */
-  for(let i=0;i<7;i++)cloud(g,Math.round(W*(0.0+i*0.085)),plateauY-Math.round(mh*0.16)+(i%2)*3,6+(i%3)*2,0.9);
-  mountain(g,Math.round(W*(narrow?0.3:0.27)),plateauY+4,Math.round(mh*0.3),Math.round(W*(narrow?0.5:0.3)));
-  mountain(g,Math.round(W*(narrow?0.62:0.56)),groundY,Math.round(mh*0.42),Math.round(W*(narrow?0.5:0.28)));
-  if(!narrow)mountain(g,Math.round(W*0.64),groundY,Math.round(mh*0.3),Math.round(W*0.2));
+  /* background: faint cloud bank + small checker crags */
+  for(let i=0;i<6;i++)cloud(g,Math.round(W*(0.02+i*0.1)),Math.round(H*(0.42+(i%3)*0.04)),5+(i%2)*2,0.8);
+  [[0.5,0.40,7],[0.58,0.47,6],[0.02,0.44,6],[0.36,0.36,5]].forEach(([fx2,fy,sz])=>cloud(g,Math.round(W*fx2),Math.round(H*fy),sz,1.6));
+  crag(g,Math.round(W*(narrow?0.2:0.13)),plateauY+2,Math.round(W*0.12),Math.round(H*(narrow?0.06:0.12)));
+  crag(g,Math.round(W*(narrow?0.45:0.47)),groundY,Math.round(W*(narrow?0.2:0.12)),Math.round(H*(narrow?0.08:0.16)));
 
-  /* rocks (shaded blobs) */
   const r=new Rast(W,H);
-  const jag=y=>Math.round(Math.sin(y*0.37)*2+Math.sin(y*0.11)*3+hash(y,7)*2);
-  // ground
-  r.put({r:[0,groundY,W,H]},DIRTM,"gb");r.put({r:[0,groundY,plateauR+8,H]},GREY,"gb2");
-  for(let y=groundY+1;y<H+8;y+=6)for(let x=-8+((y/6)&1)*6;x<W+12;x+=12){const left=x<plateauR+8;r.put({e:[x+R()*4,y+R()*2,7+R()*4,4+R()*2]},left?GREY:DIRTM,null,(xx,yy)=>yy>=groundY)}
-  // boulders sitting on the plateau (behind animals)
-  const bx=Math.round(W*(narrow?0.09:0.075)),br=narrow?17:24;
-  r.put({e:[bx,plateauY+2,br,br*0.95],ymax:plateauY+3},GREYL,"bo1");
-  r.put({e:[bx+br*0.55,plateauY-br*0.25,br*0.5,br*0.5]},GREYL,"bo1b");
-  r.put({e:[bx-br*0.45,plateauY-br*0.15,br*0.45,br*0.55]},GREYL,"bo1c");
-  const bx2=Math.round(plateauR*(narrow?0.62:0.58)),br2=narrow?9:13;
-  r.put({e:[bx2,plateauY+2,br2*1.4,br2],ymax:plateauY+3},GREYL,"bo2");
-  // plateau
-  const pm=(x,y)=>y>=plateauY&&y<=groundY&&x<plateauR+jag(y);
-  r.put({r:[-1,plateauY,plateauR+10,groundY+1]},GREY,"pbase",pm);
-  let row=0;for(let y=plateauY-1;y<groundY+6;y+=6+Math.floor(R()*4),row++)for(let x=-10+R()*8;x<plateauR+16;x+=9+R()*10)r.put({e:[x,y+R()*3,6+R()*9,4+R()*5]},GREY,null,pm);
-  // cave hole + rim
-  const ch=narrow?24:Math.min(30,Math.round((groundY-plateauY)*0.46)),cx=Math.round(plateauR*(narrow?0.36:0.42)),cw=narrow?16:Math.round(ch*0.8);
-  r.put({e:[cx,groundY+1,cw,ch],ymax:groundY},0);
-  for(let k=0;k<=9;k++){const a=Math.PI*k/9,rx=k%2?5:6;r.put({e:[cx+Math.cos(a)*(cw+2.5),groundY+1-Math.sin(a)*(ch+2.5),rx,4.6]},DPURP,"rim"+k)}
-  // pillar
-  const flare=y=>(y<pillarY+7?pillarY+7-y:0)+(y>groundY-8?Math.round((y-groundY+8)*0.6):0)+Math.round(Math.sin(y*0.5));
-  const pmk=(x,y)=>y>=pillarY&&y<=groundY&&x>=pillarX-flare(y)&&x<pillarX+pillarW+flare(y);
-  r.put({r:[pillarX-20,pillarY,pillarX+pillarW+20,groundY+1]},BRWN,"pib",pmk);
-  row=0;for(let y=pillarY-1;y<groundY+5;y+=7,row++)for(let x=pillarX-12+(row&1)*5;x<pillarX+pillarW+14;x+=10)r.put({e:[x+R()*3,y+R()*2,7+R()*3,4.5+R()*2]},BRWN,null,pmk);
+  /* ground */
+  r.put({r:[0,groundY,W,H]},DIRT2,"gb");
+  blobs(r,DIRT2,-6,W+10,groundY+3,H+8,(x,y)=>y>=groundY,R,0.6*k);
+  blobs(r,ROCKP,-6,plateauR*0.9,groundY+3,H+8,(x,y)=>y>=groundY,R,0.6*k);
+  /* rock tree on the right (under the inventory) */
   if(!narrow){
-    const top=x=>x<fx+24?ledgeY:topY+Math.round(Math.sin(x*0.2)*3+hash(x>>2,9)*3)+(x<fx+32?(fx+32-x)*3:0);
-    const fmk=(x,y)=>x>=fx+(y>ledgeY?Math.round(Math.sin(y*0.3)*1.5):0)&&y>=top(x)&&y<=groundY;
-    r.put({r:[fx-4,topY-8,W,groundY+1]},BRWN,"fb",fmk);
-    row=0;for(let y=topY-2;y<groundY+5;y+=8,row++)for(let x=fx-6+(row&1)*6;x<W+12;x+=12)r.put({e:[x+R()*4,y+R()*3,8+R()*4,5+R()*3]},BRWN,null,fmk);
-    const lx=plateauR+Math.round(W*0.025),lw=Math.round(W*0.05),ly=groundY-12;
-    r.put({r:[lx,ly,lx+lw,groundY+1]},GREY,"ml1");r.put({e:[lx+lw*0.3,ly+6,lw*0.35,4]},GREY,"ml2",(x,y)=>y>=ly);
-    L.mid={lx,lw,ly};L.ledge={x:fx+3,y:ledgeY};
+    const left=y=>{const t=(y-canopyY)/(groundY-canopyY);const u=Math.max(0,Math.min(1,(t-0.1)/0.35)),sm=u*u*(3-2*u);return W*(0.62+0.16*sm-(t>0.78?(t-0.78)*0.5:0))+Math.sin(y*0.4)*1.5};
+    const tm=(x,y)=>y>=canopyY+Math.round(Math.max(0,(W*0.66-x))*0.25)&&y<=groundY&&x>=left(y);
+    r.put({r:[W*0.55,canopyY,W,groundY+1]},TREE,"tb",tm);
+    blobs(r,TREE,W*0.56,W+10,canopyY,groundY+6,tm,R,1);
+    blobs(r,TREEG,W*0.6,W+10,canopyY-2,canopyY+10,tm,R,0.5);
   }
-  g.drawImage(r.render(false),0,0);
+  /* pillar where the dog stands */
+  const flare=y=>(y<pillarY+6?pillarY+6-y:0)+(y>groundY-8?Math.round((y-groundY+8)*0.7):0)+Math.round(Math.sin(y*0.5));
+  const pmk=(x,y)=>y>=pillarY&&y<=groundY&&x>=pillarX-flare(y)&&x<pillarX+pillarW+flare(y);
+  r.put({r:[pillarX-20,pillarY,pillarX+pillarW+20,groundY+1]},TREE,"pib",pmk);
+  blobs(r,TREE,pillarX-16,pillarX+pillarW+16,pillarY,groundY+4,pmk,R,0.55);
+  /* plateau */
+  const jag=y=>Math.round(Math.sin(y*0.21)*1.5+Math.sin(y*0.07)*3+hash(y>>1,7)*1.5)-Math.round(Math.max(0,Math.min(1,(y-plateauY-4)/14))*5);
+  const pm=(x,y)=>y>=plateauY&&y<=groundY&&x<plateauR+jag(y);
+  r.put({r:[-1,plateauY,plateauR+12,groundY+1]},ROCKP,"pbase",pm);
+  blobs(r,ROCKP,-12,plateauR+18,plateauY,groundY+6,pm,R,k);
+  blobs(r,ROCKP2,-12,plateauR+18,plateauY,plateauY+14,pm,R,0.6*k);
+  /* boulders on top */
+  const bx=Math.round(W*(narrow?0.09:0.085)),br=narrow?16:26;
+  r.put({e:[bx,plateauY+2,br,br*0.9],ymax:plateauY+3},ROCKP2,"bo1");
+  r.put({e:[bx+br*0.6,plateauY-br*0.2,br*0.55,br*0.55]},ROCKP2,"bo1b");
+  /* mid step with flowers */
+  let mid=null;
+  if(!narrow){const lx=plateauR+Math.round(W*0.01),lw=Math.round(W*0.06),ly=Math.round(H*0.84);
+    const mm=(x,y)=>x>=lx+(y<ly+3?2-(y-ly):0)&&x<lx+lw-(y<ly+3?2-(y-ly):0)&&y>=ly&&y<=groundY;r.put({r:[lx,ly,lx+lw,groundY+1]},ROCKP2,"ml",mm);blobs(r,ROCKP2,lx,lx+lw,ly,groundY+3,mm,R,0.45);mid={lx,lw,ly}}
+  /* low step bottom-left (golden mushroom) */
+  let step=null;if(!narrow){const sw=Math.round(W*0.075),sy=groundY-11;const sm=(x,y)=>x<sw-(y<sy+3?2-(y-sy):0)&&y>=sy&&y<=groundY;r.put({r:[-1,sy,sw,groundY+1]},ROCKP2,"st",sm);blobs(r,ROCKP2,-4,sw,sy,groundY+3,sm,R,0.45);step={sw,sy}}
+  /* cave hole */
+  const ch=narrow?24:Math.min(30,Math.round((groundY-plateauY)*0.45)),cx=Math.round(plateauR*(narrow?0.36:0.47)),cw=narrow?16:Math.round(ch*0.78);
+  r.put({e:[cx,groundY+1,cw,ch],ymax:groundY},0);
+  // ambient occlusion: darker toward bottom of cliff, around the cave and under grass
+  const ao=(x,y)=>{let a=0;if(y>=plateauY&&y<groundY&&x<plateauR+6){a+=((y-plateauY)/(groundY-plateauY))*0.25;if(y<plateauY+5)a+=0.35;else if(y<plateauY+18)a-=0.35*(1-(y-plateauY-5)/13);
+      const dn=Math.sqrt(((x-cx)/(cw+18))**2+((y-groundY)/(ch+16))**2);if(dn<1)a+=(1-dn)*1.1}
+    a+=(vnoise(x,y,18,3)-0.5)*TUNE.big+(vnoise(x,y,7,9)-0.5)*TUNE.big*0.5;
+    if(y>=groundY)a+=0.3+(y-groundY)*0.02;if(x>=W*0.6&&y>canopyY+8&&y<canopyY+30)a+=0.35*(1-(y-canopyY-8)/22);return a};
+  g.drawImage(r.render(false,{soft:TUNE.rockSoft,noise:TUNE.rockNoise,flat:TUNE.flat,ao:(x,y)=>ao(x,y)*TUNE.ao}),0,0);
 
-  /* cave interior with layered, dithered shadow */
+  /* cave interior */
   for(let y=groundY-ch-1;y<=groundY;y++)for(let x=cx-cw;x<=cx+cw;x++){
-    if(((x+0.5-cx)/cw)**2+((y+0.5-groundY-1)/ch)**2>1)continue;
-    if(r.m[y*W+x])continue;
-    const n=Math.sqrt(((x+0.5-cx)/cw)**2+((y+0.5-groundY-1)/ch)**2);
-    const top=Math.max(0,(groundY-y)/ch-0.45);
-    let v=n-top*0.5+(x<cx?0.05:0);
-    const T=[0.93,0.82,0.68,0.5],C=["#5d4280","#422c62","#2c1c48","#1b1032","#0c0617"];
-    let bi=T.findIndex(th=>v>th);if(bi<0)bi=4;
-    const near=T.findIndex(th=>Math.abs(v-th)<0.025);if(near>=0&&((x+y)&1))bi=v>T[near]?near+1:near;
+    if(((x+0.5-cx)/cw)**2+((y+0.5-groundY-1)/ch)**2>1||r.m[y*W+x])continue;
+    const n=Math.sqrt(((x+0.5-cx)/cw)**2+((y+0.5-groundY-1)/ch)**2),top=Math.max(0,(groundY-y)/ch-0.4);
+    let v=n-top*0.45+(x<cx?0.04:0);
+    const T=[0.94,0.84,0.7],C=["#4a3a62","#2f2444","#1a1228","#0b0712"];
+    let bi=T.findIndex(th=>v>th);if(bi<0)bi=3;
+    const near=T.findIndex(th=>Math.abs(v-th)<0.03);if(near>=0&&((x+y)&1))bi=v>T[near]?near+1:near;
     px(g,x,y,C[bi]);
   }
-  // stalactites
-  for(let k=0;k<5;k++){const sx=Math.round(cx-cw*0.6+k*cw*0.3);let sy=groundY-ch;while(sy<groundY&&r.m[sy*W+sx])sy++;const len=2+((k*7)%4);
-    for(let j=0;j<len;j++){const hw=Math.max(0,Math.round((len-j)/2)-1);for(let i=-hw;i<=hw;i++)px(g,sx+i,sy+j,j===len-1?"#0c0617":i<0?"#4c4366":"#2a2238")}}
-  // floor glow + specks
-  for(let x=cx-cw+4;x<cx+cw-3;x++)if(hash(x,77)<0.5)px(g,x,groundY,"#2c1c48");
-  const Rs=rng(5);for(let k=0;k<12;k++){const a=Rs()*Math.PI,rr=0.2+Rs()*0.6;px(g,Math.round(cx+Math.cos(a)*cw*rr),Math.round(groundY-Math.sin(a)*ch*rr),k%3?"#3fb8d8":"#c9fbff")}
-  // crystals in rim + big clusters
-  [[0.8,-1],[0.62,1],[0.4,-1],[0.2,1]].forEach(([a,l],k)=>{const ang=Math.PI*a;shard(g,Math.round(cx+Math.cos(ang)*(cw+2)),Math.round(groundY-Math.sin(ang)*(ch+2))+3,5+(k%2)*3,1,l*0.7)});
-  crystals(g,cx+cw+8,groundY+1,Math.round(ch*0.95));
-  crystals(g,cx-cw-5,groundY+1,Math.round(ch*0.5));
+  // teal crystals lining the cave mouth (like the flyer)
+  const TEAL=["#0c3c4a","#9af6f2","#5fe0e0","#d8ffff","#2fb8c4","#168a98"];
+  [[0.93,6],[0.85,8],[0.74,5]].forEach(([fa,h])=>{const a=Math.PI*fa;shard(g,Math.round(cx+Math.cos(a)*(cw-2)),Math.round(groundY-Math.sin(a)*(ch-2))+4,h,1,0.3,TEAL)});
+  crystals(g,cx-cw+4,groundY+1,9,TEAL);
+  crystals(g,cx+cw+7,groundY+1,Math.round(ch*0.85),ICEP);
 
   /* grass */
   grass(g,0,W,groundY,R);
   grass(g,-1,plateauR+jag(plateauY)+1,plateauY,R);
-  grass(g,pillarX-7,pillarX+pillarW+8,pillarY-1,R);
-  if(!narrow){grass(g,fx,fx+24,ledgeY-1,R);grass(g,fx+32,W+1,topY-1,R);const{lx,lw,ly}=L.mid;grass(g,lx-1,lx+lw+1,ly-1,R);
-    g.drawImage(SP.fy,lx+1,ly-14);g.drawImage(SP.fy,lx+8,ly-13);}
-  /* foreground decoration */
-  g.drawImage(SP.fp,2,groundY-13);g.drawImage(SP.fy,10,groundY-12);g.drawImage(SP.gshroom,18,groundY-12);
-  if(!narrow){g.drawImage(SP.fp,Math.round(W*0.79),groundY-13);g.drawImage(SP.fy,Math.round(W*0.5),groundY-12)}
+  grass(g,pillarX-6,pillarX+pillarW+7,pillarY-1,R);
+  if(!narrow){grass(g,Math.round(W*0.64),W+1,canopyY+Math.round(W*0.02*0.25)-1,R);
+    const{lx,lw,ly}=mid;grass(g,lx-1,lx+lw+1,ly-1,R);g.drawImage(SP.fy,lx+4,ly-14);g.drawImage(SP.fy,lx+10,ly-13);}
+  /* decoration */
+  if(step){grass(g,-1,step.sw+1,step.sy-1,R);g.drawImage(SP.fp,3,step.sy-14);g.drawImage(SP.gshroom,12,step.sy-12)}else{g.drawImage(SP.fp,2,groundY-13);g.drawImage(SP.gshroom,10,groundY-12)}
+  if(!narrow)L.ledge={x:Math.round(W*0.9),y:groundY};
   L.cave={x:cx-cw,y:groundY-ch};
 }
 
@@ -655,13 +680,13 @@ function draw(now){
   ctx.drawImage(terrain,0,0);
   const{groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow}=L;
   const tick=Math.floor(t*2)%2,on=(img,x,yFeet,dy=0)=>ctx.drawImage(img,Math.round(x),Math.round(yFeet-img.height+1+dy));
-  const c1=Math.round(plateauR*(narrow?0.02:0.1)),c2=c1+31;
+  const c1=Math.round(plateauR*(narrow?0.04:0.16)),c2=c1+30;
   if(!narrow)on(SP.log,c1-12,plateauY+1);
   on(SP.capy,c1,plateauY+1);
   on(SP.capyO,c2,plateauY+1,Math.floor(t*1.3)%3===0?1:0);
-  const mStart=c2+32,mCount=narrow?2:3;let mEnd=mStart;
+  const mStart=c2+34,mCount=narrow?2:3;let mEnd=mStart;
   for(let i=0;i<mCount;i++){const mx=mStart+i*15;if(mx+14<plateauR-2){on(SP.shroom,mx,plateauY+1);mEnd=mx+14}}
-  L.wow={x:Math.round((mStart+mEnd)/2),y:plateauY-24};
+  L.wow={x:Math.round((mStart+mEnd)/2)+8,y:plateauY-30};
   on(SP.dog,pillarX+Math.round(pillarW/2)-16,pillarY,Math.floor(t*3)%7===0?-1:0);
   const chX=Math.round(W*(narrow?0.47:0.545));
   on(SP.nico,chX,groundY+1,tick?0:-1);
@@ -674,8 +699,8 @@ function place(){
   const rsvp=document.getElementById("rsvp"),wow=document.getElementById("wow"),bang=document.getElementById("bang");
   const{chars,wow:w,cave,narrow}=L;
   rsvp.style.left=Math.round(chars.x*P)+"px";rsvp.style.top=Math.round((chars.y-3)*P-18)+"px";
-  wow.style.left=w.x*P+"px";wow.style.top=w.y*P+"px";wow.style.width=(narrow?64:Math.round(P*22))+"px";wow.style.height=(narrow?48:Math.round(P*16))+"px";
-  bang.style.left=Math.round((cave.x-6)*P)+"px";bang.style.top=Math.round((cave.y-8)*P)+"px";bang.style.width=(narrow?48:Math.round(P*15))+"px";bang.style.height=(narrow?40:Math.round(P*12))+"px";
+  wow.style.left=w.x*P+"px";wow.style.top=w.y*P+"px";wow.style.width=(narrow?64:Math.round(P*34))+"px";wow.style.height=(narrow?48:Math.round(P*26))+"px";
+  bang.style.left=Math.round((cave.x-6)*P)+"px";bang.style.top=Math.round((cave.y-8)*P)+"px";bang.style.width=(narrow?48:Math.round(P*22))+"px";bang.style.height=(narrow?40:Math.round(P*18))+"px";
 }
 function resize(){build();seedClouds();draw(performance.now());place()}
 new ResizeObserver(resize).observe(stage);
