@@ -2,27 +2,22 @@
 
 Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 
-## Textos y portada
-- [ ] Poner "Clara y Nico presentan" encima del título TODOVIEJA 2026.
-- [ ] Dejar más claro cuándo es: **31 de diciembre, desde las 14:00**.
-- [ ] Explicar que te puedes sumar en cualquier momento del día:
-  - aperitivo
-  - sobremesa
-  - cena
-  - uvas
-  - fiesta post-uvas
+## Pendiente
+- [ ] Rellenar el **menú** cuando lo tengamos: en `todovieja2026/index.html`, `CONFIG.menu` (mientras esté vacío sale "Coming soon...").
+- [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
+- [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta.
 
-## Inventario y menú de navegación (idea de Clara)
-- [ ] Que el panel de inventario no se vea de entrada: que solo aparezca al pinchar las distintas opciones del menú.
-- [ ] Añadir una opción **Menú** (la comida) que de momento diga "Coming soon...".
-- [ ] Dejar sitio para poner el menú cuando lo tengamos.
+## Hecho (v1.12)
+- [x] "Clara y Nico presentan" encima del título.
+- [x] Fecha más clara: "31 DIC · DESDE LAS 14H!".
+- [x] "Súmate cuando quieras": aperitivo (14h) → sobremesa → cena → uvas (00h) → fiesta.
+- [x] El panel de inventario solo aparece al pinchar las opciones del menú (idea de Clara); cada opción enseña su contenido dentro del panel.
+- [x] Opción **Menú** con "Coming soon..." y sitio para el menú.
+- [x] Una sola playlist (la de la noche, colaborativa); la de la tarde la ponemos nosotros.
+- [x] Invitación a hacer de DJ (en Playlist).
 
-## Música
-- [ ] Dos playlists: una **de tarde** y otra **de noche** (faltan los enlaces de la segunda y sus invitaciones de colaborador).
-- [ ] Invitar a la gente a hacer de DJ.
-
-## Hecho
+## Hecho antes
 - [x] Dominio claraynico.com en GitHub Pages con HTTPS.
 - [x] Escena pixel art basada en el flyer (capibaras, setas, cueva, Laika, gallina, Clara y Nico).
-- [x] Mapa, instrucciones (sólo hielo), playlist de Spotify colaborativa, confirmar asistencia ("Contacta con Clara y Nico").
+- [x] Mapa, instrucciones (sólo hielo), confirmar asistencia ("Contacta con Clara y Nico").
 - [x] Miniatura para compartir por WhatsApp (todovieja2026/og.png).

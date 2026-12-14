@@ -39,7 +39,8 @@
   nav{grid-column:2;justify-self:end;display:flex;gap:clamp(12px,2.4vw,44px);flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap}
   nav button{all:unset;cursor:pointer;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-size:clamp(18px,1.55vw,30px);
       color:#3a4a55;letter-spacing:1px;padding:2px 4px;position:relative}
-  nav button:hover,nav button:focus-visible{color:var(--ink)}
+  nav button:hover,nav button:focus-visible,nav button[aria-expanded="true"]{color:var(--ink)}
+  nav button[aria-expanded="true"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
   nav button:hover::before,nav button:focus-visible::before{content:"▶";position:absolute;left:-18px;font-size:.7em;top:.35em;animation:blink .6s steps(1) infinite}
 
   /* ---------- title ---------- */
@@ -94,26 +95,58 @@
   .burst.wow{animation:pop 2.4s steps(1) infinite}
   .burst.bang{animation:blink 1s steps(1) infinite}
 
-  /* ---------- dialogs ---------- */
-  dialog{border:0;padding:0;background:transparent;max-width:min(640px,92vw);width:100%}
-  dialog::backdrop{background:#10203099;backdrop-filter:blur(1px)}
-  .dlg{padding:26px 28px 22px;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
-  .dlg h3{margin:0 0 14px;padding-right:28px;font-family:"Press Start 2P",monospace;font-size:clamp(14px,1.8vw,20px);font-weight:400;color:var(--purple)}
-  .dlg p{margin:.4em 0}
-  .dlg ul{margin:.3em 0;padding-left:0;list-style:none}
-  .dlg li{margin:.45em 0;padding-left:1.4em;position:relative}
-  .dlg li::before{content:"▶";position:absolute;left:0;font-size:.7em;top:.3em;color:var(--red)}
-  .dlg b{color:var(--red);font-weight:400}
-  .dlg .big{font-family:"Press Start 2P",monospace;font-size:clamp(13px,1.6vw,18px);color:var(--red);line-height:1.6}
-  .dlg dt{color:var(--purple);margin-top:.6em}
-  .dlg dd{margin:0 0 .2em}
+  /* ---------- panel sections (shown inside the pixel inventory frame) ---------- */
+  .presenta{margin:0 0 .5em;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-size:clamp(16px,min(1.5vw,2.9vh),28px);
+     letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),3px 3px 0 var(--ink)}
+  .inv{position:absolute;top:clamp(26px,6vh,70px);left:0;right:0;z-index:5;max-height:calc(100svh - clamp(26px,6vh,70px) - 120px);overflow:visible;
+       animation:popin .18s steps(3)}
+  .inv[hidden]{display:none}
+  .stage.open .ui{z-index:6}
+  .bag,.spark{pointer-events:none}
+  .inv .scroll{overflow:auto;max-height:calc(100svh - clamp(26px,6vh,70px) - 190px);overscroll-behavior:contain}
+  .sec{display:none;text-align:left;font-size:clamp(17px,min(1.45vw,2.8vh),24px);line-height:1.3}
+  .sec.on{display:block}
+  .sec[data-sec="inventario"]{text-align:center}
+  .sec h3{margin:1em 0 .3em;font-family:"Press Start 2P",monospace;font-size:clamp(11px,min(.95vw,1.8vh),15px);font-weight:400;color:var(--purple);line-height:1.5}
+  .sec p{margin:.45em 0}
+  .sec b{color:var(--red);font-weight:500}
+  .sec .big{font-family:"Press Start 2P",monospace;font-size:clamp(12px,min(1.15vw,2.2vh),18px);color:var(--red);line-height:1.6}
+  .sec dl{margin:0}
+  .sec dt{color:var(--purple);margin-top:.7em;font-weight:500}
+  .sec dd{margin:.1em 0 0}
+  .sec .note{font-size:.85em;color:#55555e;margin-top:.8em;text-align:center}
+  .sec .soon{font-family:"Press Start 2P",monospace;font-size:clamp(14px,min(1.4vw,2.6vh),22px);color:var(--red);text-align:center;margin:1.2em 0 .6em;animation:blink 1s steps(1) infinite}
+  .sec .menu-m{margin-top:.8em}
+  .sec .menu-m h3{margin-top:.2em}
+  .sec ul{margin:.2em 0;padding-left:0;list-style:none}
+  .sec li{margin:.3em 0;padding-left:1.3em;position:relative}
+  .sec li::before{content:"▶";position:absolute;left:0;font-size:.65em;top:.35em;color:var(--red)}
+  .sec .btn{font-size:clamp(11px,min(.9vw,1.7vh),13px)}
+  .inv h2{text-align:center}
+
+  /* ---------- "súmate cuando quieras": level-select path ---------- */
+  .fases{text-align:center;margin-top:clamp(10px,7vh,90px)}
+  .fases-t{margin:0 0 .7em;font-family:"Press Start 2P",monospace;font-size:clamp(12px,min(1.15vw,2.2vh),20px);color:var(--purple);
+     text-shadow:2px 2px 0 #fff9,-1px -1px 0 #fff9;line-height:1.5}
+  .ruta{--node:clamp(52px,min(5vw,9.4vh),88px);list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative}
+  .ruta::before{content:"";position:absolute;left:9%;right:9%;top:calc(var(--node)/2 - 2px);height:4px;
+     background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
+  .ruta li{position:relative;display:flex;flex-direction:column;align-items:center;flex:1;min-width:0}
+  .ruta .node{width:var(--node);height:var(--node);display:grid;place-items:center;position:relative}
+  .ruta .node canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+  .ruta .node img{position:relative;width:62%;image-rendering:pixelated}
+  .ruta .lbl{margin-top:.35em;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-weight:500;
+     font-size:clamp(14px,min(1.3vw,2.5vh),24px);line-height:1.1;color:var(--ink);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+  .ruta .hr{font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),14px);color:var(--red);margin-top:.35em;text-shadow:1px 1px 0 #fff}
+  @keyframes popin{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+
   .btn{all:unset;cursor:pointer;display:inline-block;margin-top:14px;padding:10px 16px;background:var(--orange);color:#fff;
        font-family:"Press Start 2P",monospace;font-size:13px;text-shadow:2px 2px 0 #a24500;
        box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),inset -4px -4px 0 #c25400}
   .btn:hover,.btn:focus-visible{background:#ffa53d}
-  .close{all:unset;cursor:pointer;position:absolute;top:8px;right:12px;font-family:"Press Start 2P",monospace;font-size:14px;padding:6px}
-  .more{display:block;text-align:right;font-size:20px;color:#777;margin-top:10px;animation:blink .8s steps(1) infinite}
-
+  .close{all:unset;cursor:pointer;position:absolute;top:10px;right:14px;z-index:3;font-family:"Press Start 2P",monospace;font-size:14px;padding:6px}
+  .close:hover,.close:focus-visible{color:var(--red)}
+  
   img.px{image-rendering:pixelated;display:block;width:100%;height:auto}
   .hearts img.px{width:39px}
   .bag img.px{width:100%}
@@ -135,7 +168,13 @@
     nav button{font-size:16px;letter-spacing:0}
     .hearts{grid-row:1}
     .left{grid-row:3;padding-top:18px}
-    .right{grid-column:1;grid-row:4;padding-top:40px;padding-left:14px;padding-right:20px}
+    .right{grid-column:1;grid-row:4;padding-top:26px;padding-left:0;padding-right:0;position:static}
+    .inv{position:fixed;top:132px;left:24px;right:24px;max-height:calc(100svh - 120px);z-index:20}
+    .inv .scroll{max-height:calc(100svh - 200px)}
+    .fases-t{font-size:11px}
+    .ruta{--node:46px}
+    .ruta .lbl{font-size:11px;letter-spacing:-.2px}
+    .presenta{font-size:14px}
     .bag{width:76px;left:-20px;top:-40px}
     .spark.sp1{left:90px}.spark.sp2{right:60px}
     .inv{padding:22px 16px 16px}
@@ -153,26 +192,83 @@
   <div class="ui">
     <div class="hearts" id="hearts" aria-label="3 vidas"></div>
     <nav aria-label="Menú">
-      <button data-open="d-mapa">Mapa</button>
-      <button data-open="d-instr">Instrucciones</button>
-      <button data-open="d-playlist">Playlist</button>
-      <button data-open="d-ayuda">Ayuda</button>
+      <button data-open="mapa">Mapa</button>
+      <button data-open="inventario">Inventario</button>
+      <button data-open="menu">Menú</button>
+      <button data-open="playlist">Playlist</button>
+      <button data-open="ayuda">Ayuda</button>
     </nav>
 
     <section class="left">
+      <p class="presenta">Clara y Nico presentan</p>
       <h1>TODOVIEJA<span class="yr">2026</span></h1>
       <p class="sub a">EMPIEZA LA AVENTURA...</p>
-      <p class="sub b">DESDE LAS 14H!</p>
+      <p class="sub b">31 DIC · DESDE LAS 14H!</p>
     </section>
 
     <aside class="right">
-      <div class="pixbox inv">
+      <div class="fases" id="fases">
+        <p class="fases-t">Súmate cuando quieras</p>
+        <ol class="ruta" id="ruta"></ol>
+      </div>
+      <div class="pixbox inv" id="panel" hidden role="dialog" aria-modal="false" aria-label="Información">
         <div class="bag" id="bag"></div>
-        <h2>Inventario</h2>
-        <div class="items" id="items"></div>
-        <p class="tip" id="tip">&nbsp;</p>
-        <p class="addr" id="addr"></p>
-        <div class="ice"><span class="ico"></span><span>Sólo hielo</span><span class="ico"></span></div>
+        <button class="close" id="panel-close" aria-label="Cerrar">X</button>
+        <div class="scroll">
+
+        <section class="sec" data-sec="inventario">
+          <h2>Inventario</h2>
+          <div class="items" id="items"></div>
+          <p class="tip" id="tip">&nbsp;</p>
+          <p class="addr" id="addr"></p>
+          <div class="ice"><span class="ico"></span><span>Sólo hielo</span><span class="ico"></span></div>
+          <p class="note"><b>No</b> traigáis nada de comer ni de beber: ya está todo en el inventario. Lo único que necesitas es <b>hielo</b> (una bolsa por cabeza).</p>
+        </section>
+
+        <section class="sec" data-sec="mapa">
+          <h2>Mapa</h2>
+          <p class="big" data-addr></p>
+          <p id="metro"></p>
+          <p id="when"></p>
+          <a class="btn" id="maps" target="_blank" rel="noopener">ABRIR EN MAPS ▶</a>
+        </section>
+
+        <section class="sec" data-sec="menu">
+          <h2>Menú</h2>
+          <div id="menu"></div>
+        </section>
+
+        <section class="sec" data-sec="playlist">
+          <h2>Playlist</h2>
+          <p>La música de la tarde, tranquila y de cocktail, la ponemos nosotros.</p>
+          <p>Para la <b>noche</b>, la banda sonora la hacemos entre todos: añade 2 o 3 canciones que no pueden faltar para cerrar el año.</p>
+          <div id="pl"></div>
+          <h3>¿Te animas a pinchar?</h3>
+          <p>Coge los platos un rato: prepara tu selección y avísanos para guardarte un turno de <b>DJ</b>.</p>
+        </section>
+
+        <section class="sec" data-sec="ayuda">
+          <h2>Ayuda</h2>
+          <dl>
+            <dt>¿Tengo que llegar a las 14h?</dt>
+            <dd>No. La partida dura todo el día: súmate al aperitivo, a la sobremesa, a la cena, a las uvas o a la fiesta de después.</dd>
+            <dt>¿Puedo traer a alguien?</dt>
+            <dd>Pregúntanos antes, que el mapa es pequeño.</dd>
+            <dt>¿Hay que disfrazarse?</dt>
+            <dd>No es obligatorio, pero los outfits retro dan vida extra.</dd>
+            <dt>¿Me he perdido?</dt>
+            <dd>Escríbenos a Clara o a Nico.</dd>
+          </dl>
+        </section>
+
+        <section class="sec" data-sec="rsvp">
+          <h2>Confirma asistencia</h2>
+          <p>¿Te unes a la partida?</p>
+          <p class="big">Contacta con Clara y Nico</p>
+          <p>y te apuntamos al equipo. Dinos a qué fase vienes: aperitivo, sobremesa, cena, uvas o fiesta.</p>
+          <p>Y recuerda: <b>sólo hielo</b>.</p>
+        </section>
+        </div>
       </div>
     </aside>
   </div>
@@ -180,63 +276,8 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia</button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.11</div>
+  <div class="ver" id="ver">v1.12</div>
 </div>
-
-<!-- ============ dialogs ============ -->
-<dialog id="d-mapa"><div class="pixbox dlg">
-  <button class="close" aria-label="Cerrar">X</button>
-  <h3>&gt; MAPA</h3>
-  <p class="big" data-addr></p>
-  <p id="metro"></p>
-  <a class="btn" id="maps" target="_blank" rel="noopener">ABRIR EN MAPS ▶</a>
-</div></dialog>
-
-<dialog id="d-instr"><div class="pixbox dlg">
-  <button class="close" aria-label="Cerrar">X</button>
-  <h3>&gt; INSTRUCCIONES</h3>
-  <ul>
-    <li id="when"></li>
-    <li>Dónde: <span data-addr></span>.</li>
-    <li><b>NO</b> traigáis nada de comer ni de beber. Ya está todo en el inventario.</li>
-    <li>El único objeto que necesitas para entrar:</li>
-  </ul>
-  <p class="big" style="text-align:center;font-family:VT323,monospace;font-size:40px;line-height:1">🧊 SÓLO HIELO 🧊</p>
-  <p style="text-align:center">(una bolsa por cabeza y llegamos al final de la partida)</p>
-  <span class="more">▼</span>
-</div></dialog>
-
-<dialog id="d-playlist"><div class="pixbox dlg">
-  <button class="close" aria-label="Cerrar">X</button>
-  <h3>&gt; PLAYLIST</h3>
-  <p>La banda sonora la ponemos entre todos.</p>
-  <p id="pl-txt">Escúchala para ir calentando. ¿Falta alguna que no puede sonar para cerrar el año? Pídenosla.</p>
-  <div id="pl"></div>
-</div></dialog>
-
-<dialog id="d-ayuda"><div class="pixbox dlg">
-  <button class="close" aria-label="Cerrar">X</button>
-  <h3>&gt; AYUDA</h3>
-  <dl>
-    <dt>¿Tengo que llegar a las 14h?</dt>
-    <dd>No. La partida dura todo el día: entra cuando puedas.</dd>
-    <dt>¿Puedo traer a alguien?</dt>
-    <dd>Pregúntanos antes, que el mapa es pequeño.</dd>
-    <dt>¿Hay que disfrazarse?</dt>
-    <dd>No es obligatorio, pero los outfits retro dan vida extra.</dd>
-    <dt>¿Me he perdido?</dt>
-    <dd>Escríbenos a Clara o a Nico.</dd>
-  </dl>
-</div></dialog>
-
-<dialog id="d-rsvp"><div class="pixbox dlg">
-  <button class="close" aria-label="Cerrar">X</button>
-  <h3>&gt; CONFIRMA ASISTENCIA</h3>
-  <p>¿Te unes a la partida?</p>
-  <p class="big">Contacta con Clara y Nico</p>
-  <p>y te apuntamos al equipo.</p>
-  <p>Y recuerda: <b>sólo hielo</b>.</p>
-</div></dialog>
 
 <script>
 /* =====================================================================
@@ -247,8 +288,14 @@ const CONFIG = {
   mapsQuery: "Calle de la Palma 42, 28004 Madrid",
   metro: "Metro: Noviciado (L2) · Tribunal (L1, L10)",
   when: "Cuándo: 31 de diciembre, desde las 14:00 hasta que se acaben las vidas.",
+  // playlist de la noche (colaborativa: la gente añade canciones)
   spotifyUrl: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc",
-  spotifyInvite: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc?si=vb2uvkX4QE2Ch0HzdIV_0A&pt=bbe3b4b51ef09d5b1f23dbf613ca4df6&pi=b4NBeoFSQqS4k",   // enlace de "Invitar como colaboradores" (opcional)      // p.ej. "https://open.spotify.com/playlist/XXXX"
+  spotifyInvite: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc?si=vb2uvkX4QE2Ch0HzdIV_0A&pt=bbe3b4b51ef09d5b1f23dbf613ca4df6&pi=b4NBeoFSQqS4k",
+  // fases del día (icono, nombre, hora opcional)
+  fases: [["aperitivo","Aperitivo","14h"],["sobremesa","Sobremesa",""],["cena","Cena",""],["uvas","Uvas","00h"],["fiesta","Fiesta",""]],
+  // menú: vacío = "coming soon". Ejemplo:
+  // menu: [{momento:"Aperitivo", platos:["Croquetas","Tortilla"]}, {momento:"Cena", platos:["..."]}],
+  menu: [],
   rsvpUrl: "",         // p.ej. un Google Form o "https://wa.me/34600000000?text=Me%20apunto%20a%20TODOVIEJA%202026"
 };
 
@@ -495,6 +542,73 @@ ICON.star=()=>flat([
  ".....kk.....",
  ".....kk.....",
  ".....kk....."],{k:"#1c1e1b",y:"#fbed2c"});
+function oflat(rows,pal){ // flat sprite with an automatic dark outline
+  const w=Math.max(...rows.map(r=>r.length))+2,h=rows.length+2,G=[...Array(h)].map((_,y)=>[...Array(w)].map((_,x)=>{const r=rows[y-1];return r&&r[x-1]&&r[x-1]!=="."?r[x-1]:"."}));
+  const out=G.map((r,y)=>r.map((c,x)=>c!=="."?c:[[0,1],[1,0],[0,-1],[-1,0]].some(([dy,dx])=>(G[y+dy]||[])[x+dx]&&G[y+dy][x+dx]!==".")?"k":"."));
+  return flat(out.map(r=>r.join("")),Object.assign({k:"#1b1b22"},pal))}
+ICON.aperitivo=()=>oflat([
+ "........n.",
+ ".......n..",
+ "RRRRRRRRRR",
+ "wrrrrggrrr",
+ ".wrrrggrr.",
+ "..wrrrrr..",
+ "...wrrr...",
+ "....rr....",
+ "....ww....",
+ "....ww....",
+ "..wwwwww.."],{n:"#6a4a2a",R:"#e85a4a",r:"#c8202a",w:"#eef6fa",g:"#6aa83a"});
+ICON.sobremesa=()=>oflat([
+ "..w..w....",
+ "...w..w...",
+ "..w..w....",
+ "..........",
+ "cccccccc..",
+ "wwwwwwwwww",
+ "wwwwwwwww.w",
+ "wwwwwwwwww",
+ ".wwwwwww..",
+ "ssssssssss"],{c:"#6a3a1a",w:"#f4f4f0",s:"#c8c8d4"});
+ICON.cena=()=>oflat([
+ "...bbbb...",
+ "..bbbbbb..",
+ ".bllbbbbb.",
+ ".blbbbbbb.",
+ ".bbbbbbbb.",
+ "..bbbbbb..",
+ "...bbbb...",
+ "....ww....",
+ "....ww....",
+ "...w..w..."],{b:"#c06a2c",l:"#f0a060",w:"#f6f0dc"});
+ICON.uvas=()=>oflat([
+ "....gG....",
+ "...gGg....",
+ ".pp.pp.pp.",
+ "pPpPpPpPpp",
+ ".pp.pp.pp.",
+ "..pp.pp...",
+ ".pPppPpp..",
+ "..pp.pp...",
+ "...ppp....",
+ "...pPp....",
+ "....p....."],{g:"#4f9e36",G:"#7cc85a",p:"#7a3aa8",P:"#c08ae8"});
+ICON.fiesta=()=>oflat([
+ "....n.....",
+ "....n.....",
+ "..ssSss...",
+ ".sSsssSs..",
+ "sssSsssSs.",
+ "sSsssSsss.",
+ "ssssSsssS.",
+ ".sSsssss..",
+ "..sssSs...",
+ "y.......y.",
+ ".y.....y.."],{n:"#555",s:"#9aa4b8",S:"#ffffff",y:"#ffd84a"});
+function nodeFrame(){ // rounded pixel tile behind each phase icon
+  const n=14,c=document.createElement("canvas");c.width=n;c.height=n;const g=c.getContext("2d"),T=[3,1,1];
+  const sh=(x0,y0,x1,y1,col)=>{g.fillStyle=col;for(let i=0;i<y1-y0;i++){const k=i<T.length?T[i]:(y1-y0-1-i<T.length?T[y1-y0-1-i]:0);g.fillRect(x0+k,y0+i,x1-x0-2*k,1)}};
+  sh(1,1,14,14,"rgba(20,30,40,.25)");sh(0,0,13,13,"#1b1b22");sh(1,1,12,12,"#efeee6");sh(1,10,12,12,"#cfd0c4");sh(1,1,12,2,"#ffffff");
+  return c}
 function iconImg(name,cls){const c=ICON[name]();const i=new Image();i.src=c.toDataURL();i.className="px "+(cls||"");i.alt="";return i}
 
 /* ---------- static UI ---------- */
@@ -517,7 +631,7 @@ let U=5; // css px per frame pixel
 function frameCanvas(el,cls){let c=el.querySelector(":scope>canvas.pxf");if(!c){c=document.createElement("canvas");c.className="pxf "+(cls||"");el.prepend(c)}return c}
 function stepInset(i,n,tab){return i<tab.length?tab[i]:(n-1-i<tab.length?tab[n-1-i]:0)}
 function drawInv(){
-  const el=inv,ow=el.offsetWidth,oh=el.offsetHeight,u=U,pad=3;
+  const el=inv,ow=el.offsetWidth,oh=el.offsetHeight,u=U,pad=3;if(!ow)return;
   const w=Math.ceil(ow/u)+pad*2,h=Math.ceil(oh/u)+pad*2,c=frameCanvas(el);
   c.width=w;c.height=h;c.style.left=(-pad*u)+"px";c.style.top=(-pad*u)+"px";c.style.width=w*u+"px";c.style.height=h*u+"px";
   const g=c.getContext("2d"),T=[4,2,1,1];
@@ -563,23 +677,46 @@ document.querySelectorAll("[data-addr]").forEach(e=>e.textContent=CONFIG.address
 document.getElementById("metro").textContent=CONFIG.metro;
 document.getElementById("when").textContent=CONFIG.when;
 document.getElementById("maps").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.mapsQuery);
-if(CONFIG.spotifyInvite)document.getElementById("pl-txt").textContent="Añade 2 o 3 canciones: las que no pueden faltar para cerrar el año.";
-document.getElementById("pl").innerHTML=CONFIG.spotifyInvite
-  ?`<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ESCUCHAR ▶</a> <a class="btn" href="${CONFIG.spotifyInvite}" target="_blank" rel="noopener">AÑADIR CANCIONES +</a>`
-  :CONFIG.spotifyUrl
-  ?`<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ABRIR EN SPOTIFY ▶</a>`
-  :`<p><b>Cargando playlist...</b> (muy pronto)</p>`;
+document.getElementById("pl").innerHTML=
+  (CONFIG.spotifyInvite?`<a class="btn" href="${CONFIG.spotifyInvite}" target="_blank" rel="noopener">AÑADIR CANCIONES +</a> `:"")+
+  (CONFIG.spotifyUrl?`<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ESCUCHAR ▶</a>`:"");
+{const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ document.getElementById("menu").innerHTML=CONFIG.menu&&CONFIG.menu.length
+  ?CONFIG.menu.map(m=>`<div class="menu-m"><h3>${esc(m.momento)}</h3><ul>${m.platos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")
+  :`<p class="soon">COMING SOON...</p><p style="text-align:center">Estamos cocinando el menú. Vuelve pronto a mirar.</p>`;}
+/* phases path: aperitivo → sobremesa → cena → uvas → fiesta */
+{const ruta=document.getElementById("ruta");
+ CONFIG.fases.forEach(([ico,name,hr])=>{const li=document.createElement("li");const n=document.createElement("div");n.className="node";
+   n.appendChild(nodeFrame());n.appendChild(iconImg(ico));li.appendChild(n);
+   const l=document.createElement("span");l.className="lbl";l.textContent=name;li.appendChild(l);
+   if(hr){const h=document.createElement("span");h.className="hr";h.textContent=hr;li.appendChild(h)}
+   ruta.appendChild(li)})}
 function burstSVG(w,h){const pts=[];const n=10;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?0.72:1;pts.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}
   return `<svg viewBox="-2 -2 ${w+4} ${h+4}" width="100%" height="100%" shape-rendering="crispEdges"><polygon points="${pts.map(p=>p.map(v=>Math.round(v)).join(",")).join(" ")}" fill="#fff" stroke="#1b1b22" stroke-width="2"/></svg>`}
 document.getElementById("wow").innerHTML=burstSVG(60,44)+"<span>wow!</span>";
 document.getElementById("bang").innerHTML=burstSVG(44,36)+"<span>!!!</span>";
 
-/* ---------- dialogs ---------- */
-function openDlg(id){document.getElementById(id).showModal()}
-document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openDlg(b.dataset.open)));
-document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close()});d.querySelector(".close").addEventListener("click",()=>d.close())});
+/* ---------- panel: hidden until a menu option is chosen ---------- */
+const navBtns=[...document.querySelectorAll("[data-open]")];let current=null;
+function openSec(id){
+  if(current===id){closePanel();return}
+  current=id;inv.hidden=false;document.getElementById("stage").classList.add("open");
+  inv.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.dataset.sec===id));
+  navBtns.forEach(b=>b.setAttribute("aria-expanded",b.dataset.open===id?"true":"false"));
+  inv.querySelector(".scroll").scrollTop=0;
+  inv.style.animation="none";void inv.offsetWidth;inv.style.animation="";
+  drawInv();
+  if(history.replaceState)history.replaceState(null,"","#"+id);
+}
+function closePanel(){current=null;inv.hidden=true;document.getElementById("stage").classList.remove("open");navBtns.forEach(b=>b.setAttribute("aria-expanded","false"));if(history.replaceState)history.replaceState(null,"",location.pathname+location.search)}
+navBtns.forEach(b=>{b.setAttribute("aria-expanded","false");b.addEventListener("click",e=>{e.stopPropagation();openSec(b.dataset.open)})});
+document.getElementById("panel-close").addEventListener("click",closePanel);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&current)closePanel()});
+document.addEventListener("click",e=>{if(current&&!inv.contains(e.target)&&!e.target.closest("#rsvp"))closePanel()});
+new ResizeObserver(()=>{if(!inv.hidden)drawInv()}).observe(inv);
 {const r=document.getElementById("rsvp");["mouseenter","focus"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=true;drawBubble(true)}));["mouseleave","blur"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=false;drawBubble(false)}))}
-document.getElementById("rsvp").addEventListener("click",()=>{if(CONFIG.rsvpUrl)window.open(CONFIG.rsvpUrl,"_blank","noopener");else openDlg("d-rsvp")});
+document.getElementById("rsvp").addEventListener("click",e=>{e.stopPropagation();if(CONFIG.rsvpUrl)window.open(CONFIG.rsvpUrl,"_blank","noopener");else openSec("rsvp")});
+{const h=location.hash.slice(1);if(h&&inv.querySelector(`.sec[data-sec="${CSS.escape(h)}"]`))openSec(h)}
 
 const FS={
   dog:{pal:{"o": "#1c1c20", "g": "#55555b", "G": "#6a6a72", "h": "#3a3a40", "D": "#2e2e33", "k": "#0a0a0c", "t": "#ee7080", "p": "#c87880"},rows:[".........o...o..............", "........oho.ogo.............", ".......ohhooggo.............", "......ohhhoopgo.............", "......ohhhogpgo.............", "....oohhhhoppgo.............", "...oGGggggggggo.............", ".ooGgggggggggo............o.", "oGGgggkggggggo...........oGo", "okggggggggggggo.........oggo", "oggggggggggggo..........ogo.", ".ottggggggggo..........oggo.", "..otooooggggoooooooooooggo..", "...o...oggggGGGGGGGGGGGggo..", "......oggggggggggggggggggo..", ".....ogggggggggggggggggggo..", ".....ogggggggggggggggggggo..", "......oggggggggggggggggggo..", "......ohggggggggggggggghgo..", "......ohggohgoooooohggohgo..", "......ohggohgo....ohggohgo..", "......ohggohgo....ohggohgo..", "......ohggohgo....oohgohgo..", ".....ohhggohgo...ohhggohgo..", "......oooo.oo.....oooo.oo..."]},
@@ -703,7 +840,7 @@ function build(){
   const plateauR=Math.round(W*(narrow?0.56:0.445));
   const pillarX=Math.round(W*(narrow?0.80:0.70)),pillarW=narrow?24:Math.round(W*0.085);
   // keep the dog's pillar below the inventory panel so Laika is always visible
-  const sr=stage.getBoundingClientRect(),ir=document.querySelector(".inv").getBoundingClientRect();
+  const sr=stage.getBoundingClientRect(),ir=document.getElementById("fases").getBoundingClientRect();
   const invB=Math.ceil((ir.bottom-sr.top)/P)+(narrow?0:4);
   const pillarY=narrow?groundY-30:Math.min(groundY-14,Math.max(Math.round(H*0.745),invB+SP.dog.height+3));
   const canopyY=Math.round(H*0.46);
@@ -828,7 +965,7 @@ function place(){
   /* RSVP bubble: tail points at the characters; keep it clear of the inventory and of Laika */
   const bw=rsvp.offsetWidth,bh=rsvp.offsetHeight,tx=chars.x*P,tipY=(chars.y-1)*P-4,tail=6*U;
   let left=tx-bw*0.45,top=tipY-tail-bh;
-  const ir=rel(inv),dogL=(L.dogX-2)*P,dogT=(L.pillarY-SP.dog.height)*P;
+  const ir=rel(document.getElementById("fases")),dogL=(L.dogX-2)*P,dogT=(L.pillarY-SP.dog.height)*P;
   if(!narrow){
     if(left+bw>dogL-8&&top+bh>dogT-8)left=dogL-8-bw;
     if(left+bw>ir.l-8&&top<ir.b+10)left=Math.min(left,ir.l-14-bw);
@@ -848,7 +985,7 @@ function place(){
 }
 function resize(){build();seedClouds();draw(performance.now());place()}
 let rq=0;const later=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(resize)};
-new ResizeObserver(later).observe(stage);new ResizeObserver(later).observe(inv);
+new ResizeObserver(later).observe(stage);new ResizeObserver(later).observe(document.getElementById("fases"));
 if(document.fonts)document.fonts.ready.then(later);
 requestAnimationFrame(frame);
 </script>
