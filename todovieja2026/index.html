@@ -308,7 +308,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.17</div>
+  <div class="ver" id="ver">v1.18</div>
 </div>
 
 <script>
@@ -1039,7 +1039,7 @@ function build(){
   if(!narrow){
     const{lx,lw,ly}=mid;grass(g,lx-1,lx+lw+1,ly-1,R);g.drawImage(SP.fy,lx+4,ly-14);g.drawImage(SP.fy,lx+10,ly-13);}
   /* decoration */
-  if(step){grass(g,-1,step.sw+1,step.sy-1,R);g.drawImage(SP.fp,3,step.sy-14);g.drawImage(SP.gshroom,12,step.sy-12)}else{g.drawImage(SP.fp,2,groundY-13);g.drawImage(SP.gshroom,10,groundY-12)}
+  if(step){grass(g,-1,step.sw+1,step.sy-1,R);g.drawImage(SP.fp,3,step.sy-14);g.drawImage(SP.gshroom,12,step.sy-SP.gshroom.height+1)}else{g.drawImage(SP.fp,2,groundY-13);g.drawImage(SP.gshroom,10,groundY-SP.gshroom.height+1)}
   if(!narrow){L.ledge={x:Math.round(W*0.89),y:groundY-11};grass(g,Math.round(W*0.85),W+1,groundY-12,R)}
   L.cave={x:cx-cw,y:groundY-ch};
 }
