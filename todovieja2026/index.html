@@ -308,7 +308,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.19</div>
+  <div class="ver" id="ver">v1.20</div>
 </div>
 
 <script>
@@ -1069,7 +1069,9 @@ function draw(now){
   on(SP.nico,chX,groundY+1,tick?0:-1);
   on(SP.clara,chX+15,groundY+1,tick?-1:0);
   L.chars={x:chX+16,y:groundY-25};
-  if(!narrow&&L.ledge)on(SP.chick,L.ledge.x,L.ledge.y,Math.floor(t*1.5)%3===0?1:0);
+  const peck=Math.floor(t*1.5)%3===0?1:0;
+  if(!narrow&&L.ledge)on(SP.chick,L.ledge.x,L.ledge.y,peck);
+  else if(narrow)on(SP.chick,W-SP.chick.width-1,groundY+1,peck); // phone: on the ground, in front of the dog's rock
 }
 
 function place(){
