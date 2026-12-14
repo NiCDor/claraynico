@@ -198,6 +198,15 @@
     .ruta{--node:42px}
     .ruta .lbl{font-size:11px;letter-spacing:-.2px}
     .presenta{font-size:14px}
+    h1{font-size:min(9.7vw,42px);letter-spacing:0;line-height:1.14;
+       background:
+         repeating-linear-gradient(90deg,transparent 0 .17em,var(--yellow) .17em .2em),
+         repeating-linear-gradient(0deg,transparent 0 .17em,var(--yellow) .17em .2em),
+         linear-gradient(#ffa030,var(--orange) 55%,#f06a00);
+       -webkit-background-clip:text;background-clip:text;
+       filter:drop-shadow(2px 0 0 var(--yellow)) drop-shadow(-2px 0 0 var(--yellow)) drop-shadow(0 2px 0 var(--yellow)) drop-shadow(0 -2px 0 var(--yellow))
+              drop-shadow(1px 0 0 #a84300) drop-shadow(-1px 0 0 #a84300) drop-shadow(0 1px 0 #a84300) drop-shadow(0 -1px 0 #a84300)
+              drop-shadow(3px 3px 0 #7a3000)}
     .bag{width:76px;left:-20px;top:-40px}
     .spark.sp1{left:90px}.spark.sp2{right:60px}
     .inv{padding:22px 16px 16px}
@@ -308,7 +317,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.22</div>
+  <div class="ver" id="ver">v1.23</div>
 </div>
 
 <script>
