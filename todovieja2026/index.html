@@ -111,8 +111,9 @@
   .burst span{position:absolute;inset:0;display:grid;place-items:center;font-family:"VT323",monospace;font-size:clamp(20px,2.6vw,46px)}
   .burst.wow{animation:pop 2.4s steps(1) infinite}
   .burst.bang{animation:blink 1s steps(1) infinite}
-  .burst.guau{z-index:4}
-  .burst.guau[hidden]{display:none}
+  .burst.say{z-index:4}
+  .burst.say span{white-space:nowrap}
+  .burst.say[hidden]{display:none}
 
   /* ---------- panel sections (shown inside the pixel inventory frame) ---------- */
   .presenta{margin:0 0 .5em;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-size:clamp(16px,min(1.5vw,2.9vh),28px);
@@ -319,8 +320,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="burst guau" id="guau" hidden></div>
-  <div class="ver" id="ver">v1.25</div>
+  <div class="ver" id="ver">v1.26</div>
 </div>
 
 <script>
@@ -765,7 +765,6 @@ function burstSVG(w,h){const pts=[];const n=10;for(let i=0;i<n*2;i++){const a=i/
   return `<svg viewBox="-2 -2 ${w+4} ${h+4}" width="100%" height="100%" shape-rendering="crispEdges"><polygon points="${pts.map(p=>p.map(v=>Math.round(v)).join(",")).join(" ")}" fill="#fff" stroke="#1b1b22" stroke-width="2"/></svg>`}
 document.getElementById("wow").innerHTML=burstSVG(60,44)+"<span>wow!</span>";
 document.getElementById("bang").innerHTML=burstSVG(44,36)+"<span>!!!</span>";
-document.getElementById("guau").innerHTML=burstSVG(60,44)+"<span>¡GUAU!</span>";
 
 /* ---------- background music: browsers only allow sound after a click ---------- */
 ICON.speaker=()=>oflat([
@@ -1069,23 +1068,24 @@ function draw(now){
   ctx.drawImage(terrain,0,0);
   const{groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow}=L;
   const tick=Math.floor(t*2)%2,on=(img,x,yFeet,dy=0)=>ctx.drawImage(img,Math.round(x),Math.round(yFeet-img.height+1+dy));
+  const hits=L.hits={},now2=performance.now(),hop=id=>{const k=now2-((L.said||{})[id]||-1e9);return k<120?-2:k<240?-3:k<360?-1:null};
+  const act=(id,img,x,yFeet,dy=0)=>{const h=hop(id);on(img,x,yFeet,h==null?dy:h);hits[id]={x:Math.round(x),y:Math.round(yFeet-img.height+1),w:img.width,h:img.height}};
   const c1=Math.round(plateauR*(narrow?0.03:0.2)),c2=c1+18;
   if(!narrow)on(SP.log,c1-13,plateauY+1);
-  on(SP.capy,c1,plateauY+1);
-  on(SP.capyO,c2,plateauY+1,Math.floor(t*1.3)%3===0?1:0);
+  act("capy",SP.capy,c1,plateauY+1);
+  act("capyO",SP.capyO,c2,plateauY+1,Math.floor(t*1.3)%3===0?1:0);
   const mStart=c2+SP.capyO.width+3,mCount=narrow?2:3;let mEnd=mStart;
   for(let i=0;i<mCount;i++){const mx=mStart+i*15;if(mx+13<plateauR-2){on(SP.shroom,mx,plateauY+1);mEnd=mx+13}}
   L.wow={x:Math.round((mStart+mEnd)/2)+4,y:plateauY-22};
   L.dogX=pillarX+Math.round((pillarW-SP.dog.width)/2);
-  const bk=performance.now()-(L.barkAt||-1e9);
-  on(SP.dog,L.dogX,pillarY,bk<120?-2:bk<240?-3:bk<360?-1:(Math.floor(t*3)%7===0?-1:0));
+  act("dog",SP.dog,L.dogX,pillarY,Math.floor(t*3)%7===0?-1:0);
   const chX=Math.round(W*(narrow?0.47:0.545));
-  on(SP.nico,chX,groundY+1,tick?0:-1);
-  on(SP.clara,chX+15,groundY+1,tick?-1:0);
+  act("nico",SP.nico,chX,groundY+1,tick?0:-1);
+  act("clara",SP.clara,chX+15,groundY+1,tick?-1:0);
   L.chars={x:chX+16,y:groundY-25};
   const peck=Math.floor(t*1.5)%3===0?1:0;
-  if(!narrow&&L.ledge)on(SP.chick,L.ledge.x,L.ledge.y,peck);
-  else if(narrow)on(SP.chick,W-SP.chick.width-1,groundY+1,peck); // phone: on the ground, in front of the dog's rock
+  if(!narrow&&L.ledge)act("chick",SP.chick,L.ledge.x,L.ledge.y,peck);
+  else if(narrow)act("chick",SP.chick,W-SP.chick.width-1,groundY+1,peck); // phone: on the ground, in front of the dog's rock
 }
 
 function place(){
@@ -1117,29 +1117,49 @@ function place(){
   bang.style.left=Math.round((cave.x-3)*P)+"px";bang.style.top=Math.round((cave.y-11)*P)+"px";bang.style.width=(narrow?48:Math.round(P*22))+"px";bang.style.height=(narrow?40:Math.round(P*18))+"px";
   drawFrames();
 }
-/* ---------- Laika: tap her and she barks ---------- */
+/* ---------- tap a character: 8-bit sound + comic bubble ---------- */
 let actx=null;
-function bark(){
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
-    const t0=actx.currentTime;
-    [0,0.2].forEach((d,i)=>{ // two short 8-bit "woofs" with a falling pitch
-      const o=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();
-      o.type="square";f.type="lowpass";f.frequency.value=1400;
-      const t=t0+d,f0=i?520:600;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*0.45,t+0.13);
-      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
-      o.connect(f);f.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+0.18)});
-  }catch(e){}
-  L.barkAt=performance.now();
-  const gu=document.getElementById("guau"),w=Math.round(Math.max(56,P*24)),h=Math.round(Math.max(42,P*18));
-  gu.style.width=w+"px";gu.style.height=h+"px";
-  gu.style.left=Math.round((L.dogX+3)*P)+"px";gu.style.top=Math.round((L.pillarY-SP.dog.height-6)*P-h/2)+"px";
-  gu.hidden=false;clearTimeout(bark.t);bark.t=setTimeout(()=>gu.hidden=true,900);
+function tone(type,f0,f1,at,dur,vol=0.25,lp=2000){ // one synthesized blip with a pitch glide
+  const o=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter(),t=actx.currentTime+at;
+  o.type=type;f.type="lowpass";f.frequency.value=lp;
+  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.85);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(f);f.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+0.02);return{o,g,t}}
+const VOICES={
+  dog:{say:["¡GUAU!","¡GUAU GUAU!"],snd(){tone("square",600,270,0,.16,.28,1400);tone("square",520,234,.2,.16,.28,1400)}},
+  chick:{say:["¡COCOCÓ!","¡CLOC CLOC!","¡KIKIRIKÍ!"],snd(){[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
+    tone("square",620,980,.36,.32,.18,2600)}},
+  capy:{say:["ok i pull up","brrrrr...","modo zen ON"],snd(){ // low lazy purr: a growl wobbled by a fast LFO
+    const v=tone("sawtooth",120,95,0,.6,.3,500),l=actx.createOscillator(),lg=actx.createGain();
+    l.frequency.value=22;lg.gain.value=.2;l.connect(lg);lg.connect(v.g.gain);l.start(v.t);l.stop(v.t+.62)}},
+  capyO:{say:["¡MI MANDARINA!","¡UIK UIK!","¡ESA MANO!"],snd(){tone("triangle",900,1500,0,.1,.35,4000);tone("triangle",1000,1700,.15,.12,.35,4000)}},
+  clara:{say:["¡PACA!"],snd(){tone("square",880,840,0,.1,.18,3000);tone("square",1320,1180,.13,.16,.18,3000)}},
+  nico:{say:["¡ÑAM ÑAM!"],snd(){[0,.12,.32,.44].forEach((d,i)=>tone("square",i%2?170:240,i%2?120:180,d,.09,.26,900))}}
+};
+function speak(id){
+  const V=VOICES[id],hb=L.hits[id];if(!V||!hb)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd()}catch(e){}
+  (L.said=L.said||{})[id]=performance.now();
+  V.n=(V.n||0)+1;const txt=V.say[(V.n-1)%V.say.length];
+  let el=document.getElementById("say-"+id);
+  if(!el){el=document.createElement("div");el.className="burst say";el.id="say-"+id;stage.appendChild(el)}
+  el.innerHTML="<span>"+txt+"</span>";el.hidden=false;el.style.width="auto";
+  const sp=el.querySelector("span"),fs=parseFloat(getComputedStyle(sp).fontSize);
+  const ctx2=document.createElement("canvas").getContext("2d");ctx2.font=fs+"px VT323";
+  const w=Math.round(Math.max(56,P*22,ctx2.measureText(txt).width*1.45+fs*.9)),h=Math.round(Math.max(42,P*16,fs*2));
+  el.innerHTML=burstSVG(w,h).replace("<svg ",'<svg preserveAspectRatio="none" ')+"<span>"+txt+"</span>";
+  el.style.width=w+"px";el.style.height=h+"px";
+  const sw=stage.clientWidth,side={clara:.75,nico:.25}[id]??.5;
+  let cx=(hb.x+hb.w*side)*P;cx=Math.min(sw-w/2-4,Math.max(w/2+4,cx));
+  el.style.left=Math.round(cx)+"px";el.style.top=Math.round(Math.max(h/2+4,(hb.y-4)*P-h/2))+"px";
+  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,1100);
 }
-function onDog(e){if(L.dogX==null)return false;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
-  return x>=L.dogX-1&&x<=L.dogX+SP.dog.width+1&&y>=L.pillarY-SP.dog.height-1&&y<=L.pillarY+1}
+function hitAt(e){if(!L.hits)return null;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
+  const ids=Object.keys(L.hits).reverse(); // topmost drawn first
+  return ids.find(id=>{const b=L.hits[id];return x>=b.x-1&&x<=b.x+b.w+1&&y>=b.y-1&&y<=b.y+b.h+1})||null}
 const clickable=e=>e.target.closest("button,a,.inv,.bubble");
-stage.addEventListener("click",e=>{if(!clickable(e)&&onDog(e)){e.stopPropagation();bark()}},true);
-stage.addEventListener("mousemove",e=>{stage.style.cursor=!clickable(e)&&onDog(e)?"pointer":""});
+stage.addEventListener("click",e=>{const id=!clickable(e)&&hitAt(e);if(id){e.stopPropagation();speak(id)}},true);
+stage.addEventListener("mousemove",e=>{stage.style.cursor=!clickable(e)&&hitAt(e)?"pointer":""});
 
 function resize(){build();seedClouds();draw(performance.now());place()}
 let rq=0;const later=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(resize)};
