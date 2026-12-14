@@ -320,7 +320,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.26</div>
+  <div class="ver" id="ver">v1.27</div>
 </div>
 
 <script>
@@ -1125,6 +1125,9 @@ function tone(type,f0,f1,at,dur,vol=0.25,lp=2000){ // one synthesized blip with 
   o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.85);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(f);f.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+0.02);return{o,g,t}}
+function babble(txt,base){ // Animal-Crossing-style chatter: one blip per syllable-ish
+  const n=Math.min(9,Math.max(3,Math.round(txt.replace(/[^a-zñáéíóú]/gi,"").length/2.6)));
+  for(let i=0;i<n;i++){const f=base*(1+((i*37)%5)/10);tone("square",f,f*.92,i*.085,.07,.14,2400)}}
 const VOICES={
   dog:{say:["¡GUAU!","¡GUAU GUAU!"],snd(){tone("square",600,270,0,.16,.28,1400);tone("square",520,234,.2,.16,.28,1400)}},
   chick:{say:["¡COCOCÓ!","¡CLOC CLOC!","¡KIKIRIKÍ!"],snd(){[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
@@ -1133,26 +1136,33 @@ const VOICES={
     const v=tone("sawtooth",120,95,0,.6,.3,500),l=actx.createOscillator(),lg=actx.createGain();
     l.frequency.value=22;lg.gain.value=.2;l.connect(lg);lg.connect(v.g.gain);l.start(v.t);l.stop(v.t+.62)}},
   capyO:{say:["¡MI MANDARINA!","¡UIK UIK!","¡ESA MANO!"],snd(){tone("triangle",900,1500,0,.1,.35,4000);tone("triangle",1000,1700,.15,.12,.35,4000)}},
-  clara:{say:["¡PACA!"],snd(){tone("square",880,840,0,.1,.18,3000);tone("square",1320,1180,.13,.16,.18,3000)}},
-  nico:{say:["¡ÑAM ÑAM!"],snd(){[0,.12,.32,.44].forEach((d,i)=>tone("square",i%2?170:240,i%2?120:180,d,.09,.26,900))}}
+  clara:{say:["¡PACA!","Sin huesos, como los ojos","Una gira por Soria"],snd(t){if(!/PACA/.test(t))return babble(t,620);
+    tone("square",880,840,0,.1,.18,3000);tone("square",1320,1180,.13,.16,.18,3000)}},
+  nico:{say:["¡ÑAM ÑAM!","¡Ven pacá, orejudo!","¡Mirad, un ovni!"],snd(t){if(!/ÑAM/.test(t))return babble(t,300);
+    [0,.12,.32,.44].forEach((d,i)=>tone("square",i%2?170:240,i%2?120:180,d,.09,.26,900))}}
 };
 function speak(id){
   const V=VOICES[id],hb=L.hits[id];if(!V||!hb)return;
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd()}catch(e){}
-  (L.said=L.said||{})[id]=performance.now();
   V.n=(V.n||0)+1;const txt=V.say[(V.n-1)%V.say.length];
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd(txt)}catch(e){}
+  (L.said=L.said||{})[id]=performance.now();
   let el=document.getElementById("say-"+id);
   if(!el){el=document.createElement("div");el.className="burst say";el.id="say-"+id;stage.appendChild(el)}
   el.innerHTML="<span>"+txt+"</span>";el.hidden=false;el.style.width="auto";
   const sp=el.querySelector("span"),fs=parseFloat(getComputedStyle(sp).fontSize);
   const ctx2=document.createElement("canvas").getContext("2d");ctx2.font=fs+"px VT323";
-  const w=Math.round(Math.max(56,P*22,ctx2.measureText(txt).width*1.45+fs*.9)),h=Math.round(Math.max(42,P*16,fs*2));
-  el.innerHTML=burstSVG(w,h).replace("<svg ",'<svg preserveAspectRatio="none" ')+"<span>"+txt+"</span>";
+  const sw=stage.clientWidth,mw=a=>Math.max(...a.map(l=>ctx2.measureText(l).width))*1.45+fs*.9;
+  let lines=[txt];
+  if(txt.length>15&&mw(lines)>Math.min(sw*.8,fs*8.5)&&txt.includes(" ")){ // too wide: break at the space nearest the middle
+    const sp=[...txt].map((c,i)=>c===" "?i:-1).filter(i=>i>0),mid=sp.reduce((a,b)=>Math.abs(b-txt.length/2)<Math.abs(a-txt.length/2)?b:a);
+    lines=[txt.slice(0,mid),txt.slice(mid+1)]}
+  const w=Math.round(Math.max(56,P*22,mw(lines)*(lines.length>1?1.15:1))),h=Math.round(Math.max(42,P*16,lines.length>1?fs*3.4:fs*2));
+  el.innerHTML=burstSVG(w,h).replace("<svg ",'<svg preserveAspectRatio="none" ')+"<span style='line-height:1;text-align:center'>"+lines.join("<br>")+"</span>";
   el.style.width=w+"px";el.style.height=h+"px";
-  const sw=stage.clientWidth,side={clara:.75,nico:.25}[id]??.5;
+  const side={clara:.75,nico:.25}[id]??.5;
   let cx=(hb.x+hb.w*side)*P;cx=Math.min(sw-w/2-4,Math.max(w/2+4,cx));
   el.style.left=Math.round(cx)+"px";el.style.top=Math.round(Math.max(h/2+4,(hb.y-4)*P-h/2))+"px";
-  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,1100);
+  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,txt.length>12?2000:1100);
 }
 function hitAt(e){if(!L.hits)return null;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
   const ids=Object.keys(L.hits).reverse(); // topmost drawn first
