@@ -100,6 +100,12 @@
       text-align:center;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;
       font-size:clamp(20px,min(2.2vw,4.2vh),44px);line-height:1.15;color:var(--ink);padding:.45em 1.1em .5em;
       animation:bob 1.2s steps(2) infinite}
+  .bubble.rsvp{font-weight:500;animation:bob .7s steps(2) infinite}
+  .bang-b{position:absolute;right:-.55em;top:-.75em;width:1.25em;height:1.25em;display:grid;place-items:center;background:var(--red);color:#fff;
+      font-family:"Press Start 2P",monospace;font-size:.55em;box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);
+      animation:blink .8s steps(1) infinite}
+  .cta{margin-top:clamp(12px,2.2vh,24px);font-size:clamp(11px,min(1.05vw,2vh),17px)!important;padding:12px 18px}
+  .cta:hover,.cta:focus-visible{background:var(--yellow);color:var(--ink);text-shadow:none}
   .burst{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:none}
   .burst svg{display:block}
   .burst span{position:absolute;inset:0;display:grid;place-items:center;font-family:"VT323",monospace;font-size:clamp(20px,2.6vw,46px)}
@@ -184,7 +190,7 @@
     .inv{position:fixed;top:132px;left:24px;right:24px;max-height:calc(100svh - 120px);z-index:20}
     .inv .scroll{max-height:calc(100svh - 200px)}
     .fases-t{font-size:11px}
-    .ruta{--node:46px}
+    .ruta{--node:42px}
     .ruta .lbl{font-size:11px;letter-spacing:-.2px}
     .presenta{font-size:14px}
     .bag{width:76px;left:-20px;top:-40px}
@@ -216,6 +222,7 @@
       <h1>TODOVIEJA<span class="yr">2026</span></h1>
       <p class="sub a">EMPIEZA LA AVENTURA...</p>
       <p class="sub b">31 DIC · DESDE LAS 14H!</p>
+      <button class="btn cta" id="cta">▶ CONFIRMA ASISTENCIA</button>
     </section>
 
     <aside class="right">
@@ -263,7 +270,7 @@
           <h2>Ayuda</h2>
           <dl>
             <dt>¿Tengo que llegar a las 14h?</dt>
-            <dd>No. La partida dura todo el día: súmate al aperitivo, a la sobremesa, a la cena, a las uvas o a la fiesta de después.</dd>
+            <dd>No. La partida dura todo el día: súmate al aperitivo, a la comida, al tardeo, a la cena, a las uvas o a la fiesta de después.</dd>
             <dt>¿Puedo traer a alguien?</dt>
             <dd>Pregúntanos antes, que el mapa es pequeño.</dd>
             <dt>¿Hay que disfrazarse?</dt>
@@ -277,7 +284,7 @@
           <h2>Confirma asistencia</h2>
           <p>¿Te unes a la partida?</p>
           <p class="big">Contacta con Clara y Nico</p>
-          <p>y te apuntamos al equipo. Dinos a qué fase vienes: aperitivo, sobremesa, cena, uvas o fiesta.</p>
+          <p>y te apuntamos al equipo. Dinos a qué fases vienes: aperitivo, comida, tardeo, cena, uvas o fiesta.</p>
           <p>Y recuerda: <b>sólo hielo</b>.</p>
         </section>
         </div>
@@ -285,10 +292,10 @@
     </aside>
   </div>
 
-  <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia</button>
+  <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.14</div>
+  <div class="ver" id="ver">v1.15</div>
 </div>
 
 <script>
@@ -304,7 +311,7 @@ const CONFIG = {
   spotifyUrl: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc",
   spotifyInvite: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc?si=vb2uvkX4QE2Ch0HzdIV_0A&pt=bbe3b4b51ef09d5b1f23dbf613ca4df6&pi=b4NBeoFSQqS4k",
   // fases del día (icono, nombre, hora opcional)
-  fases: [["aperitivo","Aperitivo","14h"],["sobremesa","Sobremesa",""],["cena","Cena",""],["uvas","Uvas","00h"],["fiesta","Fiesta",""]],
+  fases: [["aperitivo","Aperitivo","14h"],["comida","Comida",""],["tardeo","Tardeo",""],["cena","Cena",""],["uvas","Uvas","00h"],["fiesta","Fiesta",""]],
   // menú: vacío = "coming soon". Ejemplo:
   // menu: [{momento:"Aperitivo", platos:["Croquetas","Tortilla"]}, {momento:"Cena", platos:["..."]}],
   menu: [],
@@ -583,7 +590,7 @@ ICON.sobremesa=()=>oflat([
  "wwwwwwwwww",
  ".wwwwwww..",
  "ssssssssss"],{c:"#6a3a1a",w:"#f4f4f0",s:"#c8c8d4"});
-ICON.cena=()=>oflat([
+ICON.comida=()=>oflat([
  "...bbbb...",
  "..bbbbbb..",
  ".bllbbbbb.",
@@ -594,6 +601,26 @@ ICON.cena=()=>oflat([
  "....ww....",
  "....ww....",
  "...w..w..."],{b:"#c06a2c",l:"#f0a060",w:"#f6f0dc"});
+ICON.tardeo=()=>oflat([
+ "......n...",
+ ".....n....",
+ "wwwwwnwww.",
+ "wbbbbnbbw.",
+ "wbbyybbbw.",
+ "wbyyyybbw.",
+ "wbbyybbbw.",
+ "wbbbbbbbw.",
+ "wbbbbbbbw.",
+ "wwwwwwwww."],{n:"#e0262b",w:"#eef6fa",b:"#bfe9f6",y:"#ffd84a"});
+ICON.cena=()=>oflat([
+ "f.f..www..c.",
+ "fff.wwwww.cc",
+ "fff.wrrrw.cc",
+ ".f.wrrgrrwcc",
+ ".f.wrrrrrw.c",
+ ".f..wrrrw..c",
+ ".f..wwwww..c",
+ ".f...www...c"],{f:"#c8c8d4",c:"#c8c8d4",w:"#f4f4f0",r:"#c06a2c",g:"#4f9e36"});
 ICON.uvas=()=>oflat([
  "....gG....",
  "...gGg....",
@@ -678,7 +705,7 @@ function drawBubble(hot){
   const tail=(dx,dy,col,grow)=>{g.fillStyle=col;for(let i=-1;i<tailH;i++){const hw=Math.max(0,Math.round((tailH-i)*0.7))+grow;g.fillRect(tx-hw+dx-Math.round(i*0.25),Y1-1+i+dy,hw*2,1)}};
   shape(X0-1,Y0-1,X1-1,Y1-1,"#868686");tail(-1,-1,"#868686",1);   // offset grey shade (top-left) like the flyer
   shape(X0,Y0,X1,Y1,"#000");tail(0,0,"#000",1);
-  const fill=hot?"#ffe46a":"#d2fbf9";
+  const fill=hot?"#ffffff":"#ffe46a";
   shape(X0+1,Y0+1,X1-1,Y1-1,fill);tail(0,-1,fill,0);
   g.fillStyle=hot?"#fff4b0":"#effffe";g.fillRect(X0+5,Y0+1,X1-X0-10,1);
 }
@@ -698,7 +725,7 @@ document.getElementById("pl").innerHTML=
  document.getElementById("menu").innerHTML=CONFIG.menu&&CONFIG.menu.length
   ?CONFIG.menu.map(m=>`<div class="menu-m"><h3>${esc(m.momento)}</h3><ul>${m.platos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")
   :`<p class="soon">COMING SOON...</p><p style="text-align:center">Estamos cocinando el menú. Vuelve pronto a mirar.</p>`;}
-/* phases path: aperitivo → sobremesa → cena → uvas → fiesta */
+/* phases path: aperitivo → comida → tardeo → cena → uvas → fiesta */
 {const ruta=document.getElementById("ruta");
  CONFIG.fases.forEach(([ico,name,hr])=>{const li=document.createElement("li");const n=document.createElement("div");n.className="node";
    n.appendChild(nodeFrame());n.appendChild(iconImg(ico));li.appendChild(n);
@@ -755,9 +782,10 @@ function closePanel(){current=null;inv.hidden=true;document.getElementById("stag
 navBtns.forEach(b=>{b.setAttribute("aria-expanded","false");b.addEventListener("click",e=>{e.stopPropagation();openSec(b.dataset.open)})});
 document.getElementById("panel-close").addEventListener("click",closePanel);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&current)closePanel()});
-document.addEventListener("click",e=>{if(current&&!inv.contains(e.target)&&!e.target.closest("#rsvp"))closePanel()});
+document.addEventListener("click",e=>{if(current&&!inv.contains(e.target)&&!e.target.closest("#rsvp,#cta"))closePanel()});
 new ResizeObserver(()=>{if(!inv.hidden)drawInv()}).observe(inv);
 {const r=document.getElementById("rsvp");["mouseenter","focus"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=true;drawBubble(true)}));["mouseleave","blur"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=false;drawBubble(false)}))}
+document.getElementById("cta").addEventListener("click",e=>{e.stopPropagation();openSec("rsvp")});
 document.getElementById("rsvp").addEventListener("click",e=>{e.stopPropagation();if(CONFIG.rsvpUrl)window.open(CONFIG.rsvpUrl,"_blank","noopener");else openSec("rsvp")});
 {const h=location.hash.slice(1);if(h&&inv.querySelector(`.sec[data-sec="${CSS.escape(h)}"]`))openSec(h)}
 
