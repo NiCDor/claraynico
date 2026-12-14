@@ -35,6 +35,17 @@
 
   /* ---------- top bar ---------- */
   .hearts{display:flex;gap:4px;align-items:center}
+  .top-l{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);flex-wrap:wrap}
+  .snd{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 8px;background:var(--yellow);
+       font-family:"Press Start 2P",monospace;font-size:clamp(10px,min(.85vw,1.6vh),13px);color:var(--ink);
+       box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),5px 5px 0 0 #0003}
+  .snd[hidden]{display:none}
+  .snd .ico img{width:26px;display:block;image-rendering:pixelated}
+  .snd .t{animation:soft 1s steps(1) infinite}
+  @keyframes soft{50%{opacity:.35}}
+  .snd[aria-pressed="true"]{background:#efeee6}
+  .snd[aria-pressed="true"] .t{animation:none}
+  .snd:hover,.snd:focus-visible{background:#ffe98a}
   .hearts svg{width:30px;height:auto}
   nav{grid-column:2;justify-self:end;display:flex;gap:clamp(12px,2.4vw,44px);flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap}
   nav button{all:unset;cursor:pointer;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-size:clamp(18px,1.55vw,30px);
@@ -166,7 +177,8 @@
     nav{grid-column:1;grid-row:2;justify-self:stretch;justify-content:space-between;gap:6px;margin-top:10px}
     nav{flex-wrap:nowrap;justify-content:space-between;gap:6px}
     nav button{font-size:16px;letter-spacing:0}
-    .hearts{grid-row:1}
+    .top-l{grid-row:1}
+    .snd{font-size:10px}
     .left{grid-row:3;padding-top:18px}
     .right{grid-column:1;grid-row:4;padding-top:26px;padding-left:0;padding-right:0;position:static}
     .inv{position:fixed;top:132px;left:24px;right:24px;max-height:calc(100svh - 120px);z-index:20}
@@ -190,7 +202,7 @@
   <canvas id="scene" aria-hidden="true"></canvas>
 
   <div class="ui">
-    <div class="hearts" id="hearts" aria-label="3 vidas"></div>
+    <div class="top-l"><div class="hearts" id="hearts" aria-label="3 vidas"></div><button class="snd" id="snd" hidden aria-pressed="false"><span class="ico"></span><span class="t">SOUND ON!</span></button></div>
     <nav aria-label="Menú">
       <button data-open="mapa">Mapa</button>
       <button data-open="inventario">Inventario</button>
@@ -276,7 +288,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia</button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.12</div>
+  <div class="ver" id="ver">v1.13</div>
 </div>
 
 <script>
@@ -296,6 +308,8 @@ const CONFIG = {
   // menú: vacío = "coming soon". Ejemplo:
   // menu: [{momento:"Aperitivo", platos:["Croquetas","Tortilla"]}, {momento:"Cena", platos:["..."]}],
   menu: [],
+  // canción de fondo: sube el mp3 a la carpeta todovieja2026 con este nombre (si no existe, no sale el botón)
+  music: "musica.mp3",
   rsvpUrl: "",         // p.ej. un Google Form o "https://wa.me/34600000000?text=Me%20apunto%20a%20TODOVIEJA%202026"
 };
 
@@ -695,6 +709,35 @@ function burstSVG(w,h){const pts=[];const n=10;for(let i=0;i<n*2;i++){const a=i/
   return `<svg viewBox="-2 -2 ${w+4} ${h+4}" width="100%" height="100%" shape-rendering="crispEdges"><polygon points="${pts.map(p=>p.map(v=>Math.round(v)).join(",")).join(" ")}" fill="#fff" stroke="#1b1b22" stroke-width="2"/></svg>`}
 document.getElementById("wow").innerHTML=burstSVG(60,44)+"<span>wow!</span>";
 document.getElementById("bang").innerHTML=burstSVG(44,36)+"<span>!!!</span>";
+
+/* ---------- background music: browsers only allow sound after a click ---------- */
+ICON.speaker=()=>oflat([
+ ".....k......",
+ "....kk......",
+ "kkkkwk......",
+ "kwwwwk......",
+ "kwwwwk......",
+ "kkkkwk......",
+ "....kk......",
+ ".....k......"],{w:"#f4f4f0"});
+ICON.speakerOn=()=>oflat([
+ ".....k....r.",
+ "....kk..r..r",
+ "kkkkwk...r.r",
+ "kwwwwk.r.r.r",
+ "kwwwwk.r.r.r",
+ "kkkkwk...r.r",
+ "....kk..r..r",
+ ".....k....r."],{w:"#f4f4f0",r:"#e0262b"});
+if(CONFIG.music){
+  const snd=document.getElementById("snd"),ico=snd.querySelector(".ico"),txt=snd.querySelector(".t");
+  const a=new Audio();a.loop=true;a.volume=0.6;a.preload="metadata";
+  const show=on=>{ico.innerHTML="";ico.appendChild(iconImg(on?"speakerOn":"speaker"));txt.textContent=on?"SOUND OFF":"SOUND ON!";snd.setAttribute("aria-pressed",on?"true":"false")};
+  a.addEventListener("loadedmetadata",()=>{snd.hidden=false;show(false)},{once:true});
+  a.addEventListener("pause",()=>show(false));a.addEventListener("play",()=>show(true));
+  a.src=CONFIG.music;
+  snd.addEventListener("click",e=>{e.stopPropagation();if(a.paused)a.play().catch(()=>{});else a.pause()});
+}
 
 /* ---------- panel: hidden until a menu option is chosen ---------- */
 const navBtns=[...document.querySelectorAll("[data-open]")];let current=null;
