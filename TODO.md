@@ -6,6 +6,13 @@ Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 - [ ] Rellenar el **menú** cuando lo tengamos: en `todovieja2026/index.html`, `CONFIG.menu` (mientras esté vacío sale "Coming soon...").
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta.
+- [ ] Activar la **Bitácora** (galería de fotos): crear cuenta gratis en Cloudinary y poner `cloudName` y `uploadPreset` en `CONFIG`.
+
+## Hecho (v1.13–v1.16)
+- [x] Canción de fondo con botón SOUND ON! (musica.mp3).
+- [x] "Confirma asistencia" más visible: bocadillo amarillo con "!" y botón naranja bajo la fecha.
+- [x] Fases: aperitivo (14h) → comida → tardeo → cena → uvas (00h) → fiesta.
+- [x] Sección **Bitácora** ("Cuaderno de bitácora") para subir y ver fotos; pendiente de conectar con Cloudinary.
 
 ## Hecho (v1.12)
 - [x] "Clara y Nico presentan" encima del título.

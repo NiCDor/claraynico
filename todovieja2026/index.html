@@ -140,6 +140,10 @@
   .sec li::before{content:"▶";position:absolute;left:0;font-size:.65em;top:.35em;color:var(--red)}
   .sec .btn{font-size:clamp(11px,min(.9vw,1.7vh),13px)}
   .inv h2{text-align:center}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px;margin-top:14px;padding:4px 8px 8px 4px}
+  .gal a{display:block;aspect-ratio:1;background:#d9d9cf;box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px #0003;overflow:hidden}
+  .gal img{width:100%;height:100%;object-fit:cover;display:block}
+  .gal-empty{grid-column:1/-1;text-align:center;color:#6a6a70;font-size:.9em}
 
   /* ---------- "súmate cuando quieras": level-select path ---------- */
   .fases{text-align:center;margin-top:clamp(10px,7vh,90px)}
@@ -181,8 +185,8 @@
     :root{--px:3px}
     .ui{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:14px 18px 250px}
     nav{grid-column:1;grid-row:2;justify-self:stretch;justify-content:space-between;gap:6px;margin-top:10px}
-    nav{flex-wrap:nowrap;justify-content:space-between;gap:6px}
-    nav button{font-size:16px;letter-spacing:0}
+    nav{flex-wrap:nowrap;justify-content:space-between;gap:2px}
+    nav button{font-size:13px;letter-spacing:-.3px;padding:2px 0}
     .top-l{grid-row:1}
     .snd{font-size:10px}
     .left{grid-row:3;padding-top:18px}
@@ -214,6 +218,7 @@
       <button data-open="inventario">Inventario</button>
       <button data-open="menu">Menú</button>
       <button data-open="playlist">Playlist</button>
+      <button data-open="bitacora">Bitácora</button>
       <button data-open="ayuda">Ayuda</button>
     </nav>
 
@@ -266,6 +271,13 @@
           <p>Coge los platos un rato: prepara tu selección y avísanos para guardarte un turno de <b>DJ</b>.</p>
         </section>
 
+        <section class="sec" data-sec="bitacora">
+          <h2>Cuaderno de bitácora</h2>
+          <p>Las capturas de la partida: <b>sube tus fotos</b> del día y mira las de los demás.</p>
+          <div id="gal-up"></div>
+          <div class="gal" id="gal"></div>
+        </section>
+
         <section class="sec" data-sec="ayuda">
           <h2>Ayuda</h2>
           <dl>
@@ -295,7 +307,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.15</div>
+  <div class="ver" id="ver">v1.16</div>
 </div>
 
 <script>
@@ -317,6 +329,10 @@ const CONFIG = {
   menu: [],
   // canción de fondo: sube el mp3 a la carpeta todovieja2026 con este nombre (si no existe, no sale el botón)
   music: "musica.mp3",
+  // galería de fotos (Cloudinary): nombre de la nube y "upload preset" sin firmar. Vacío = "muy pronto"
+  cloudName: "",
+  uploadPreset: "",
+  photoTag: "todovieja2026",
   rsvpUrl: "",         // p.ej. un Google Form o "https://wa.me/34600000000?text=Me%20apunto%20a%20TODOVIEJA%202026"
 };
 
@@ -766,6 +782,32 @@ if(CONFIG.music){
   snd.addEventListener("click",e=>{e.stopPropagation();if(a.paused)a.play().catch(()=>{});else a.pause()});
 }
 
+/* ---------- bitácora: photo gallery stored in Cloudinary ---------- */
+const GAL={loaded:false};
+function galUrl(r,t){return `https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/${t}/v${r.version}/${r.public_id}.${r.format}`}
+function loadGallery(){
+  const gal=document.getElementById("gal"),up=document.getElementById("gal-up");
+  if(!CONFIG.cloudName||!CONFIG.uploadPreset){up.innerHTML=`<p class="soon">MUY PRONTO...</p><p style="text-align:center">Aquí podrás subir tus fotos.</p>`;return}
+  if(!GAL.btn){GAL.btn=document.createElement("button");GAL.btn.className="btn";GAL.btn.textContent="SUBIR FOTOS +";up.appendChild(GAL.btn);
+    GAL.btn.addEventListener("click",e=>{e.stopPropagation();openUploader()})}
+  fetch(`https://res.cloudinary.com/${CONFIG.cloudName}/image/list/${CONFIG.photoTag}.json?t=${Date.now()}`)
+    .then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]}))
+    .then(d=>{const rs=(d.resources||[]).sort((a,b)=>b.created_at<a.created_at?-1:1);
+      gal.innerHTML=rs.length?"":`<p class="gal-empty">Todavía no hay capturas. ¡Sé el primero!</p>`;
+      rs.forEach(r=>{const a=document.createElement("a");a.href=galUrl(r,"q_auto,f_auto");a.target="_blank";a.rel="noopener";
+        const i=new Image();i.loading="lazy";i.alt="Foto de la fiesta";i.src=galUrl(r,"c_fill,w_240,h_240,q_auto,f_auto");a.appendChild(i);gal.appendChild(a)});
+      if(!inv.hidden)drawInv()});
+}
+function openUploader(){
+  const go=()=>{if(!GAL.w)GAL.w=cloudinary.createUploadWidget({cloudName:CONFIG.cloudName,uploadPreset:CONFIG.uploadPreset,tags:[CONFIG.photoTag],
+      sources:["local","camera"],multiple:true,maxFiles:20,clientAllowedFormats:["image"],maxImageFileSize:20000000,language:"es",
+      text:{es:{menu:{files:"Mis archivos",camera:"Cámara"},local:{browse:"Elegir fotos",dd_title_single:"Arrastra una foto aquí",dd_title_multi:"Arrastra tus fotos aquí"}}}},
+      (err,res)=>{if(!err&&res&&res.event==="queues-end")setTimeout(loadGallery,1500)});
+    GAL.w.open()};
+  if(window.cloudinary)return go();
+  const sc=document.createElement("script");sc.src="https://upload-widget.cloudinary.com/latest/global/all.js";sc.onload=go;document.head.appendChild(sc);
+}
+
 /* ---------- panel: hidden until a menu option is chosen ---------- */
 const navBtns=[...document.querySelectorAll("[data-open]")];let current=null;
 function openSec(id){
@@ -775,6 +817,7 @@ function openSec(id){
   navBtns.forEach(b=>b.setAttribute("aria-expanded",b.dataset.open===id?"true":"false"));
   inv.querySelector(".scroll").scrollTop=0;
   inv.style.animation="none";void inv.offsetWidth;inv.style.animation="";
+  if(id==="bitacora")loadGallery();
   drawInv();
   if(history.replaceState)history.replaceState(null,"","#"+id);
 }
