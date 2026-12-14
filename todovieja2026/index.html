@@ -190,9 +190,10 @@
     .top-l{grid-row:1}
     .snd{font-size:10px}
     .left{grid-row:3;padding-top:18px}
-    .right{grid-column:1;grid-row:4;padding-top:26px;padding-left:0;padding-right:0;position:static}
+    .right{grid-column:1;grid-row:4;padding-top:14px;padding-left:0;padding-right:0;position:static}
     .inv{position:fixed;top:132px;left:24px;right:24px;max-height:calc(100svh - 120px);z-index:20}
     .inv .scroll{max-height:calc(100svh - 200px)}
+    .fases{margin-top:0}
     .fases-t{font-size:11px}
     .ruta{--node:42px}
     .ruta .lbl{font-size:11px;letter-spacing:-.2px}
@@ -307,7 +308,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.16</div>
+  <div class="ver" id="ver">v1.17</div>
 </div>
 
 <script>
@@ -1092,7 +1093,9 @@ function place(){
   let wx=w.x*P,wy=w.y*P;const rg=document.createRange();rg.selectNodeContents(document.querySelector(".sub.b"));const sbr=rg.getBoundingClientRect(),sb={r:sbr.right-sr.left,b:sbr.bottom-sr.top};
   if(wy-wh/2<sb.b+4&&wx-ww/2<sb.r+6)wx=sb.r+6+ww/2;
   wow.style.display=(wx+ww/2>(narrow?sr.width:ir.l-4)&&!narrow)?"none":"";
-  if(narrow){wx=Math.min(wx,sr.width-ww/2-4)}
+  if(narrow){wx=Math.min(wx,sr.width-ww/2-4);
+    const fb=rel(document.getElementById("fases")).b;if(wy-wh/2<fb+6)wy=fb+6+wh/2;          // never over the phases path
+    if(wy+wh/2>(L.plateauY-14)*P)wow.style.display="none"}
   wow.style.left=wx+"px";wow.style.top=wy+"px";wow.style.width=ww+"px";wow.style.height=wh+"px";
   bang.style.left=Math.round((cave.x-3)*P)+"px";bang.style.top=Math.round((cave.y-11)*P)+"px";bang.style.width=(narrow?48:Math.round(P*22))+"px";bang.style.height=(narrow?40:Math.round(P*18))+"px";
   drawFrames();
