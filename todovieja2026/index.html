@@ -111,6 +111,8 @@
   .burst span{position:absolute;inset:0;display:grid;place-items:center;font-family:"VT323",monospace;font-size:clamp(20px,2.6vw,46px)}
   .burst.wow{animation:pop 2.4s steps(1) infinite}
   .burst.bang{animation:blink 1s steps(1) infinite}
+  .burst.guau{z-index:4}
+  .burst.guau[hidden]{display:none}
 
   /* ---------- panel sections (shown inside the pixel inventory frame) ---------- */
   .presenta{margin:0 0 .5em;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-size:clamp(16px,min(1.5vw,2.9vh),28px);
@@ -317,7 +319,8 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.24</div>
+  <div class="burst guau" id="guau" hidden></div>
+  <div class="ver" id="ver">v1.25</div>
 </div>
 
 <script>
@@ -762,6 +765,7 @@ function burstSVG(w,h){const pts=[];const n=10;for(let i=0;i<n*2;i++){const a=i/
   return `<svg viewBox="-2 -2 ${w+4} ${h+4}" width="100%" height="100%" shape-rendering="crispEdges"><polygon points="${pts.map(p=>p.map(v=>Math.round(v)).join(",")).join(" ")}" fill="#fff" stroke="#1b1b22" stroke-width="2"/></svg>`}
 document.getElementById("wow").innerHTML=burstSVG(60,44)+"<span>wow!</span>";
 document.getElementById("bang").innerHTML=burstSVG(44,36)+"<span>!!!</span>";
+document.getElementById("guau").innerHTML=burstSVG(60,44)+"<span>¡GUAU!</span>";
 
 /* ---------- background music: browsers only allow sound after a click ---------- */
 ICON.speaker=()=>oflat([
@@ -1073,7 +1077,8 @@ function draw(now){
   for(let i=0;i<mCount;i++){const mx=mStart+i*15;if(mx+13<plateauR-2){on(SP.shroom,mx,plateauY+1);mEnd=mx+13}}
   L.wow={x:Math.round((mStart+mEnd)/2)+4,y:plateauY-22};
   L.dogX=pillarX+Math.round((pillarW-SP.dog.width)/2);
-  on(SP.dog,L.dogX,pillarY,Math.floor(t*3)%7===0?-1:0);
+  const bk=performance.now()-(L.barkAt||-1e9);
+  on(SP.dog,L.dogX,pillarY,bk<120?-2:bk<240?-3:bk<360?-1:(Math.floor(t*3)%7===0?-1:0));
   const chX=Math.round(W*(narrow?0.47:0.545));
   on(SP.nico,chX,groundY+1,tick?0:-1);
   on(SP.clara,chX+15,groundY+1,tick?-1:0);
@@ -1112,6 +1117,30 @@ function place(){
   bang.style.left=Math.round((cave.x-3)*P)+"px";bang.style.top=Math.round((cave.y-11)*P)+"px";bang.style.width=(narrow?48:Math.round(P*22))+"px";bang.style.height=(narrow?40:Math.round(P*18))+"px";
   drawFrames();
 }
+/* ---------- Laika: tap her and she barks ---------- */
+let actx=null;
+function bark(){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+    const t0=actx.currentTime;
+    [0,0.2].forEach((d,i)=>{ // two short 8-bit "woofs" with a falling pitch
+      const o=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();
+      o.type="square";f.type="lowpass";f.frequency.value=1400;
+      const t=t0+d,f0=i?520:600;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*0.45,t+0.13);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
+      o.connect(f);f.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+0.18)});
+  }catch(e){}
+  L.barkAt=performance.now();
+  const gu=document.getElementById("guau"),w=Math.round(Math.max(56,P*24)),h=Math.round(Math.max(42,P*18));
+  gu.style.width=w+"px";gu.style.height=h+"px";
+  gu.style.left=Math.round((L.dogX+3)*P)+"px";gu.style.top=Math.round((L.pillarY-SP.dog.height-6)*P-h/2)+"px";
+  gu.hidden=false;clearTimeout(bark.t);bark.t=setTimeout(()=>gu.hidden=true,900);
+}
+function onDog(e){if(L.dogX==null)return false;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
+  return x>=L.dogX-1&&x<=L.dogX+SP.dog.width+1&&y>=L.pillarY-SP.dog.height-1&&y<=L.pillarY+1}
+const clickable=e=>e.target.closest("button,a,.inv,.bubble");
+stage.addEventListener("click",e=>{if(!clickable(e)&&onDog(e)){e.stopPropagation();bark()}},true);
+stage.addEventListener("mousemove",e=>{stage.style.cursor=!clickable(e)&&onDog(e)?"pointer":""});
+
 function resize(){build();seedClouds();draw(performance.now());place()}
 let rq=0;const later=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(resize)};
 new ResizeObserver(later).observe(stage);new ResizeObserver(later).observe(document.getElementById("fases"));
