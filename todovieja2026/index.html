@@ -376,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.37</div>
+  <div class="ver" id="ver">v1.38</div>
 </div>
 
 <script>
@@ -1045,6 +1045,16 @@ SP.claraF=(()=>{const F=FS.clara,pal=Object.assign({},F.pal,{p:"#e0262b",P:"#a81
   for(let x=1;x<=15;x++){g.fillStyle=x%2?"#a8181e":"#e0262b";g.fillRect(x,22,1,1);g.fillStyle="#2a1418";g.fillRect(x,23,1,1)}
   g.fillStyle="#2a1418";g.fillRect(1,21,1,1);g.fillRect(15,21,1,1);g.fillRect(0,22,1,1);g.fillRect(16,22,1,1);
   return c})();
+/* cocodrilo para la capibara de la mandarina (mira a la izquierda, boca abierta) */
+SP.croc=oflat([
+ "....ee.......d.d.d.d.d........",
+ "...ekeg....ggggggggggggggg....",
+ "ggggggggggggggggggggggggggggggg",
+ "gwgwgwggllllllllllllllllggggg.",
+ "rrrrrrgglllllllllllllllggg....",
+ "gwgwgwgglllllllllllllllgg.....",
+ "ggggggg.gg..gg.....gg..gg.....",
+ ".......gg...gg.....gg...gg...."],{g:"#3f9a3a",d:"#2a6a28",e:"#5fb848",k:"#1b1b22",w:"#ffffff",r:"#c8303a",l:"#9cd070"});
 /* hueso para Laika */
 SP.bone=oflat([
  "ww...ww",
@@ -1271,10 +1281,18 @@ function draw(now){
   const c1=Math.round(plateauR*(narrow?0.03:0.2)),c2=c1+18;
   if(!narrow)on(SP.log,c1-13,plateauY+1);
   act("capy",SP.capy,c1,plateauY+1);
-  act("capyO",SP.capyO,c2,plateauY+1,Math.floor(t*1.3)%3===0?1:0);
+  const riding=L.croc&&now2<L.croc;
+  if(!riding)act("capyO",SP.capyO,c2,plateauY+1,Math.floor(t*1.3)%3===0?1:0);
   const mStart=c2+SP.capyO.width+3,mCount=narrow?2:3;let mEnd=mStart;
   for(let i=0;i<mCount;i++){const mx=mStart+i*15;if(mx+13<plateauR-2){on(SP.shroom,mx,plateauY+1);mEnd=mx+13}}
   L.wow={x:Math.round((mStart+mEnd)/2)+4,y:plateauY-22};
+  if(riding){const k=(now2-L.croc+2600)/1000,dx=-Math.round(Math.min(1,k/.4)*3),jaw=Math.floor(k*6)%2;
+    on(SP.croc,c2-3+dx,plateauY+1);act("capyO",SP.capyO,c2+3+dx,plateauY-6-jaw)}
+  if(L.fart&&hits.capy){const k=(now2-L.fart)/1000;if(k>1.9)L.fart=0;else{const hb=hits.capy,bx=hb.x+hb.w-2,by=hb.y+hb.h-4;
+    ctx.save();ctx.globalAlpha=Math.max(0,1-k/1.9);
+    [[0,0,1],[3,-2,.8],[-1,-4,.7],[5,-5,.6]].forEach(([ox,oy,sc],i)=>{const g=Math.min(1,k*2.4-i*.25);if(g>0){const rr=Math.max(1,Math.round((2+k*2.2)*sc*g));
+      disc(ctx,bx+ox+Math.round(k*5),by+oy-Math.round(k*7),rr,i%2?"#b8d870":"#9cc058");disc(ctx,bx+ox+Math.round(k*5)-1,by+oy-Math.round(k*7)-1,Math.max(1,rr-2),"#d6ec9a")}});
+    ctx.restore()}}
   L.dogX=pillarX+Math.round((pillarW-SP.dog.width)/2);
   act("dog",SP.dog,L.dogX,pillarY,Math.floor(t*3)%7===0?-1:0);
   const chX=Math.round(W*(narrow?0.47:0.545));
@@ -1342,10 +1360,13 @@ const VOICES={
       [[0,220],[.2,261.6],[.32,220],[.52,329.6],[.72,293.7]].forEach(([d,f])=>{tone("square",f,f,d,.11,.15,1800);tone("square",f*1.5,f*1.5,d,.09,.06,1800)});
       [[0,55],[.52,55],[.72,49]].forEach(([d,f])=>tone("triangle",f,f*.97,d,.22,.35,600));return}[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
     tone("square",620,980,.36,.32,.18,2600)}},
-  capy:{say:["ok i pull up","brrrrr...","modo zen ON"],snd(){ // low lazy purr: a growl wobbled by a fast LFO
+  capy:{say:["ok i pull up","brrrrr...","Ups"],snd(t){if(t==="Ups"){ // pedo 8 bits + "ups"
+      const v=tone("sawtooth",95,55,0,.55,.32,420),l=actx.createOscillator(),lg=actx.createGain();l.frequency.value=31;lg.gain.value=.25;l.connect(lg);lg.connect(v.g.gain);l.start(v.t);l.stop(v.t+.57);
+      tone("square",520,700,.75,.08,.14,2400);tone("square",700,520,.86,.1,.14,2400);return} // low lazy purr: a growl wobbled by a fast LFO
     const v=tone("sawtooth",120,95,0,.6,.3,500),l=actx.createOscillator(),lg=actx.createGain();
     l.frequency.value=22;lg.gain.value=.2;l.connect(lg);lg.connect(v.g.gain);l.start(v.t);l.stop(v.t+.62)}},
-  capyO:{say:["¡MI MANDARINA!","¡UIK UIK!","¡ESA MANO!"],snd(){tone("triangle",900,1500,0,.1,.35,4000);tone("triangle",1000,1700,.15,.12,.35,4000)}},
+  capyO:{say:["¡MI MANDARINA!","¡UIK UIK!","¡AL ATAQUEEEE!"],snd(t){if(/ATAQUE/.test(t)){ // grito de carga
+      [0,.09,.18].forEach((d,i)=>tone("square",330+i*60,330+i*60,d,.07,.18,2600));tone("square",520,1040,.3,.9,.2,3200);tone("sawtooth",70,50,.05,.5,.25,400);return}tone("triangle",900,1500,0,.1,.35,4000);tone("triangle",1000,1700,.15,.12,.35,4000)}},
   clara:{say:["¡PACA!","Sin huesos, como los ojos","Una gira por Soria"],snd(t){if(!/PACA/.test(t))return babble(t,620);
     tone("square",880,840,0,.1,.18,3000);tone("square",1320,1180,.13,.16,.18,3000)}},
   nico:{say:["¡ÑAM ÑAM!","¡Ven pacá, orejudo!","¡Mirad, un ovni!"],snd(t){if(!/ÑAM/.test(t))return babble(t,300);
@@ -1356,6 +1377,8 @@ function speak(id){
   V.n=(V.n||0)+1;const txt=V.say[(V.n-1)%V.say.length];
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd(txt)}catch(e){}
   (L.said=L.said||{})[id]=performance.now();
+  if(id==="capy")L.fart=txt==="Ups"?performance.now():0;
+  if(id==="capyO")L.croc=/ATAQUE/.test(txt)?performance.now()+2600:0;
   if(id==="dog"&&/CROC/.test(txt))L.bone=performance.now();
   if(id==="chick")L.thug=/Na na/.test(txt)?{t0:performance.now(),end:performance.now()+2600}:null;
   if(id==="clara")L.flam=/Soria/.test(txt)?performance.now()+2600:0;
@@ -1376,7 +1399,7 @@ function speak(id){
   const side={clara:.75,nico:.25}[id]??.5;
   let cx=(hb.x+hb.w*side)*P;cx=Math.min(sw-w/2-4,Math.max(w/2+4,cx));
   el.style.left=Math.round(cx)+"px";el.style.top=Math.round(Math.max(h/2+4,(hb.y-4)*P-h/2))+"px";
-  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,/Soria|Na na|CROC/.test(txt)?2600:txt.length>12?2000:1100);
+  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,/Soria|Na na|CROC|ATAQUE/.test(txt)?2600:txt.length>12?2000:1100);
 }
 function hitAt(e){if(!L.hits)return null;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
   const ids=Object.keys(L.hits).reverse(); // topmost drawn first
