@@ -376,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.36</div>
+  <div class="ver" id="ver">v1.37</div>
 </div>
 
 <script>
@@ -1045,6 +1045,11 @@ SP.claraF=(()=>{const F=FS.clara,pal=Object.assign({},F.pal,{p:"#e0262b",P:"#a81
   for(let x=1;x<=15;x++){g.fillStyle=x%2?"#a8181e":"#e0262b";g.fillRect(x,22,1,1);g.fillStyle="#2a1418";g.fillRect(x,23,1,1)}
   g.fillStyle="#2a1418";g.fillRect(1,21,1,1);g.fillRect(15,21,1,1);g.fillRect(0,22,1,1);g.fillRect(16,22,1,1);
   return c})();
+/* hueso para Laika */
+SP.bone=oflat([
+ "ww...ww",
+ "wwwwwww",
+ "ww...ww"],{w:"#f6eedc"});
 /* gorro de papel de aluminio de Nico (sale cuando ve el ovni) */
 SP.foil=oflat([
  "......ss......",
@@ -1273,6 +1278,12 @@ function draw(now){
   L.dogX=pillarX+Math.round((pillarW-SP.dog.width)/2);
   act("dog",SP.dog,L.dogX,pillarY,Math.floor(t*3)%7===0?-1:0);
   const chX=Math.round(W*(narrow?0.47:0.545));
+  if(L.bone&&hits.dog){ // Clara lanza el hueso en arco y Laika se lo come
+    const k=(now2-L.bone)/1000,b=SP.bone,x0=chX+29,y0=groundY-14,x1=hits.dog.x-2,y1=hits.dog.y+8;
+    if(k<.7){const u=k/.7;ctx.drawImage(b,Math.round(x0+(x1-x0)*u),Math.round(y0+(y1-y0)*u-Math.sin(u*Math.PI)*8))}
+    else if(k<1.6){const left=Math.max(2,Math.round(b.width*(1-(k-.7)/.9)));ctx.drawImage(b,0,0,left,b.height,x1,y1,left,b.height);
+      if(Math.floor(k*10)%2){ctx.fillStyle="#f6eedc";ctx.fillRect(x1-2,y1+5,1,1);ctx.fillRect(x1+1,y1+6,1,1)}}
+    else L.bone=0}
   act("nico",SP.nico,chX,groundY+1,tick?0:-1);
   if(L.foil&&now2<L.foil){const h=hop("nico"),dy=h==null?(tick?0:-1):h;ctx.drawImage(SP.foil,chX-1,Math.round(groundY+1-SP.nico.height+1+dy-7))}
   act("clara",L.flam&&now2<L.flam?SP.claraF:SP.clara,chX+15,groundY+1,tick?-1:0);
@@ -1325,7 +1336,8 @@ function babble(txt,base){ // Animal-Crossing-style chatter: one blip per syllab
   const n=Math.min(9,Math.max(3,Math.round(txt.replace(/[^a-zñáéíóú]/gi,"").length/2.6)));
   for(let i=0;i<n;i++){const f=base*(1+((i*37)%5)/10);tone("square",f,f*.92,i*.085,.07,.14,2400)}}
 const VOICES={
-  dog:{say:["¡GUAU!","¡GUAU GUAU!"],snd(){tone("square",600,270,0,.16,.28,1400);tone("square",520,234,.2,.16,.28,1400)}},
+  dog:{say:["¡GUAU!","¡GUAU GUAU!","¡CROC CROC!"],snd(t){if(/CROC/.test(t)){ // silbido del hueso volando + mordiscos
+      tone("sine",500,1400,0,.5,.12,4000);[.72,.95,1.18,1.41].forEach(d=>tone("sawtooth",180,90,d,.07,.28,900));return}tone("square",600,270,0,.16,.28,1400);tone("square",520,234,.2,.16,.28,1400)}},
   chick:{say:["¡COCOCÓ!","¡CLOC CLOC!","Na na na na na"],snd(t){if(/Na na/.test(t)){ // riff original estilo gangsta: staccato en menor + bajo grave
       [[0,220],[.2,261.6],[.32,220],[.52,329.6],[.72,293.7]].forEach(([d,f])=>{tone("square",f,f,d,.11,.15,1800);tone("square",f*1.5,f*1.5,d,.09,.06,1800)});
       [[0,55],[.52,55],[.72,49]].forEach(([d,f])=>tone("triangle",f,f*.97,d,.22,.35,600));return}[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
@@ -1344,6 +1356,7 @@ function speak(id){
   V.n=(V.n||0)+1;const txt=V.say[(V.n-1)%V.say.length];
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd(txt)}catch(e){}
   (L.said=L.said||{})[id]=performance.now();
+  if(id==="dog"&&/CROC/.test(txt))L.bone=performance.now();
   if(id==="chick")L.thug=/Na na/.test(txt)?{t0:performance.now(),end:performance.now()+2600}:null;
   if(id==="clara")L.flam=/Soria/.test(txt)?performance.now()+2600:0;
   if(id==="nico")L.foil=/ovni/i.test(txt)?performance.now()+(txt.length>12?2000:1100):0;
@@ -1363,7 +1376,7 @@ function speak(id){
   const side={clara:.75,nico:.25}[id]??.5;
   let cx=(hb.x+hb.w*side)*P;cx=Math.min(sw-w/2-4,Math.max(w/2+4,cx));
   el.style.left=Math.round(cx)+"px";el.style.top=Math.round(Math.max(h/2+4,(hb.y-4)*P-h/2))+"px";
-  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,/Soria|Na na/.test(txt)?2600:txt.length>12?2000:1100);
+  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,/Soria|Na na|CROC/.test(txt)?2600:txt.length>12?2000:1100);
 }
 function hitAt(e){if(!L.hits)return null;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
   const ids=Object.keys(L.hits).reverse(); // topmost drawn first
