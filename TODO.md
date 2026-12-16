@@ -3,7 +3,7 @@
 Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 
 ## Pendiente
-- [x] **Menú** relleno (v1.28): `CONFIG.menu` en `todovieja2026/index.html`, en pestañas Aperitivo / Comida / Cena con niveles de videojuego e iconos pixel. En ordenador se abre al pasar el ratón por "Menú". Postre de la noche: "???" hasta decidirlo.
+- [x] **Menú** relleno (v1.28): `CONFIG.menu` en `todovieja2026/index.html`, en pestañas Aperitivo / Comida / Cena con niveles de videojuego e iconos pixel. En ordenador se abre al pasar el ratón por "Menú". Postres (v1.29): bizcocho de chocolate de Clara en la comida y tarta de queso de Toti en la cena.
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta.
 - [x] Bitácora conectada a Cloudinary (nube zwyod1yq, preset todovieja2026). Las fotos se borran desde el panel de Cloudinary.
