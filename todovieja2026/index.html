@@ -136,8 +136,39 @@
   .sec dd{margin:.1em 0 0}
   .sec .note{font-size:.85em;color:#55555e;margin-top:.8em;text-align:center}
   .sec .soon{font-family:"Press Start 2P",monospace;font-size:clamp(14px,min(1.4vw,2.6vh),22px);color:var(--red);text-align:center;margin:1.2em 0 .6em;animation:blink 1s steps(1) infinite}
-  .sec .menu-m{margin-top:.8em}
-  .sec .menu-m h3{margin-top:.2em}
+  /* menú en niveles de videojuego */
+  .m-intro{text-align:center;font-size:.9em}
+  .m-goal{display:block;margin-top:.3em;font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.7vw,1.3vh),11px);color:var(--purple);line-height:1.6}
+  .m-serv{margin-top:.6em}
+  .m-foot{margin:.8em 0 0;font-family:"Press Start 2P",monospace;font-size:clamp(7px,min(.6vw,1.1vh),10px);line-height:1.8;color:var(--purple);text-align:center}
+  .m-serv[hidden]{display:none}
+  .m-serv .m-head{display:none}
+  .m-tabs{display:flex;gap:8px;justify-content:center;margin-top:.7em;flex-wrap:nowrap}
+  .m-tabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 10px 6px;background:#d9d8cc;color:#55555e;
+     font-family:"Press Start 2P",monospace;font-size:clamp(10px,min(.9vw,1.7vh),13px);
+     box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
+  .m-tabs button small{font-size:.75em;opacity:.8}
+  .m-tabs button[aria-selected="true"]{background:var(--ink);color:var(--yellow)}
+  .m-tabs button:hover,.m-tabs button:focus-visible{background:var(--yellow);color:var(--ink)}
+  .m-tabs .m-ico img{width:20px}
+  .m-head{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--ink);color:var(--yellow);
+     font-family:"Press Start 2P",monospace;font-size:clamp(11px,min(1vw,1.9vh),15px);position:sticky;top:0;z-index:1}
+  .m-head .m-hr{margin-left:auto;color:#fff;font-size:.8em}
+  .m-head .m-ico img{width:24px}
+  .lvl{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:.35em 0;border-bottom:3px dotted #c9c8bd}
+  .sec .lvl h3{font-size:clamp(8px,min(.7vw,1.3vh),11px)}
+  .sec .lvl li{font-size:.92em;line-height:1.15}
+  .sec[data-sec="menu"] h2{margin-bottom:0}
+  .m-intro{margin:.1em 0 0}
+  .lvl:last-child{border-bottom:0}
+  .lvl .m-ico img{width:30px;margin-top:2px}
+  .sec .lvl h3{margin:0 0 .15em}
+  .sec .lvl ul{margin:0;display:flex;flex-wrap:wrap;column-gap:.9em}
+  .sec .lvl li{margin:.05em 0;padding-left:1.05em}
+  .m-tag{display:inline-block;margin-left:4px;padding:2px 5px 1px;background:var(--yellow);color:var(--ink);font-size:.85em;vertical-align:1px;
+     box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);text-transform:uppercase}
+  .m-star{font-family:"Press Start 2P",monospace;font-size:.45em;color:#b07800;vertical-align:2px;white-space:nowrap;animation:blink 1.2s steps(1) infinite}
+  .sec li.st::before{content:"★";color:#e0a000;font-size:.85em;top:.05em}
   .sec ul{margin:.2em 0;padding-left:0;list-style:none}
   .sec li{margin:.3em 0;padding-left:1.3em;position:relative}
   .sec li::before{content:"▶";position:absolute;left:0;font-size:.65em;top:.35em;color:var(--red)}
@@ -216,6 +247,19 @@
     .sub{font-size:13px}
     .bubble.rsvp{font-size:18px}
     .ice img.px{width:30px}
+    .sec[data-sec="menu"] h2{margin-bottom:.2em}
+    .m-tabs small{display:none}
+    .m-foot{font-size:7px}
+    .m-tabs{margin-top:0}
+    .lvl{grid-template-columns:24px 1fr;gap:8px;padding:.3em 0;border-bottom-width:2px}
+    .lvl .m-ico img{width:24px}
+    .sec .lvl h3{font-size:8px;line-height:1.4}
+    .sec .lvl li{font-size:15px;line-height:1.1}
+    .m-tag{font-size:8px;padding:1px 4px 0}
+    .m-tabs{gap:6px}
+    .m-tabs button{font-size:9px;padding:6px 6px 5px;gap:4px}
+    .m-tabs .m-ico img{width:16px}
+    .m-goal{font-size:8px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -320,7 +364,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.27</div>
+  <div class="ver" id="ver">v1.28</div>
 </div>
 
 <script>
@@ -337,9 +381,30 @@ const CONFIG = {
   spotifyInvite: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc?si=vb2uvkX4QE2Ch0HzdIV_0A&pt=bbe3b4b51ef09d5b1f23dbf613ca4df6&pi=b4NBeoFSQqS4k",
   // fases del día (icono, nombre, hora opcional)
   fases: [["aperitivo","Aperitivo","14h"],["comida","Comida",""],["tardeo","Tardeo",""],["cena","Cena",""],["uvas","Uvas","00h"],["fiesta","Fiesta",""]],
-  // menú: vacío = "coming soon". Ejemplo:
-  // menu: [{momento:"Aperitivo", platos:["Croquetas","Tortilla"]}, {momento:"Cena", platos:["..."]}],
-  menu: [],
+  // menú: vacío = "coming soon". Cada servicio tiene niveles; cada nivel, icono (ver ICON), etiqueta opcional y platos.
+  // Un plato que empieza por "★" sale como plato estrella. Para mover un plato, muévelo de lista.
+  menu: [
+    {servicio:"Aperitivo", hora:"14h", icon:"aperitivo", niveles:[
+      {nombre:"Nivel 1 · Bienvenida", icon:"aperitivo", platos:["Caldo en copita","Gildas"]},
+      {nombre:"Nivel 2 · Los clásicos", icon:"sarten", platos:["★ Tortilla de patata","Croquetas"]},
+      {nombre:"Nivel 3 · Ensaladillas", icon:"hoja", platos:["Ensaladilla rusa","Coronation chicken","Tomate de invierno"]},
+      {nombre:"Modo peques · 15:00", icon:"star", platos:["Mac and cheese (solo peques)"]},
+    ]},
+    {servicio:"Comida", hora:"", icon:"comida", niveles:[
+      {nombre:"Nivel 4 · Mar", icon:"pez", platos:["Langostino crudo","Nori con salmón ahumado"]},
+      {nombre:"Nivel 5 · Combo nigiri", icon:"nigiri", tag:"x2", platos:["Salmonete al soplete","Wagyu"]},
+      {nombre:"Nivel 6 · Carnes", icon:"comida", platos:["Cogollo de miso y naranja","Steak tartar","Nacho con rabo de toro"]},
+      {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["Canelón"]},
+      {nombre:"Level up · postre", icon:"tarta", platos:["Tarta de queso de Clara"]},
+    ]},
+    {servicio:"Cena", hora:"22h", icon:"cena", niveles:[
+      {nombre:"Nivel 7 · Abrir apetito", icon:"hoja", platos:["Cogollo con manzana y mostaza","Crema de calabaza"]},
+      {nombre:"Nivel 8 · Para entrar en calor", icon:"sarten", platos:["Gnocchi de calabaza"]},
+      {nombre:"Nivel 9 · Combo", icon:"comida", tag:"x2", platos:["★ Lomo alto","Patatas fritas"]},
+      {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["Saam de costilla con chipotle"]},
+      {nombre:"Postre secreto", icon:"misterio", platos:["??? Se desbloquea en la partida"]},
+    ]},
+  ],
   // canción de fondo: sube el mp3 a la carpeta todovieja2026 con este nombre (si no existe, no sale el botón)
   music: "musica.mp3",
   // galería de fotos (Cloudinary): nombre de la nube y "upload preset" sin firmar. Vacío = "muy pronto"
@@ -674,6 +739,67 @@ ICON.fiesta=()=>oflat([
  "..sssSs...",
  "y.......y.",
  ".y.....y.."],{n:"#555",s:"#9aa4b8",S:"#ffffff",y:"#ffd84a"});
+/* menu icons */
+ICON.pez=()=>oflat([
+ "...bbbb.....",
+ ".bbbbbbbb..t",
+ "bwkbbbbbbbtt",
+ "bbbbbbbbbbt.",
+ "bbbBbBbBbbtt",
+ ".bbbbbbbb..t",
+ "...bbbb....."],{b:"#ee6a4a",B:"#c8402a",w:"#ffffff",k:"#1b1b22",t:"#c8402a"});
+ICON.nigiri=()=>oflat([
+ ".ffffffffff.",
+ "fFfFfFfFfFff",
+ "ffffffffffff",
+ "wwwwnnwwwwww",
+ "wwwwnnwwwwww",
+ ".wwwnnwwwww."],{f:"#ff8a5a",F:"#ffc4a4",w:"#f6f6ee",n:"#1f3a2a"});
+ICON.hoja=()=>oflat([
+ ".......gg.",
+ ".....gggg.",
+ "...ggGgggg",
+ "..gggGggg.",
+ ".ggggGgg..",
+ ".gggGggg..",
+ "..gGgg....",
+ ".Gg.......",
+ "G........."],{g:"#6cc040",G:"#2f7a24"});
+ICON.tarta=()=>oflat([
+ ".....r......",
+ ".....w......",
+ "..wwwwwwww..",
+ ".wwwwwwwwww.",
+ "yyyyyyyyyyyy",
+ "yYyyYyyYyyYy",
+ "yyyyyyyyyyyy",
+ "cccccccccccc"],{r:"#ff8a1a",w:"#fff4d8",y:"#f6d27a",Y:"#e0a040",c:"#b06a2a"});
+ICON.corona=()=>oflat([
+ "y....y....y",
+ "yy..yyy..yy",
+ "yyy.yyy.yyy",
+ "yyyyyyyyyyy",
+ "yryyybyyyry",
+ "yyyyyyyyyyy",
+ "YYYYYYYYYYY"],{y:"#ffd84a",Y:"#d8a020",r:"#e0262b",b:"#3a6ae0"});
+ICON.sarten=()=>oflat([
+ "..oooooo.....",
+ ".oyyyyyyo....",
+ "oyyYyyyyyo...",
+ "oyyyyyyYyohhh",
+ "oyyyyyyyyo...",
+ ".oyyyyyyo....",
+ "..oooooo....."],{o:"#3a3a44",y:"#ffd06a",Y:"#f0a030",h:"#7a5232"});
+ICON.misterio=()=>oflat([
+ "yyyyyyyyyy",
+ "yyyddddyyy",
+ "yyddyyddyy",
+ "yyyyyyddyy",
+ "yyyyyddyyy",
+ "yyyyddyyyy",
+ "yyyyyyyyyy",
+ "yyyyddyyyy",
+ "yyyyyyyyyy"],{y:"#ffc83a",d:"#8a4a10"});
 function nodeFrame(){ // rounded pixel tile behind each phase icon
   const n=14,c=document.createElement("canvas");c.width=n;c.height=n;const g=c.getContext("2d"),T=[3,1,1];
   const sh=(x0,y0,x1,y1,col)=>{g.fillStyle=col;for(let i=0;i<y1-y0;i++){const k=i<T.length?T[i]:(y1-y0-1-i<T.length?T[y1-y0-1-i]:0);g.fillRect(x0+k,y0+i,x1-x0-2*k,1)}};
@@ -751,9 +877,20 @@ document.getElementById("pl").innerHTML=
   (CONFIG.spotifyInvite?`<a class="btn" href="${CONFIG.spotifyInvite}" target="_blank" rel="noopener">AÑADIR CANCIONES +</a> `:"")+
   (CONFIG.spotifyUrl?`<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ESCUCHAR ▶</a>`:"");
 {const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- document.getElementById("menu").innerHTML=CONFIG.menu&&CONFIG.menu.length
-  ?CONFIG.menu.map(m=>`<div class="menu-m"><h3>${esc(m.momento)}</h3><ul>${m.platos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")
-  :`<p class="soon">COMING SOON...</p><p style="text-align:center">Estamos cocinando el menú. Vuelve pronto a mirar.</p>`;}
+ const box=document.getElementById("menu");
+ if(!(CONFIG.menu&&CONFIG.menu.length)){box.innerHTML=`<p class="soon">COMING SOON...</p><p style="text-align:center">Estamos cocinando el menú. Vuelve pronto a mirar.</p>`}
+ else{
+  box.innerHTML=
+   `<div class="m-tabs" role="tablist">${CONFIG.menu.map((s,si)=>`<button role="tab" data-tab="${si}" aria-selected="${si?"false":"true"}"><span class="m-ico" data-ico="${esc(s.icon)}"></span>${esc(s.servicio)}${s.hora?` <small>${esc(s.hora)}</small>`:""}</button>`).join("")}</div>`+
+   CONFIG.menu.map((s,si)=>`<div class="m-serv" data-serv="${si}"${si?" hidden":""}><div class="m-head"><span class="m-ico" data-ico="${esc(s.icon)}"></span><span class="m-name">${esc(s.servicio)}</span><span class="m-hr">${esc(s.hora||"")}</span></div>`+
+    s.niveles.map(l=>`<div class="lvl"><span class="m-ico" data-ico="${esc(l.icon)}"></span><div><h3>${esc(l.nombre)}${l.tag?` <span class="m-tag">${esc(l.tag)}</span>`:""}</h3><ul>${
+      l.platos.map(p=>{const st=/^★\s*/.test(p);return `<li${st?' class="st"':""}>${esc(p.replace(/^★\s*/,""))}</li>`}).join("")}</ul></div></div>`).join("")+`</div>`).join("")+
+   `<p class="m-foot">De pie y con la mano · un bocado de cada<br>Logro: probarlo todo sin llenarte</p>`;
+  box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;
+    box.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
+    box.querySelectorAll("[data-serv]").forEach(x=>x.hidden=x.dataset.serv!==b.dataset.tab);inv.querySelector(".scroll").scrollTop=0}));
+  box.querySelectorAll("[data-ico]").forEach(e=>{if(ICON[e.dataset.ico])e.appendChild(iconImg(e.dataset.ico))});
+ }}
 /* phases path: aperitivo → comida → tardeo → cena → uvas → fiesta */
 {const ruta=document.getElementById("ruta");
  CONFIG.fases.forEach(([ico,name,hr])=>{const li=document.createElement("li");const n=document.createElement("div");n.className="node";
@@ -823,8 +960,10 @@ function openUploader(){
 
 /* ---------- panel: hidden until a menu option is chosen ---------- */
 const navBtns=[...document.querySelectorAll("[data-open]")];let current=null;
+let hoverOpen=false,hoverAt=0,hoverT=0;
 function openSec(id){
-  if(current===id){closePanel();return}
+  if(current===id){if(Date.now()-hoverAt<900){hoverOpen=false;return}closePanel();return}
+  hoverOpen=false;
   current=id;inv.hidden=false;document.getElementById("stage").classList.add("open");
   inv.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.dataset.sec===id));
   navBtns.forEach(b=>b.setAttribute("aria-expanded",b.dataset.open===id?"true":"false"));
@@ -836,6 +975,15 @@ function openSec(id){
 }
 function closePanel(){current=null;inv.hidden=true;document.getElementById("stage").classList.remove("open");navBtns.forEach(b=>b.setAttribute("aria-expanded","false"));if(history.replaceState)history.replaceState(null,"",location.pathname+location.search)}
 navBtns.forEach(b=>{b.setAttribute("aria-expanded","false");b.addEventListener("click",e=>{e.stopPropagation();openSec(b.dataset.open)})});
+/* Menú: en ordenador se abre al pasar el ratón y se cierra al salir (si no has hecho clic, que lo deja fijo) */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const mb=document.querySelector('[data-open="menu"]');
+  const leave=()=>{clearTimeout(hoverT);hoverT=setTimeout(()=>{if(hoverOpen&&current==="menu"&&!mb.matches(":hover")&&!inv.matches(":hover"))closePanel()},450)};
+  mb.addEventListener("mouseenter",()=>{clearTimeout(hoverT);if(current!=="menu"){openSec("menu");hoverOpen=true;hoverAt=Date.now()}});
+  mb.addEventListener("mouseleave",leave);inv.addEventListener("mouseleave",leave);
+  inv.addEventListener("mouseenter",()=>clearTimeout(hoverT));
+  inv.addEventListener("click",()=>{hoverOpen=false});
+}
 document.getElementById("panel-close").addEventListener("click",closePanel);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&current)closePanel()});
 document.addEventListener("click",e=>{if(current&&!inv.contains(e.target)&&!e.target.closest("#rsvp,#cta"))closePanel()});
