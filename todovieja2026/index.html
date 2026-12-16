@@ -140,6 +140,10 @@
   .m-intro{text-align:center;font-size:.9em}
   .m-goal{display:block;margin-top:.3em;font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.7vw,1.3vh),11px);color:var(--purple);line-height:1.6}
   .m-serv{margin-top:.6em}
+  .m-power{display:flex;align-items:center;justify-content:center;gap:8px;margin:.7em 0 0;padding:5px 10px;background:var(--yellow);
+     box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);text-align:center;line-height:1.2}
+  .m-power .m-ico img{width:22px;animation:blink 1s steps(1) infinite}
+  .sec .m-power b{color:var(--red);font-family:"Press Start 2P",monospace;font-size:.55em;font-weight:400;margin-right:4px;vertical-align:1px}
   .m-foot{margin:.8em 0 0;font-family:"Press Start 2P",monospace;font-size:clamp(7px,min(.6vw,1.1vh),10px);line-height:1.8;color:var(--purple);text-align:center}
   .m-serv[hidden]{display:none}
   .m-serv .m-head{display:none}
@@ -364,7 +368,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.29</div>
+  <div class="ver" id="ver">v1.30</div>
 </div>
 
 <script>
@@ -405,6 +409,8 @@ const CONFIG = {
       {nombre:"Level up · postre", icon:"tarta", platos:["Tarta de queso de Toti"]},
     ]},
   ],
+  // línea fija bajo el menú (sale en todas las pestañas)
+  powerup: "¡Chuches toda la partida!",
   // canción de fondo: sube el mp3 a la carpeta todovieja2026 con este nombre (si no existe, no sale el botón)
   music: "musica.mp3",
   // galería de fotos (Cloudinary): nombre de la nube y "upload preset" sin firmar. Vacío = "muy pronto"
@@ -885,6 +891,7 @@ document.getElementById("pl").innerHTML=
    CONFIG.menu.map((s,si)=>`<div class="m-serv" data-serv="${si}"${si?" hidden":""}><div class="m-head"><span class="m-ico" data-ico="${esc(s.icon)}"></span><span class="m-name">${esc(s.servicio)}</span><span class="m-hr">${esc(s.hora||"")}</span></div>`+
     s.niveles.map(l=>`<div class="lvl"><span class="m-ico" data-ico="${esc(l.icon)}"></span><div><h3>${esc(l.nombre)}${l.tag?` <span class="m-tag">${esc(l.tag)}</span>`:""}</h3><ul>${
       l.platos.map(p=>{const st=/^★\s*/.test(p);return `<li${st?' class="st"':""}>${esc(p.replace(/^★\s*/,""))}</li>`}).join("")}</ul></div></div>`).join("")+`</div>`).join("")+
+   (CONFIG.powerup?`<p class="m-power"><span class="m-ico" data-ico="star"></span><span><b>Power-up</b> ${esc(CONFIG.powerup)}</span></p>`:"")+
    `<p class="m-foot">De pie y con la mano · un bocado de cada<br>Logro: probarlo todo sin llenarte</p>`;
   box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;
     box.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
