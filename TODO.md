@@ -3,7 +3,7 @@
 Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 
 ## Pendiente
-- [ ] Rellenar el **menú** cuando lo tengamos: en `todovieja2026/index.html`, `CONFIG.menu` (mientras esté vacío sale "Coming soon...").
+- [x] **Menú** relleno (v1.28): `CONFIG.menu` en `todovieja2026/index.html`, en pestañas Aperitivo / Comida / Cena con niveles de videojuego e iconos pixel. En ordenador se abre al pasar el ratón por "Menú". Postre de la noche: "???" hasta decidirlo.
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta.
 - [x] Bitácora conectada a Cloudinary (nube zwyod1yq, preset todovieja2026). Las fotos se borran desde el panel de Cloudinary.
