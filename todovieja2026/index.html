@@ -376,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.31</div>
+  <div class="ver" id="ver">v1.32</div>
 </div>
 
 <script>
@@ -1029,6 +1029,17 @@ function fsprite(n){const{pal,rows}=FS[n];const w=Math.max(...rows.map(r=>r.leng
    ===================================================================== */
 const SP={capy:fsprite("capy"),capyO:fsprite("capyO"),dog:fsprite("dog"),nico:fsprite("nico"),clara:fsprite("clara"),chick:fsprite("chick"),
   shroom:fsprite("shroom"),gshroom:fsprite("gshroom"),cryst:fsprite("cryst"),log:mkLog(),fy:mkFlower(YELP),fp:mkFlower(PINKP)};
+/* gorro de papel de aluminio de Nico (sale cuando ve el ovni) */
+SP.foil=oflat([
+ "......ss......",
+ ".....sWs......",
+ ".....sWLs.....",
+ "....sWLLs.....",
+ "....sWLdLs....",
+ "...sWLLLdLs...",
+ "..sWLdLLLLLs..",
+ ".sWLLLLLdLLLs.",
+ "sdsdddsddsddds"],{W:"#ffffff",L:"#d4d8e0",s:"#a8aeb8",d:"#7e8490"});
 const cv=document.getElementById("scene"),ctx=cv.getContext("2d"),stage=document.getElementById("stage");
 let P=4,W=0,H=0,sky,terrain,L={};
 function layer(){const c=document.createElement("canvas");c.width=W;c.height=H;return c}
@@ -1247,6 +1258,7 @@ function draw(now){
   act("dog",SP.dog,L.dogX,pillarY,Math.floor(t*3)%7===0?-1:0);
   const chX=Math.round(W*(narrow?0.47:0.545));
   act("nico",SP.nico,chX,groundY+1,tick?0:-1);
+  if(L.foil&&now2<L.foil){const h=hop("nico"),dy=h==null?(tick?0:-1):h;ctx.drawImage(SP.foil,chX-1,Math.round(groundY+1-SP.nico.height+1+dy-7))}
   act("clara",SP.clara,chX+15,groundY+1,tick?-1:0);
   L.chars={x:chX+16,y:groundY-25};
   const peck=Math.floor(t*1.5)%3===0?1:0;
@@ -1312,6 +1324,7 @@ function speak(id){
   V.n=(V.n||0)+1;const txt=V.say[(V.n-1)%V.say.length];
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd(txt)}catch(e){}
   (L.said=L.said||{})[id]=performance.now();
+  if(id==="nico")L.foil=/ovni/i.test(txt)?performance.now()+(txt.length>12?2000:1100):0;
   let el=document.getElementById("say-"+id);
   if(!el){el=document.createElement("div");el.className="burst say";el.id="say-"+id;stage.appendChild(el)}
   el.innerHTML="<span>"+txt+"</span>";el.hidden=false;el.style.width="auto";
