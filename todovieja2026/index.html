@@ -140,6 +140,13 @@
   .m-intro{text-align:center;font-size:.9em}
   .m-goal{display:block;margin-top:.3em;font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.7vw,1.3vh),11px);color:var(--purple);line-height:1.6}
   .m-serv{margin-top:.6em}
+  .m-soon{text-align:center;padding:.4em 0 .2em}
+  .m-soon p{margin:.4em auto;max-width:28em}
+  .sec .m-soon .m-soon-t{font-family:"Press Start 2P",monospace;font-size:clamp(13px,min(1.3vw,2.4vh),20px);color:var(--red);margin-top:.8em;animation:blink 1s steps(1) infinite}
+  .sec .m-soon .m-soon-s{font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.75vw,1.4vh),11px);color:var(--purple)}
+  .m-locked{display:flex;justify-content:center;gap:12px;margin-top:.8em!important}
+  .m-locked span{width:38px;height:38px;display:grid;place-items:center;background:#ffc83a;color:#8a4a10;font-family:"Press Start 2P",monospace;font-size:14px;
+     box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset -3px -3px 0 #d89a10}
   .m-power{display:flex;align-items:center;justify-content:center;gap:8px;margin:.7em 0 0;padding:5px 10px;background:var(--yellow);
      box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);text-align:center;line-height:1.2}
   .m-power .m-ico img{width:22px;animation:blink 1s steps(1) infinite}
@@ -147,11 +154,11 @@
   .m-foot{margin:.8em 0 0;font-family:"Press Start 2P",monospace;font-size:clamp(7px,min(.6vw,1.1vh),10px);line-height:1.8;color:var(--purple);text-align:center}
   .m-serv[hidden]{display:none}
   .m-serv .m-head{display:none}
-  .m-tabs{display:flex;gap:8px;justify-content:center;margin-top:.7em;flex-wrap:nowrap}
-  .m-tabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 10px 6px;background:#d9d8cc;color:#55555e;
-     font-family:"Press Start 2P",monospace;font-size:clamp(10px,min(.9vw,1.7vh),13px);
+  .m-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:.7em 3px 0}
+  .m-tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px 6px;text-align:center;background:#d9d8cc;color:#55555e;
+     font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.66vw,1.3vh),11px);letter-spacing:-.5px;
      box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
-  .m-tabs button small{font-size:.75em;opacity:.8}
+  .m-tabs button small{font-size:.7em;opacity:.8}
   .m-tabs button[aria-selected="true"]{background:var(--ink);color:var(--yellow)}
   .m-tabs button:hover,.m-tabs button:focus-visible{background:var(--yellow);color:var(--ink)}
   .m-tabs .m-ico img{width:20px}
@@ -252,7 +259,7 @@
     .bubble.rsvp{font-size:18px}
     .ice img.px{width:30px}
     .sec[data-sec="menu"] h2{margin-bottom:.2em}
-    .m-tabs small{display:none}
+    .m-tabs small{font-size:7px!important}
     .m-foot{font-size:7px}
     .m-tabs{margin-top:0}
     .lvl{grid-template-columns:24px 1fr;gap:8px;padding:.3em 0;border-bottom-width:2px}
@@ -260,11 +267,12 @@
     .sec .lvl h3{font-size:8px;line-height:1.4}
     .sec .lvl li{font-size:15px;line-height:1.1}
     .m-tag{font-size:8px;padding:1px 4px 0}
-    .m-tabs{gap:6px}
-    .m-tabs button{font-size:9px;padding:6px 6px 5px;gap:4px}
+    .m-tabs{gap:7px}
+    .m-tabs button{font-size:7px;padding:6px 1px 5px;gap:3px;letter-spacing:-.6px}
     .m-tabs .m-ico img{width:16px}
     .m-goal{font-size:8px}
   }
+  @media (max-width:380px){.m-tabs{gap:5px;margin-inline:0}.m-tabs button{padding-inline:0;letter-spacing:-.8px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -368,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.30</div>
+  <div class="ver" id="ver">v1.31</div>
 </div>
 
 <script>
@@ -401,6 +409,8 @@ const CONFIG = {
       {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["Canelón"]},
       {nombre:"Level up · postre", icon:"tarta", platos:["Bizcocho de chocolate de Clara"]},
     ]},
+    {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", pronto:true,
+      texto:"Cuando cae la tarde, la cocina se convierte en coctelería. La carta está en el laboratorio: vuelve pronto a mirar.", niveles:[]},
     {servicio:"Cena", hora:"22h", icon:"cena", niveles:[
       {nombre:"Nivel 7 · Abrir apetito", icon:"hoja", platos:["Cogollo con manzana y mostaza","Crema de calabaza"]},
       {nombre:"Nivel 8 · Para entrar en calor", icon:"sarten", platos:["Gnocchi de calabaza"]},
@@ -889,6 +899,7 @@ document.getElementById("pl").innerHTML=
   box.innerHTML=
    `<div class="m-tabs" role="tablist">${CONFIG.menu.map((s,si)=>`<button role="tab" data-tab="${si}" aria-selected="${si?"false":"true"}"><span class="m-ico" data-ico="${esc(s.icon)}"></span>${esc(s.servicio)}${s.hora?` <small>${esc(s.hora)}</small>`:""}</button>`).join("")}</div>`+
    CONFIG.menu.map((s,si)=>`<div class="m-serv" data-serv="${si}"${si?" hidden":""}><div class="m-head"><span class="m-ico" data-ico="${esc(s.icon)}"></span><span class="m-name">${esc(s.servicio)}</span><span class="m-hr">${esc(s.hora||"")}</span></div>`+
+    (s.pronto?`<div class="m-soon"><p class="m-soon-t">Próximamente...</p><p class="m-soon-s">Menú de cócteles · tardeo</p><p>${esc(s.texto||"")}</p><p class="m-locked">${"<span>?</span>".repeat(4)}</p></div>`:"")+
     s.niveles.map(l=>`<div class="lvl"><span class="m-ico" data-ico="${esc(l.icon)}"></span><div><h3>${esc(l.nombre)}${l.tag?` <span class="m-tag">${esc(l.tag)}</span>`:""}</h3><ul>${
       l.platos.map(p=>{const st=/^★\s*/.test(p);return `<li${st?' class="st"':""}>${esc(p.replace(/^★\s*/,""))}</li>`}).join("")}</ul></div></div>`).join("")+`</div>`).join("")+
    (CONFIG.powerup?`<p class="m-power"><span class="m-ico" data-ico="star"></span><span><b>Power-up</b> ${esc(CONFIG.powerup)}</span></p>`:"")+
