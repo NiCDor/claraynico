@@ -376,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.35</div>
+  <div class="ver" id="ver">v1.36</div>
 </div>
 
 <script>
@@ -1326,7 +1326,9 @@ function babble(txt,base){ // Animal-Crossing-style chatter: one blip per syllab
   for(let i=0;i<n;i++){const f=base*(1+((i*37)%5)/10);tone("square",f,f*.92,i*.085,.07,.14,2400)}}
 const VOICES={
   dog:{say:["¡GUAU!","¡GUAU GUAU!"],snd(){tone("square",600,270,0,.16,.28,1400);tone("square",520,234,.2,.16,.28,1400)}},
-  chick:{say:["¡COCOCÓ!","¡CLOC CLOC!","Na na na na na"],snd(t){if(/Na na/.test(t))return [0,.16,.32,.48,.64].forEach((d,i)=>tone("square",i==4?392:440,i==4?392:440,d,.13,.16,2200));[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
+  chick:{say:["¡COCOCÓ!","¡CLOC CLOC!","Na na na na na"],snd(t){if(/Na na/.test(t)){ // riff original estilo gangsta: staccato en menor + bajo grave
+      [[0,220],[.2,261.6],[.32,220],[.52,329.6],[.72,293.7]].forEach(([d,f])=>{tone("square",f,f,d,.11,.15,1800);tone("square",f*1.5,f*1.5,d,.09,.06,1800)});
+      [[0,55],[.52,55],[.72,49]].forEach(([d,f])=>tone("triangle",f,f*.97,d,.22,.35,600));return}[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
     tone("square",620,980,.36,.32,.18,2600)}},
   capy:{say:["ok i pull up","brrrrr...","modo zen ON"],snd(){ // low lazy purr: a growl wobbled by a fast LFO
     const v=tone("sawtooth",120,95,0,.6,.3,500),l=actx.createOscillator(),lg=actx.createGain();
