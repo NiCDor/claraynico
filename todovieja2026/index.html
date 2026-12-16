@@ -376,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.32</div>
+  <div class="ver" id="ver">v1.33</div>
 </div>
 
 <script>
@@ -1029,6 +1029,12 @@ function fsprite(n){const{pal,rows}=FS[n];const w=Math.max(...rows.map(r=>r.leng
    ===================================================================== */
 const SP={capy:fsprite("capy"),capyO:fsprite("capyO"),dog:fsprite("dog"),nico:fsprite("nico"),clara:fsprite("clara"),chick:fsprite("chick"),
   shroom:fsprite("shroom"),gshroom:fsprite("gshroom"),cryst:fsprite("cryst"),log:mkLog(),fy:mkFlower(YELP),fp:mkFlower(PINKP)};
+/* gafas thug life de Clara (gira por Soria) */
+SP.thug=flat([
+ "kkkkkkkkkkk",
+ ".kkwk.kkwk.",
+ ".kwkk.kwkk.",
+ "..kk...kk.."],{k:"#0a0a0c",w:"#ffffff"});
 /* gorro de papel de aluminio de Nico (sale cuando ve el ovni) */
 SP.foil=oflat([
  "......ss......",
@@ -1260,6 +1266,8 @@ function draw(now){
   act("nico",SP.nico,chX,groundY+1,tick?0:-1);
   if(L.foil&&now2<L.foil){const h=hop("nico"),dy=h==null?(tick?0:-1):h;ctx.drawImage(SP.foil,chX-1,Math.round(groundY+1-SP.nico.height+1+dy-7))}
   act("clara",SP.clara,chX+15,groundY+1,tick?-1:0);
+  if(L.thug&&now2<L.thug.end){const h=hop("clara"),dy=h==null?(tick?-1:0):h,k=Math.min(1,(now2-L.thug.t0)/450),drop=Math.round((1-k)*14);
+    ctx.drawImage(SP.thug,chX+15,Math.round(groundY+1-SP.clara.height+1+dy+8-drop))}
   L.chars={x:chX+16,y:groundY-25};
   const peck=Math.floor(t*1.5)%3===0?1:0;
   if(!narrow&&L.ledge)act("chick",SP.chick,L.ledge.x,L.ledge.y,peck);
@@ -1324,6 +1332,7 @@ function speak(id){
   V.n=(V.n||0)+1;const txt=V.say[(V.n-1)%V.say.length];
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd(txt)}catch(e){}
   (L.said=L.said||{})[id]=performance.now();
+  if(id==="clara")L.thug=/Soria/.test(txt)?{t0:performance.now(),end:performance.now()+2600}:null;
   if(id==="nico")L.foil=/ovni/i.test(txt)?performance.now()+(txt.length>12?2000:1100):0;
   let el=document.getElementById("say-"+id);
   if(!el){el=document.createElement("div");el.className="burst say";el.id="say-"+id;stage.appendChild(el)}
@@ -1341,7 +1350,7 @@ function speak(id){
   const side={clara:.75,nico:.25}[id]??.5;
   let cx=(hb.x+hb.w*side)*P;cx=Math.min(sw-w/2-4,Math.max(w/2+4,cx));
   el.style.left=Math.round(cx)+"px";el.style.top=Math.round(Math.max(h/2+4,(hb.y-4)*P-h/2))+"px";
-  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,txt.length>12?2000:1100);
+  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,/Soria/.test(txt)?2600:txt.length>12?2000:1100);
 }
 function hitAt(e){if(!L.hits)return null;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
   const ids=Object.keys(L.hits).reverse(); // topmost drawn first
