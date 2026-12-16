@@ -376,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.33</div>
+  <div class="ver" id="ver">v1.34</div>
 </div>
 
 <script>
@@ -1029,12 +1029,22 @@ function fsprite(n){const{pal,rows}=FS[n];const w=Math.max(...rows.map(r=>r.leng
    ===================================================================== */
 const SP={capy:fsprite("capy"),capyO:fsprite("capyO"),dog:fsprite("dog"),nico:fsprite("nico"),clara:fsprite("clara"),chick:fsprite("chick"),
   shroom:fsprite("shroom"),gshroom:fsprite("gshroom"),cryst:fsprite("cryst"),log:mkLog(),fy:mkFlower(YELP),fp:mkFlower(PINKP)};
-/* gafas thug life de Clara (gira por Soria) */
+/* gafas thug life de la gallina (na na na na na) */
 SP.thug=flat([
- "kkkkkkkkkkk",
- ".kkwk.kkwk.",
- ".kwkk.kwkk.",
- "..kk...kk.."],{k:"#0a0a0c",w:"#ffffff"});
+ "kkkkkkkk",
+ "..kwkkk.",
+ "..kkwkk.",
+ "...kkk.."],{k:"#0a0a0c",w:"#ffffff"});
+/* Clara de flamenca (gira por Soria): vestido rojo de lunares y flor en el pelo */
+SP.claraF=(()=>{const F=FS.clara,pal=Object.assign({},F.pal,{p:"#e0262b",P:"#a8181e",c:"#fff4e8"});
+  const c=fsprite.call(null,"clara");const g=c.getContext("2d");
+  F.rows.forEach((row,y)=>{for(let x=0;x<row.length;x++){const k=row[x];if(pal[k]&&(k==="p"||k==="P"||k==="c")){g.fillStyle=pal[k];g.fillRect(x,y,1,1);
+    if((k==="p"||k==="P")&&y>15&&(x*3+y*2)%5===0){g.fillStyle="#ffffff";g.fillRect(x,y,1,1)}}}});
+  [[13,1,"#e0262b"],[14,1,"#ff4a50"],[12,2,"#e0262b"],[13,2,"#ff4a50"],[14,2,"#e0262b"],[15,2,"#a8181e"],[13,3,"#a8181e"],[12,3,"#3f9a3a"],[11,3,"#3f9a3a"]].forEach(([x,y,col])=>{g.fillStyle=col;g.fillRect(x,y,1,1)});
+  for(let x=2;x<=14;x++){g.fillStyle=x%2?"#e0262b":"#ffffff";g.fillRect(x,21,1,1)}            // volante
+  for(let x=1;x<=15;x++){g.fillStyle=x%2?"#a8181e":"#e0262b";g.fillRect(x,22,1,1);g.fillStyle="#2a1418";g.fillRect(x,23,1,1)}
+  g.fillStyle="#2a1418";g.fillRect(1,21,1,1);g.fillRect(15,21,1,1);g.fillRect(0,22,1,1);g.fillRect(16,22,1,1);
+  return c})();
 /* gorro de papel de aluminio de Nico (sale cuando ve el ovni) */
 SP.foil=oflat([
  "......ss......",
@@ -1265,13 +1275,13 @@ function draw(now){
   const chX=Math.round(W*(narrow?0.47:0.545));
   act("nico",SP.nico,chX,groundY+1,tick?0:-1);
   if(L.foil&&now2<L.foil){const h=hop("nico"),dy=h==null?(tick?0:-1):h;ctx.drawImage(SP.foil,chX-1,Math.round(groundY+1-SP.nico.height+1+dy-7))}
-  act("clara",SP.clara,chX+15,groundY+1,tick?-1:0);
-  if(L.thug&&now2<L.thug.end){const h=hop("clara"),dy=h==null?(tick?-1:0):h,k=Math.min(1,(now2-L.thug.t0)/450),drop=Math.round((1-k)*14);
-    ctx.drawImage(SP.thug,chX+15,Math.round(groundY+1-SP.clara.height+1+dy+8-drop))}
+  act("clara",L.flam&&now2<L.flam?SP.claraF:SP.clara,chX+15,groundY+1,tick?-1:0);
   L.chars={x:chX+16,y:groundY-25};
   const peck=Math.floor(t*1.5)%3===0?1:0;
   if(!narrow&&L.ledge)act("chick",SP.chick,L.ledge.x,L.ledge.y,peck);
   else if(narrow)act("chick",SP.chick,W-SP.chick.width-1,groundY+1,peck); // phone: on the ground, in front of the dog's rock
+  if(L.thug&&now2<L.thug.end&&hits.chick){const h=hop("chick"),dy=h==null?peck:h,k=Math.min(1,(now2-L.thug.t0)/450),drop=Math.round((1-k)*14);
+    ctx.drawImage(SP.thug,hits.chick.x+8,hits.chick.y+dy+2-drop)}
 }
 
 function place(){
@@ -1316,7 +1326,7 @@ function babble(txt,base){ // Animal-Crossing-style chatter: one blip per syllab
   for(let i=0;i<n;i++){const f=base*(1+((i*37)%5)/10);tone("square",f,f*.92,i*.085,.07,.14,2400)}}
 const VOICES={
   dog:{say:["¡GUAU!","¡GUAU GUAU!"],snd(){tone("square",600,270,0,.16,.28,1400);tone("square",520,234,.2,.16,.28,1400)}},
-  chick:{say:["¡COCOCÓ!","¡CLOC CLOC!","¡KIKIRIKÍ!"],snd(){[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
+  chick:{say:["¡COCOCÓ!","¡CLOC CLOC!","Na na na na na"],snd(t){if(/Na na/.test(t))return [0,.16,.32,.48,.64].forEach((d,i)=>tone("square",i==4?392:440,i==4?392:440,d,.13,.16,2200));[0,.11,.22].forEach(d=>tone("square",760,560,d,.07,.16,2600));
     tone("square",620,980,.36,.32,.18,2600)}},
   capy:{say:["ok i pull up","brrrrr...","modo zen ON"],snd(){ // low lazy purr: a growl wobbled by a fast LFO
     const v=tone("sawtooth",120,95,0,.6,.3,500),l=actx.createOscillator(),lg=actx.createGain();
@@ -1332,7 +1342,8 @@ function speak(id){
   V.n=(V.n||0)+1;const txt=V.say[(V.n-1)%V.say.length];
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();V.snd(txt)}catch(e){}
   (L.said=L.said||{})[id]=performance.now();
-  if(id==="clara")L.thug=/Soria/.test(txt)?{t0:performance.now(),end:performance.now()+2600}:null;
+  if(id==="chick")L.thug=/Na na/.test(txt)?{t0:performance.now(),end:performance.now()+2600}:null;
+  if(id==="clara")L.flam=/Soria/.test(txt)?performance.now()+2600:0;
   if(id==="nico")L.foil=/ovni/i.test(txt)?performance.now()+(txt.length>12?2000:1100):0;
   let el=document.getElementById("say-"+id);
   if(!el){el=document.createElement("div");el.className="burst say";el.id="say-"+id;stage.appendChild(el)}
@@ -1350,7 +1361,7 @@ function speak(id){
   const side={clara:.75,nico:.25}[id]??.5;
   let cx=(hb.x+hb.w*side)*P;cx=Math.min(sw-w/2-4,Math.max(w/2+4,cx));
   el.style.left=Math.round(cx)+"px";el.style.top=Math.round(Math.max(h/2+4,(hb.y-4)*P-h/2))+"px";
-  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,/Soria/.test(txt)?2600:txt.length>12?2000:1100);
+  clearTimeout(el.t);el.t=setTimeout(()=>el.hidden=true,/Soria|Na na/.test(txt)?2600:txt.length>12?2000:1100);
 }
 function hitAt(e){if(!L.hits)return null;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/P,y=(e.clientY-r.top)/P;
   const ids=Object.keys(L.hits).reverse(); // topmost drawn first
