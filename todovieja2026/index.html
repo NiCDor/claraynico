@@ -376,7 +376,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.38</div>
+  <div class="ver" id="ver">v1.39</div>
 </div>
 
 <script>
@@ -1055,6 +1055,15 @@ SP.croc=oflat([
  "gwgwgwgglllllllllllllllgg.....",
  "ggggggg.gg..gg.....gg..gg.....",
  ".......gg...gg.....gg...gg...."],{g:"#3f9a3a",d:"#2a6a28",e:"#5fb848",k:"#1b1b22",w:"#ffffff",r:"#c8303a",l:"#9cd070"});
+/* platillo volante del ovni de Nico (dos fotogramas: luces que parpadean) */
+SP.ufo=[0,1].map(f=>oflat([
+ "......cccc......",
+ ".....cCcccc.....",
+ "....cCcccccc....",
+ ".mmmmmmmmmmmmmm.",
+ "mMMMMMMMMMMMMMMm",
+ ".m"+(f?"ymmrmmymmrmmym":"rmmymmrmmymmrm")+".",
+ "...mmmmmmmmmm..."],{c:"#a6e8ff",C:"#ffffff",m:"#8a909c",M:"#cfd3da",y:"#ffd84a",r:"#ff5a5a"}));
 /* hueso para Laika */
 SP.bone=oflat([
  "ww...ww",
@@ -1274,6 +1283,11 @@ function draw(now){
   ctx.drawImage(sky,0,0);
   clouds.forEach(c=>{c.x+=c.v;if(c.x-2*c.s>W)c.x=-5*c.s;cloud(ctx,c.x,c.y,c.s)});
   ctx.drawImage(terrain,0,0);
+  if(L.foil&&performance.now()<L.foil&&L.ufoT0){ // el ovni cruza el cielo por detrás
+    const k=(performance.now()-L.ufoT0)/1000,u=SP.ufo[Math.floor(k*8)%2],hx=L.ufoPos[0],hy=L.ufoPos[1];
+    let x,y;if(k<.6){const e=1-(1-k/.6)**2;x=W+20+(hx-W-20)*e;y=hy-20+20*e}else if(k<1.4){x=hx+Math.round(Math.sin(k*6)*2);y=hy+Math.round(Math.sin(k*9))}
+    else{const e=((k-1.4)/.6)**2;x=hx-e*(hx+40);y=hy-e*(hy+30)}
+    ctx.drawImage(u,Math.round(x),Math.round(y))}
   const{groundY,plateauY,plateauR,pillarX,pillarW,pillarY,narrow}=L;
   const tick=Math.floor(t*2)%2,on=(img,x,yFeet,dy=0)=>ctx.drawImage(img,Math.round(x),Math.round(yFeet-img.height+1+dy));
   const hits=L.hits={},now2=performance.now(),hop=id=>{const k=now2-((L.said||{})[id]||-1e9);return k<120?-2:k<240?-3:k<360?-1:null};
@@ -1382,7 +1396,10 @@ function speak(id){
   if(id==="dog"&&/CROC/.test(txt))L.bone=performance.now();
   if(id==="chick")L.thug=/Na na/.test(txt)?{t0:performance.now(),end:performance.now()+2600}:null;
   if(id==="clara")L.flam=/Soria/.test(txt)?performance.now()+2600:0;
-  if(id==="nico")L.foil=/ovni/i.test(txt)?performance.now()+(txt.length>12?2000:1100):0;
+  if(id==="nico"){L.foil=/ovni/i.test(txt)?performance.now()+2000:0;L.ufoT0=performance.now();
+    // hueco de cielo libre: en móvil entre el botón de confirmar y las fases; en ordenador entre el "wow" y la roca
+    const st=stage.getBoundingClientRect(),cta=document.getElementById("cta").getBoundingClientRect(),fs=document.getElementById("fases").getBoundingClientRect();
+    L.ufoPos=L.narrow?[Math.round(W*0.6),Math.round(((cta.bottom-st.top)+(fs.top-st.top))/2/P)-4]:[hb.x-25,L.groundY-70]}
   let el=document.getElementById("say-"+id);
   if(!el){el=document.createElement("div");el.className="burst say";el.id="say-"+id;stage.appendChild(el)}
   el.innerHTML="<span>"+txt+"</span>";el.hidden=false;el.style.width="auto";
