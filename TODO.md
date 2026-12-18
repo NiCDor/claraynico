@@ -3,10 +3,12 @@
 Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 
 ## Pendiente
-- [x] **Menú** relleno (v1.28): `CONFIG.menu` en `todovieja2026/index.html`, en pestañas Aperitivo / Comida / Cena con niveles de videojuego e iconos pixel. En ordenador se abre al pasar el ratón por "Menú". Postres (v1.29): bizcocho de chocolate de Clara en la comida y tarta de queso de Toti en la cena. Chuches (v1.30): línea "Power-up" bajo el menú, en todas las pestañas (`CONFIG.powerup`). Atajos (v1.41): pulsar Aperitivo, Comida, Tardeo o Cena en "Súmate cuando quieras" abre el Menú en esa pestaña (Uvas y Fiesta no tienen menú). v1.42: esas cuatro fases van resaltadas (nombre en morado y marco amarillo pixel que parpadea en cadena). v1.43: sin subrayado, solo el color.
+- [x] **Menú** relleno (v1.28): `CONFIG.menu` en `todovieja2026/index.html`, en pestañas Aperitivo / Comida / Cena con niveles de videojuego e iconos pixel. En ordenador se abre al pasar el ratón por "Menú". Postres (v1.29): bizcocho de chocolate de Clara en la comida y tarta de queso de Toti en la cena. Chuches (v1.30): línea "Power-up" bajo el menú, en todas las pestañas (`CONFIG.powerup`). Atajos (v1.41): pulsar Aperitivo, Comida, Tardeo o Cena en "Súmate cuando quieras" abre el Menú en esa pestaña (Uvas y Fiesta no tienen menú). v1.42: esas cuatro fases van resaltadas (nombre en morado y marco amarillo pixel que parpadea en cadena). v1.43: sin subrayado, solo el color. v1.44: Uvas abre la votación de canal y Fiesta abre la Playlist (las seis fases parpadean).
 - [ ] **Menú de cócteles (tardeo)**: pestaña "Cócteles" entre Comida y Cena con "Próximamente..." (v1.31). Cuando se sepan los cócteles, quitar `pronto:true` y añadir `niveles` con los cócteles en `CONFIG.menu`.
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta.
+- [ ] **Votación de las uvas** (v1.44): sección `uvas` con `CONFIG.uvas` (La 1, Antena 3/laSexta, Telecinco/Cuatro, Telemadrid, Zapping). Cada voto sube un PNG de 2x2 px a Cloudinary con la etiqueta `uvas-<id>` y se cuentan por etiqueta; la galería ignora esas imágenes. Se puede votar varias veces (a propósito). Comprobar en la web real que el voto se guarda. Para reiniciar, borrar en Cloudinary las imágenes con etiqueta `uvas`.
+- [x] Menú "Bitácora" renombrado a **Fotos** (v1.44).
 - [x] Bitácora conectada a Cloudinary (nube zwyod1yq, preset todovieja2026). Las fotos se borran desde el panel de Cloudinary.
 
 ## Hecho (v1.13–v1.16)

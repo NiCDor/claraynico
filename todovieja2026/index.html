@@ -209,6 +209,26 @@
   .ruta .lbl{margin-top:.35em;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-weight:500;
      font-size:clamp(14px,min(1.3vw,2.5vh),24px);line-height:1.1;color:var(--ink);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
   .ruta .hr{font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),14px);color:var(--red);margin-top:.35em;text-shadow:1px 1px 0 #fff}
+  /* uvas: votación de canal */
+  .sec .uv-list{list-style:none;margin:.6em 0 0;padding:0 8px 0 3px;display:grid;gap:14px}
+  .sec .uv-list li{margin:0;padding:0}
+  .sec .uv-list li::before{content:none}
+  .uv-op{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:8px 10px 9px;background:#fff;
+     box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),5px 5px 0 0 #0002}
+  .uv-op:hover,.uv-op:focus-visible{background:#fff6cf}
+  .uv-op:active{transform:translate(2px,2px)}
+  .uv-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .uv-c{font-family:"Press Start 2P",monospace;font-size:clamp(10px,min(1vw,1.9vh),15px);color:var(--purple);line-height:1.4}
+  .uv-n{font-family:"Press Start 2P",monospace;font-size:clamp(10px,min(1vw,1.9vh),15px);color:var(--red);white-space:nowrap}
+  .uv-q{display:block;margin-top:2px;line-height:1.15}
+  .uv-d{display:block;font-size:.8em;color:#6a6a70;line-height:1.15}
+  .uv-bar{display:block;height:10px;margin-top:6px;background:repeating-linear-gradient(90deg,#d9d8cc 0 8px,#e8e7dc 8px 10px)}
+  .uv-bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .4s steps(8)}
+  .uv-op.lead .uv-bar i{background:var(--red)}
+  .uv-op.lead .uv-c::after{content:" ★";color:var(--orange)}
+  .uv-op.mine{background:#fff6cf}
+  .uv-msg{min-height:1.3em;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),13px);color:var(--red);line-height:1.6;margin-top:.9em!important}
+  .uv-msg.on{animation:blink 1s steps(1) 3}
   .ruta li.go{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
   /* fases con menú: marco amarillo pixel que parpadea en cadena (aperitivo → cena) */
   .ruta li.go .node{--g:var(--yellow);filter:drop-shadow(3px 0 0 var(--g)) drop-shadow(-3px 0 0 var(--g)) drop-shadow(0 3px 0 var(--g)) drop-shadow(0 -3px 0 var(--g));
@@ -303,7 +323,7 @@
       <button data-open="inventario">Inventario</button>
       <button data-open="menu">Menú</button>
       <button data-open="playlist">Playlist</button>
-      <button data-open="bitacora">Bitácora</button>
+      <button data-open="bitacora">Fotos</button>
       <button data-open="ayuda">Ayuda</button>
     </nav>
 
@@ -356,8 +376,16 @@
           <p>Coge los platos un rato: prepara tu selección y avísanos para guardarte un turno de <b>DJ</b>.</p>
         </section>
 
+        <section class="sec" data-sec="uvas">
+          <h2>Uvas · 00h</h2>
+          <p>¿En qué canal nos comemos las uvas? <b>Vota</b> y que gane el mejor.</p>
+          <ul class="uv-list" id="uv-list"></ul>
+          <p class="uv-msg" id="uv-msg"></p>
+          <p class="note">Un voto por persona... en teoría. Si votas dos veces, lo sabremos (o no).</p>
+        </section>
+
         <section class="sec" data-sec="bitacora">
-          <h2>Cuaderno de bitácora</h2>
+          <h2>Fotos</h2>
           <p>Las capturas de la partida: <b>sube tus fotos</b> del día y mira las de los demás.</p>
           <div id="gal-up"></div>
           <div class="gal" id="gal"></div>
@@ -392,7 +420,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.43</div>
+  <div class="ver" id="ver">v1.44</div>
 </div>
 
 <script>
@@ -434,6 +462,14 @@ const CONFIG = {
       {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["Saam de costilla con chipotle"]},
       {nombre:"Level up · postre", icon:"tarta", platos:["Tarta de queso de Toti"]},
     ]},
+  ],
+  // votación de las uvas: canal, quién presenta y un detalle. Los votos se guardan en Cloudinary (etiqueta uvas-<id>)
+  uvas: [
+    {id:"la1", canal:"La 1", quien:"Silvia Abril, Manuel Carrasco y Jesús Vázquez", nota:"Puerta del Sol · el trío nuevo de TVE"},
+    {id:"antena3", canal:"Antena 3 / laSexta", quien:"Cristina Pedroche y Alberto Chicote", nota:"Puerta del Sol · ¿qué vestido llevará la Pedroche?"},
+    {id:"telecinco", canal:"Telecinco / Cuatro", quien:"Ion Aramendi y María Lamela", nota:"Desde el Obradoiro, en Santiago de Compostela"},
+    {id:"telemadrid", canal:"Telemadrid", quien:"Christian Gálvez y Patricia Cerezo", nota:"«Ding Dong, Feliz 2027» · jugamos en casa"},
+    {id:"zapping", canal:"Zapping", quien:"Una campanada en cada canal", nota:"Para los que no se deciden (y para el caos)"},
   ],
   // línea fija bajo el menú (sale en todas las pestañas)
   powerup: "¡Chuches toda la partida!",
@@ -928,15 +964,17 @@ let menuTab=null;
  }}
 /* phases path: aperitivo → comida → tardeo → cena → uvas → fiesta */
 {const ruta=document.getElementById("ruta");
- CONFIG.fases.forEach(([ico,name,hr])=>{const li=document.createElement("li");const n=document.createElement("div");n.className="node";
+ CONFIG.fases.forEach(([ico,name,hr],i)=>{const li=document.createElement("li");const n=document.createElement("div");n.className="node";
    n.appendChild(nodeFrame());n.appendChild(iconImg(ico));li.appendChild(n);
    const l=document.createElement("span");l.className="lbl";l.textContent=name;li.appendChild(l);
    if(hr){const h=document.createElement("span");h.className="hr";h.textContent=hr;li.appendChild(h)}
-   // pulsar una fase con pestaña en el menú (aperitivo, comida, tardeo, cena) abre el Menú en esa pestaña
+   // pulsar una fase: aperitivo, comida, tardeo y cena abren el Menú en su pestaña; uvas, la votación; fiesta, la Playlist
    const t=CONFIG.menu?CONFIG.menu.findIndex(s=>s.icon===ico):-1;
-   if(t>=0){
-     li.className="go";li.style.setProperty("--i",t);li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label","Ver menú: "+name);
-     const go=e=>{e.stopPropagation();if(current!=="menu")openSec("menu");hoverOpen=false;if(menuTab)menuTab(t)};
+   const dest=t>=0?"menu":ico==="uvas"?"uvas":ico==="fiesta"?"playlist":null;
+   if(dest){
+     li.className="go";li.style.setProperty("--i",i);li.tabIndex=0;li.setAttribute("role","button");
+     li.setAttribute("aria-label",dest==="menu"?"Ver menú: "+name:dest==="uvas"?"Votar canal de las uvas":"Ver la playlist");
+     const go=e=>{e.stopPropagation();if(current!==dest)openSec(dest);hoverOpen=false;if(dest==="menu"&&menuTab)menuTab(t)};
      li.addEventListener("click",go);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}})}
    ruta.appendChild(li)})}
 function burstSVG(w,h){const pts=[];const n=10;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?0.72:1;pts.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}
@@ -995,12 +1033,47 @@ function loadGallery(){
     GAL.btn.addEventListener("click",e=>{e.stopPropagation();openUploader()})}
   fetch(`https://res.cloudinary.com/${CONFIG.cloudName}/image/list/${CONFIG.photoTag}.json?t=${Date.now()}`)
     .then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]}))
-    .then(d=>{const rs=(d.resources||[]).sort((a,b)=>b.created_at<a.created_at?-1:1);
+    .then(d=>{const rs=(d.resources||[]).filter(r=>!(r.width<=4&&r.height<=4)).sort((a,b)=>b.created_at<a.created_at?-1:1);
       gal.innerHTML=rs.length?"":`<p class="gal-empty">Todavía no hay capturas. ¡Sé el primero!</p>`;
       rs.forEach(r=>{const a=document.createElement("a");a.href=galUrl(r,"q_auto,f_auto");a.target="_blank";a.rel="noopener";
         const i=new Image();i.loading="lazy";i.alt="Foto de la fiesta";i.src=galUrl(r,"c_fill,w_240,h_240,q_auto,f_auto");a.appendChild(i);gal.appendChild(a)});
       if(!inv.hidden)drawInv()});
 }
+/* ---------- uvas: votación sencilla. Cada voto es una foto de 2x2 px subida a Cloudinary con la etiqueta uvas-<id>;
+   el recuento es cuántas fotos tiene cada etiqueta. Se puede votar más de una vez, y es a propósito. ---------- */
+const UV={n:{},mine:null};
+try{UV.mine=localStorage.getItem("tv26-uvas")}catch(e){}
+function drawVotes(){
+  const L=CONFIG.uvas||[],tot=L.reduce((a,o)=>a+(UV.n[o.id]||0),0),max=Math.max(0,...L.map(o=>UV.n[o.id]||0));
+  document.querySelectorAll("#uv-list .uv-op").forEach(b=>{const v=UV.n[b.dataset.id]||0;
+    b.querySelector(".uv-n").textContent=v+(v===1?" voto":" votos");
+    b.querySelector(".uv-bar i").style.width=(tot?Math.round(v/tot*100):0)+"%";
+    b.classList.toggle("lead",max>0&&v===max);b.classList.toggle("mine",UV.mine===b.dataset.id)});
+}
+function loadVotes(){
+  if(!CONFIG.cloudName)return;
+  Promise.all((CONFIG.uvas||[]).map(o=>fetch(`https://res.cloudinary.com/${CONFIG.cloudName}/image/list/uvas-${o.id}.json?t=${Date.now()}`)
+    .then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]}))
+    .then(d=>{UV.n[o.id]=Math.max(UV.n[o.id]||0,(d.resources||[]).length)})))
+   .then(()=>{drawVotes();if(!inv.hidden)drawInv()});
+}
+function votePixel(){const c=document.createElement("canvas");c.width=c.height=2;const g=c.getContext("2d");g.fillStyle="#7b2d8e";g.fillRect(0,0,2,2);return c.toDataURL("image/png")}
+function vote(id){
+  const msg=document.getElementById("uv-msg");
+  const o=(CONFIG.uvas||[]).find(x=>x.id===id);
+  UV.n[id]=(UV.n[id]||0)+1;UV.mine=id;try{localStorage.setItem("tv26-uvas",id)}catch(e){}drawVotes();
+  msg.textContent="¡Voto para "+o.canal+"!";msg.classList.remove("on");void msg.offsetWidth;msg.classList.add("on");
+  const f=new FormData();f.append("file",votePixel());f.append("upload_preset",CONFIG.uploadPreset);f.append("tags","uvas,uvas-"+id);
+  fetch(`https://api.cloudinary.com/v1_1/${CONFIG.cloudName}/image/upload`,{method:"POST",body:f})
+    .then(r=>{if(!r.ok)throw 0})
+    .catch(()=>{UV.n[id]=Math.max(0,(UV.n[id]||1)-1);drawVotes();msg.textContent="Vaya, no se ha guardado. Prueba otra vez."});
+}
+{const ul=document.getElementById("uv-list"),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ (CONFIG.uvas||[]).forEach(o=>{const li=document.createElement("li");
+   li.innerHTML=`<button class="uv-op" data-id="${esc(o.id)}"><span class="uv-top"><span class="uv-c">${esc(o.canal)}</span><span class="uv-n">0 votos</span></span>`+
+     `<span class="uv-q">${esc(o.quien)}</span>${o.nota?`<span class="uv-d">${esc(o.nota)}</span>`:""}<span class="uv-bar"><i></i></span></button>`;
+   li.firstChild.addEventListener("click",e=>{e.stopPropagation();vote(o.id)});ul.appendChild(li)});
+ drawVotes()}
 function openUploader(){
   const go=()=>{if(!GAL.w)GAL.w=cloudinary.createUploadWidget({cloudName:CONFIG.cloudName,uploadPreset:CONFIG.uploadPreset,tags:[CONFIG.photoTag],
       sources:["local","camera"],multiple:true,maxFiles:20,clientAllowedFormats:["image"],maxImageFileSize:20000000,language:"es",
@@ -1023,6 +1096,7 @@ function openSec(id){
   inv.querySelector(".scroll").scrollTop=0;
   inv.style.animation="none";void inv.offsetWidth;inv.style.animation="";
   if(id==="bitacora")loadGallery();
+  if(id==="uvas")loadVotes();
   drawInv();
   if(history.replaceState)history.replaceState(null,"","#"+id);
 }
