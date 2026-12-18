@@ -7,7 +7,7 @@ Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 - [ ] **Menú de cócteles (tardeo)**: pestaña "Cócteles" entre Comida y Cena con "Próximamente..." (v1.31). Cuando se sepan los cócteles, quitar `pronto:true` y añadir `niveles` con los cócteles en `CONFIG.menu`.
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta.
-- [ ] **Votación de las uvas** (v1.44): sección `uvas` con `CONFIG.uvas` (La 1, Antena 3/laSexta, Telecinco/Cuatro, Telemadrid, Zapping). Cada voto sube un PNG de 2x2 px a Cloudinary con la etiqueta `uvas-<id>` y se cuentan por etiqueta; la galería ignora esas imágenes. Se puede votar varias veces (a propósito). Comprobar en la web real que el voto se guarda. Para reiniciar, borrar en Cloudinary las imágenes con etiqueta `uvas`.
+- [ ] **Votación de las uvas** (v1.44): sección `uvas` con `CONFIG.uvas` (La 1, Antena 3/laSexta, Telecinco/Cuatro, Telemadrid, Zapping). Cada voto sube un PNG de `px`x3 píxeles a Cloudinary (v1.45: el preset fuerza la etiqueta todovieja2026, así que el canal va en el ancho `px`); se cuentan en la lista de fotos y la galería las ignora. Los 4 votos de prueba de 2x2 del 18-dic no cuentan. Se puede votar varias veces (a propósito). Comprobar en la web real que el voto se guarda. Para reiniciar, borrar en Cloudinary las imágenes de 3 px de alto.
 - [x] Menú "Bitácora" renombrado a **Fotos** (v1.44).
 - [x] Bitácora conectada a Cloudinary (nube zwyod1yq, preset todovieja2026). Las fotos se borran desde el panel de Cloudinary.
 
