@@ -213,14 +213,13 @@
   /* fases con menú: marco amarillo pixel que parpadea en cadena (aperitivo → cena) */
   .ruta li.go .node{--g:var(--yellow);filter:drop-shadow(3px 0 0 var(--g)) drop-shadow(-3px 0 0 var(--g)) drop-shadow(0 3px 0 var(--g)) drop-shadow(0 -3px 0 var(--g));
      animation:goblink 1.6s steps(1) infinite;animation-delay:calc(var(--i,0)*.2s)}
-  .ruta li.go .lbl{color:var(--purple);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .ruta li.go .lbl{color:var(--purple)}
   @keyframes goblink{0%,55%{--g:var(--yellow)}56%,100%{--g:#fff0}}
   @property --g{syntax:"<color>";inherits:true;initial-value:transparent}
   @media (prefers-reduced-motion:reduce){.ruta li.go .node{animation:none}}
   .ruta li.go .node{transition:transform .12s steps(2)}
   .ruta li.go:hover .node,.ruta li.go:focus-visible .node{transform:translateY(-4px)}
   .ruta li.go:active .node{transform:translateY(1px)}
-  .ruta li.go:focus-visible .lbl{text-decoration:underline}
   @keyframes popin{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
 
   .btn{all:unset;cursor:pointer;display:inline-block;margin-top:14px;padding:10px 16px;background:var(--orange);color:#fff;
@@ -393,7 +392,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.42</div>
+  <div class="ver" id="ver">v1.43</div>
 </div>
 
 <script>
