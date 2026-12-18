@@ -209,6 +209,18 @@
   .ruta .lbl{margin-top:.35em;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-weight:500;
      font-size:clamp(14px,min(1.3vw,2.5vh),24px);line-height:1.1;color:var(--ink);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
   .ruta .hr{font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),14px);color:var(--red);margin-top:.35em;text-shadow:1px 1px 0 #fff}
+  .ruta li.go{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+  /* fases con menú: marco amarillo pixel que parpadea en cadena (aperitivo → cena) */
+  .ruta li.go .node{--g:var(--yellow);filter:drop-shadow(3px 0 0 var(--g)) drop-shadow(-3px 0 0 var(--g)) drop-shadow(0 3px 0 var(--g)) drop-shadow(0 -3px 0 var(--g));
+     animation:goblink 1.6s steps(1) infinite;animation-delay:calc(var(--i,0)*.2s)}
+  .ruta li.go .lbl{color:var(--purple);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  @keyframes goblink{0%,55%{--g:var(--yellow)}56%,100%{--g:#fff0}}
+  @property --g{syntax:"<color>";inherits:true;initial-value:transparent}
+  @media (prefers-reduced-motion:reduce){.ruta li.go .node{animation:none}}
+  .ruta li.go .node{transition:transform .12s steps(2)}
+  .ruta li.go:hover .node,.ruta li.go:focus-visible .node{transform:translateY(-4px)}
+  .ruta li.go:active .node{transform:translateY(1px)}
+  .ruta li.go:focus-visible .lbl{text-decoration:underline}
   @keyframes popin{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
 
   .btn{all:unset;cursor:pointer;display:inline-block;margin-top:14px;padding:10px 16px;background:var(--orange);color:#fff;
@@ -381,7 +393,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.40</div>
+  <div class="ver" id="ver">v1.42</div>
 </div>
 
 <script>
@@ -897,6 +909,7 @@ document.getElementById("maps").href="https://www.google.com/maps/search/?api=1&
 document.getElementById("pl").innerHTML=
   (CONFIG.spotifyInvite?`<a class="btn" href="${CONFIG.spotifyInvite}" target="_blank" rel="noopener">AÑADIR CANCIONES +</a> `:"")+
   (CONFIG.spotifyUrl?`<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ESCUCHAR ▶</a>`:"");
+let menuTab=null;
 {const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const box=document.getElementById("menu");
  if(!(CONFIG.menu&&CONFIG.menu.length)){box.innerHTML=`<p class="soon">COMING SOON...</p><p style="text-align:center">Estamos cocinando el menú. Vuelve pronto a mirar.</p>`}
@@ -909,9 +922,9 @@ document.getElementById("pl").innerHTML=
       l.platos.map(p=>{const st=/^★\s*/.test(p);return `<li${st?' class="st"':""}>${esc(p.replace(/^★\s*/,""))}</li>`}).join("")}</ul></div></div>`).join("")+`</div>`).join("")+
    (CONFIG.powerup?`<p class="m-power"><span class="m-ico" data-ico="star"></span><span><b>Power-up</b> ${esc(CONFIG.powerup)}</span></p>`:"")+
    `<p class="m-foot">De pie y con la mano · un bocado de cada<br>Logro: probarlo todo sin llenarte</p>`;
-  box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;
-    box.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
-    box.querySelectorAll("[data-serv]").forEach(x=>x.hidden=x.dataset.serv!==b.dataset.tab);inv.querySelector(".scroll").scrollTop=0}));
+  menuTab=i=>{i=String(i);box.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===i?"true":"false"));
+    box.querySelectorAll("[data-serv]").forEach(x=>x.hidden=x.dataset.serv!==i);inv.querySelector(".scroll").scrollTop=0};
+  box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;menuTab(b.dataset.tab)}));
   box.querySelectorAll("[data-ico]").forEach(e=>{if(ICON[e.dataset.ico])e.appendChild(iconImg(e.dataset.ico))});
  }}
 /* phases path: aperitivo → comida → tardeo → cena → uvas → fiesta */
@@ -920,6 +933,12 @@ document.getElementById("pl").innerHTML=
    n.appendChild(nodeFrame());n.appendChild(iconImg(ico));li.appendChild(n);
    const l=document.createElement("span");l.className="lbl";l.textContent=name;li.appendChild(l);
    if(hr){const h=document.createElement("span");h.className="hr";h.textContent=hr;li.appendChild(h)}
+   // pulsar una fase con pestaña en el menú (aperitivo, comida, tardeo, cena) abre el Menú en esa pestaña
+   const t=CONFIG.menu?CONFIG.menu.findIndex(s=>s.icon===ico):-1;
+   if(t>=0){
+     li.className="go";li.style.setProperty("--i",t);li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label","Ver menú: "+name);
+     const go=e=>{e.stopPropagation();if(current!=="menu")openSec("menu");hoverOpen=false;if(menuTab)menuTab(t)};
+     li.addEventListener("click",go);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}})}
    ruta.appendChild(li)})}
 function burstSVG(w,h){const pts=[];const n=10;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?0.72:1;pts.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}
   return `<svg viewBox="-2 -2 ${w+4} ${h+4}" width="100%" height="100%" shape-rendering="crispEdges"><polygon points="${pts.map(p=>p.map(v=>Math.round(v)).join(",")).join(" ")}" fill="#fff" stroke="#1b1b22" stroke-width="2"/></svg>`}
