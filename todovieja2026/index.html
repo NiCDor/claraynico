@@ -210,6 +210,13 @@
      font-size:clamp(14px,min(1.3vw,2.5vh),24px);line-height:1.1;color:var(--ink);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
   .ruta .hr{font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),14px);color:var(--red);margin-top:.35em;text-shadow:1px 1px 0 #fff}
   .ruta li.go{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+  /* fases con menú: marco amarillo pixel que parpadea en cadena (aperitivo → cena) */
+  .ruta li.go .node{--g:var(--yellow);filter:drop-shadow(3px 0 0 var(--g)) drop-shadow(-3px 0 0 var(--g)) drop-shadow(0 3px 0 var(--g)) drop-shadow(0 -3px 0 var(--g));
+     animation:goblink 1.6s steps(1) infinite;animation-delay:calc(var(--i,0)*.2s)}
+  .ruta li.go .lbl{color:var(--purple);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  @keyframes goblink{0%,55%{--g:var(--yellow)}56%,100%{--g:#fff0}}
+  @property --g{syntax:"<color>";inherits:true;initial-value:transparent}
+  @media (prefers-reduced-motion:reduce){.ruta li.go .node{animation:none}}
   .ruta li.go .node{transition:transform .12s steps(2)}
   .ruta li.go:hover .node,.ruta li.go:focus-visible .node{transform:translateY(-4px)}
   .ruta li.go:active .node{transform:translateY(1px)}
@@ -386,7 +393,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.41</div>
+  <div class="ver" id="ver">v1.42</div>
 </div>
 
 <script>
@@ -929,7 +936,7 @@ let menuTab=null;
    // pulsar una fase con pestaña en el menú (aperitivo, comida, tardeo, cena) abre el Menú en esa pestaña
    const t=CONFIG.menu?CONFIG.menu.findIndex(s=>s.icon===ico):-1;
    if(t>=0){
-     li.className="go";li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label","Ver menú: "+name);
+     li.className="go";li.style.setProperty("--i",t);li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label","Ver menú: "+name);
      const go=e=>{e.stopPropagation();if(current!=="menu")openSec("menu");hoverOpen=false;if(menuTab)menuTab(t)};
      li.addEventListener("click",go);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}})}
    ruta.appendChild(li)})}
