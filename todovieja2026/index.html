@@ -420,7 +420,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.44</div>
+  <div class="ver" id="ver">v1.45</div>
 </div>
 
 <script>
@@ -463,13 +463,13 @@ const CONFIG = {
       {nombre:"Level up · postre", icon:"tarta", platos:["Tarta de queso de Toti"]},
     ]},
   ],
-  // votación de las uvas: canal, quién presenta y un detalle. Los votos se guardan en Cloudinary (etiqueta uvas-<id>)
+  // votación de las uvas: canal, quién presenta y un detalle. px = ancho de la imagen del voto (no cambiar ni repetir: así se cuentan)
   uvas: [
-    {id:"la1", canal:"La 1", quien:"Silvia Abril, Manuel Carrasco y Jesús Vázquez", nota:"Puerta del Sol · el trío nuevo de TVE"},
-    {id:"antena3", canal:"Antena 3 / laSexta", quien:"Cristina Pedroche y Alberto Chicote", nota:"Puerta del Sol · ¿qué vestido llevará la Pedroche?"},
-    {id:"telecinco", canal:"Telecinco / Cuatro", quien:"Ion Aramendi y María Lamela", nota:"Desde el Obradoiro, en Santiago de Compostela"},
-    {id:"telemadrid", canal:"Telemadrid", quien:"Christian Gálvez y Patricia Cerezo", nota:"«Ding Dong, Feliz 2027» · jugamos en casa"},
-    {id:"zapping", canal:"Zapping", quien:"Una campanada en cada canal", nota:"Para los que no se deciden (y para el caos)"},
+    {id:"la1", px:1, canal:"La 1", quien:"Silvia Abril, Manuel Carrasco y Jesús Vázquez", nota:"Puerta del Sol · el trío nuevo de TVE"},
+    {id:"antena3", px:2, canal:"Antena 3 / laSexta", quien:"Cristina Pedroche y Alberto Chicote", nota:"Puerta del Sol · ¿qué vestido llevará la Pedroche?"},
+    {id:"telecinco", px:3, canal:"Telecinco / Cuatro", quien:"Ion Aramendi y María Lamela", nota:"Desde el Obradoiro, en Santiago de Compostela"},
+    {id:"telemadrid", px:4, canal:"Telemadrid", quien:"Christian Gálvez y Patricia Cerezo", nota:"«Ding Dong, Feliz 2027» · jugamos en casa"},
+    {id:"zapping", px:5, canal:"Zapping", quien:"Una campanada en cada canal", nota:"Para los que no se deciden (y para el caos)"},
   ],
   // línea fija bajo el menú (sale en todas las pestañas)
   powerup: "¡Chuches toda la partida!",
@@ -1033,14 +1033,15 @@ function loadGallery(){
     GAL.btn.addEventListener("click",e=>{e.stopPropagation();openUploader()})}
   fetch(`https://res.cloudinary.com/${CONFIG.cloudName}/image/list/${CONFIG.photoTag}.json?t=${Date.now()}`)
     .then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]}))
-    .then(d=>{const rs=(d.resources||[]).filter(r=>!(r.width<=4&&r.height<=4)).sort((a,b)=>b.created_at<a.created_at?-1:1);
+    .then(d=>{const rs=(d.resources||[]).filter(r=>!(r.width<=8&&r.height<=4)).sort((a,b)=>b.created_at<a.created_at?-1:1);
       gal.innerHTML=rs.length?"":`<p class="gal-empty">Todavía no hay capturas. ¡Sé el primero!</p>`;
       rs.forEach(r=>{const a=document.createElement("a");a.href=galUrl(r,"q_auto,f_auto");a.target="_blank";a.rel="noopener";
         const i=new Image();i.loading="lazy";i.alt="Foto de la fiesta";i.src=galUrl(r,"c_fill,w_240,h_240,q_auto,f_auto");a.appendChild(i);gal.appendChild(a)});
       if(!inv.hidden)drawInv()});
 }
-/* ---------- uvas: votación sencilla. Cada voto es una foto de 2x2 px subida a Cloudinary con la etiqueta uvas-<id>;
-   el recuento es cuántas fotos tiene cada etiqueta. Se puede votar más de una vez, y es a propósito. ---------- */
+/* ---------- uvas: votación sencilla. Cada voto es una imagen de <px>x3 px subida a Cloudinary (el preset le pone la
+   etiqueta de las fotos y no deja poner otra, así que el canal va en el ancho). El recuento mira la lista de fotos y
+   cuenta las de 3 px de alto según su ancho. Se puede votar más de una vez, y es a propósito. ---------- */
 const UV={n:{},mine:null};
 try{UV.mine=localStorage.getItem("tv26-uvas")}catch(e){}
 function drawVotes(){
@@ -1052,18 +1053,19 @@ function drawVotes(){
 }
 function loadVotes(){
   if(!CONFIG.cloudName)return;
-  Promise.all((CONFIG.uvas||[]).map(o=>fetch(`https://res.cloudinary.com/${CONFIG.cloudName}/image/list/uvas-${o.id}.json?t=${Date.now()}`)
+  fetch(`https://res.cloudinary.com/${CONFIG.cloudName}/image/list/${CONFIG.photoTag}.json?t=${Date.now()}`)
     .then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]}))
-    .then(d=>{UV.n[o.id]=Math.max(UV.n[o.id]||0,(d.resources||[]).length)})))
-   .then(()=>{drawVotes();if(!inv.hidden)drawInv()});
+    .then(d=>{const rs=(d.resources||[]).filter(r=>r.height===3);
+      (CONFIG.uvas||[]).forEach(o=>{UV.n[o.id]=Math.max(UV.n[o.id]||0,rs.filter(r=>r.width===o.px).length)});
+      drawVotes();if(!inv.hidden)drawInv()});
 }
-function votePixel(){const c=document.createElement("canvas");c.width=c.height=2;const g=c.getContext("2d");g.fillStyle="#7b2d8e";g.fillRect(0,0,2,2);return c.toDataURL("image/png")}
+function votePixel(w){const c=document.createElement("canvas");c.width=w;c.height=3;const g=c.getContext("2d");g.fillStyle="#7b2d8e";g.fillRect(0,0,w,3);return c.toDataURL("image/png")}
 function vote(id){
   const msg=document.getElementById("uv-msg");
   const o=(CONFIG.uvas||[]).find(x=>x.id===id);
   UV.n[id]=(UV.n[id]||0)+1;UV.mine=id;try{localStorage.setItem("tv26-uvas",id)}catch(e){}drawVotes();
   msg.textContent="¡Voto para "+o.canal+"!";msg.classList.remove("on");void msg.offsetWidth;msg.classList.add("on");
-  const f=new FormData();f.append("file",votePixel());f.append("upload_preset",CONFIG.uploadPreset);f.append("tags","uvas,uvas-"+id);
+  const f=new FormData();f.append("file",votePixel(o.px));f.append("upload_preset",CONFIG.uploadPreset);
   fetch(`https://api.cloudinary.com/v1_1/${CONFIG.cloudName}/image/upload`,{method:"POST",body:f})
     .then(r=>{if(!r.ok)throw 0})
     .catch(()=>{UV.n[id]=Math.max(0,(UV.n[id]||1)-1);drawVotes();msg.textContent="Vaya, no se ha guardado. Prueba otra vez."});
