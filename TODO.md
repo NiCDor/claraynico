@@ -3,7 +3,7 @@
 Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 
 ## Pendiente
-- [x] **Menú** relleno (v1.28): `CONFIG.menu` en `todovieja2026/index.html`, en pestañas Aperitivo / Comida / Cena con niveles de videojuego e iconos pixel. En ordenador se abre al pasar el ratón por "Menú". Postres (v1.29): bizcocho de chocolate de Clara en la comida y tarta de queso de Toti en la cena. Chuches (v1.30): línea "Power-up" bajo el menú, en todas las pestañas (`CONFIG.powerup`).
+- [x] **Menú** relleno (v1.28): `CONFIG.menu` en `todovieja2026/index.html`, en pestañas Aperitivo / Comida / Cena con niveles de videojuego e iconos pixel. En ordenador se abre al pasar el ratón por "Menú". Postres (v1.29): bizcocho de chocolate de Clara en la comida y tarta de queso de Toti en la cena. Chuches (v1.30): línea "Power-up" bajo el menú, en todas las pestañas (`CONFIG.powerup`). Atajos (v1.41): pulsar Aperitivo, Comida, Tardeo o Cena en "Súmate cuando quieras" abre el Menú en esa pestaña (Uvas y Fiesta no tienen menú).
 - [ ] **Menú de cócteles (tardeo)**: pestaña "Cócteles" entre Comida y Cena con "Próximamente..." (v1.31). Cuando se sepan los cócteles, quitar `pronto:true` y añadir `niveles` con los cócteles en `CONFIG.menu`.
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta.
