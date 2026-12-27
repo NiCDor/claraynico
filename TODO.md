@@ -7,6 +7,7 @@ Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 - [x] **Carta de cócteles (tardeo)** (v1.49): pestaña "Cócteles" con 7 copas en pixel art (Ondarito, Espresso Martini, Limonada Cha Cha Cha, Campari Spritz, Aperol Spritz, Gin Tonic, Combinados). Al pulsar una sale su ficha con escena animada, texto, stats y poder. Textos en `CONFIG.menu` → `cocteles`; dibujos en `TRAGO`, `VASO`, `copa()` y `escena()`. Etiqueta "¡NUEVO!" en Menú, en la pestaña y en la fase Tardeo: para quitarla, borrar `nuevo:true` y la línea que la añade al botón Menú.
 - [x] v1.50: Negroni añadido (8 copas); Ondarito con su receta (corregida en v1.52: vermú, mezcal, twist de limón y aceituna, a veces pepinillos; ginebra, Campari y vermú a partes iguales es el Negroni); Ondarito y Limonada Cha Cha Cha son los dos cócteles de la casa (`firma:true`).
 - [x] v1.53: Ondarito y Limonada Cha Cha Cha marcados como copa de bienvenida (`bienvenida:true`), además de "De la casa".
+- [x] v1.56: Ondarito sin pepinillos (vermú, mezcal 400 Conejos, twist de limón y aceituna); los pepinillos al estilo Dua Lipa van en el Negroni, que es como se sirve en Palma 42. Un stat mayor que 5 sale como "x400".
 - [ ] Cócteles: confirmar qué lleva la Limonada Cha Cha Cha.
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta. v1.48 (25-dic): enlace de invitación renovado porque había caducado (`CONFIG.spotifyInvite`).

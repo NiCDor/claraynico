@@ -222,6 +222,8 @@
   .ck-b{display:flex;gap:4px}
   .ck-b i{width:16px;height:11px;background:#cfcec2;box-shadow:inset 0 0 0 2px var(--ink)}
   .ck-b i.on{background:var(--orange)}
+  .ck-b{align-items:center}
+  .ck-x{margin-left:4px;font-family:"Press Start 2P",monospace;font-size:10px;line-height:1;color:var(--red);animation:blink 1.2s steps(1) infinite}
   .ck-nav{display:flex;justify-content:space-between;gap:12px;padding:0 4px 6px}
   .sec .ck-nav .btn{margin-top:10px;padding:9px 10px;font-size:clamp(9px,min(.8vw,1.5vh),12px)}
   .ck-w{text-align:center;font-size:.85em;color:#55555e}
@@ -459,7 +461,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.55</div>
+  <div class="ver" id="ver">v1.56</div>
 </div>
 
 <script>
@@ -496,8 +498,8 @@ const CONFIG = {
       // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa; bienvenida:true = copa de bienvenida
       cocteles:[
         {id:"ondarito", nombre:"Ondarito", clase:"Objeto legendario", firma:true, bienvenida:true,
-          texto:"Cóctel de la casa. Mitad onda, mitad rito: el vermú te coge la onda y el mezcal, ahumado y misterioso, se encarga del rito. A veces lleva pepinillos, al estilo Dua Lipa, que se los echa hasta al refresco. Y a Dua Lipa no se le discute.",
-          lleva:"Vermú, mezcal, un twist de limón y una aceituna. Pepinillos, si te atreves.", poder:"Bailar como Dua Lipa (o creértelo)", stats:[["Buena onda",5],["Humo",4],["Pepinillo",2]]},
+          texto:"La estrella de la casa. Más que un cóctel, una ceremonia: el vermú pone la onda y el mezcal 400 Conejos pone el rito. Cuentan los aztecas que cuatrocientos dioses conejo mandaban sobre la borrachera, cada uno a su manera. Con el primer sorbo se te aparece uno. Salúdalo con respeto, que quedan 399 y la noche es larga.",
+          lleva:"Vermú, mezcal 400 Conejos, un twist de limón y una aceituna. Se bebe despacio y mirando a los ojos.", poder:"Invocar a tu conejo interior", stats:[["Ritual",5],["Humo",5],["Conejos",400]]},
         {id:"limonada", nombre:"Limonada Cha Cha Cha", clase:"Bardo bailongo", firma:true, bienvenida:true,
           texto:"El otro cóctel de la casa. Un, dos, cha cha cha. Entra fresquita, sonríe y, cuando te quieres dar cuenta, estás moviendo la cadera al lado de la nevera. No nos hacemos responsables de los pisotones.",
           lleva:"Limón, hielo y mucho ritmo", poder:"Desbloquea la cadera izquierda", stats:[["Ritmo",5],["Frescor",5],["Vergüenza",0]]},
@@ -505,8 +507,8 @@ const CONFIG = {
           texto:"Para quien quiere acostarse tarde y encima con elegancia. Te despierta y te tumba a la vez: la ciencia sigue sin explicarlo. Los tres granos de café cuentan como cena ligera.",
           lleva:"Vodka, licor de café y un espresso de verdad", poder:"Llegar despierto a las uvas", stats:[["Energía",5],["Elegancia",5],["Siesta",0]]},
         {id:"negroni", nombre:"Negroni", clase:"Caballero oscuro",
-          texto:"Tres ingredientes, cero tonterías. Se toma despacio, con cara de saber algo que los demás no saben. Es el vecino serio del Ondarito: también le va el vermú, pero este no sale a la pista hasta las dos.",
-          lleva:"Ginebra, Campari y vermú a partes iguales, con piel de naranja", poder:"Parecer interesante sin hablar", stats:[["Seriedad",5],["Amargor",4],["Tonterías",0]]},
+          texto:"Tres ingredientes a partes iguales y cara de saber algo que los demás no saben. Pero esto es Palma 42, y aquí se sirve con pepinillos, al estilo Dua Lipa, que se los echa hasta al refresco. Suena raro, funciona, y a Dua Lipa no se le discute.",
+          lleva:"Ginebra, Campari y vermú a partes iguales, con piel de naranja y el toque de pepinillos de Palma 42", poder:"Bailar como Dua Lipa (o creértelo)", stats:[["Elegancia",5],["Amargor",4],["Pepinillo",5]]},
         {id:"aperol", nombre:"Aperol Spritz", clase:"Hechicero del sol",
           texto:"Agosto metido en una copa, en pleno 31 de diciembre. Un trago y estás en una terraza de Venecia; dos, y le hablas en italiano a Laika. Combina con todos los filtros de Instagram.",
           lleva:"Aperol, prosecco, soda y naranja", poder:"Hablar con las manos", stats:[["Verano",5],["Postureo",5],["Amargor",2]]},
@@ -993,12 +995,12 @@ function copa(id,f){
   if(id==="campari"){[[24,8],[25,7],[26,6],[27,5],[28,4]].forEach(([x,y])=>{p(x,y,"#3a7a3a");p(x+1,y-1,"#5aa84a");p(x-1,y-1,"#5aa84a")})}
   if(id==="gintonic"){rodaja(29,10,5,"#3f9a34","#9adc5a","#e2f8c0");[[13,14],[17,13],[21,14]].forEach(([x,y])=>{box(x,y,2,2,"#4a3a8a");p(x,y,"#8a7ad0")})}
   if(id==="combinado"){rodaja(11,10,5,"#3f9a34","#9adc5a","#e2f8c0")}
-  if(id==="ondarito"){ // palillo con aceituna y pepinillo, y twist de limón en el borde
-    box(12,3,1,23,"#c89a5a");
-    box(9,4,7,6,"#8aa83a");box(8,5,9,4,"#8aa83a");box(10,5,3,1,"#c4dc78");box(14,6,2,2,"#d8321f");box(10,9,5,1,"#5a7424");
-    box(9,12,7,6,"#4a7a24");box(8,13,9,4,"#4a7a24");box(9,13,6,1,"#76a838");[[2,1],[5,3],[7,1],[3,4]].forEach(([a,b])=>p(8+a,12+b,"#c4dc78"));box(10,17,5,1,"#2f5414");box(12,2,1,2,"#e0262b");
+  if(id==="ondarito"){ // aceituna en palillo y twist de limón en el borde
+    box(12,8,1,18,"#c89a5a");box(9,10,7,6,"#8aa83a");box(8,11,9,4,"#8aa83a");box(10,11,3,1,"#c4dc78");box(14,12,2,2,"#d8321f");box(10,15,5,1,"#5a7424");
     [[25,12],[26,12],[27,13],[28,14],[28,15],[27,16],[26,17],[25,18],[25,19],[26,20],[27,21],[28,22]].forEach(([x,y])=>{box(x,y,3,2,"#ffdc30");p(x+2,y+1,"#fffbd0")})}
-  if(id==="negroni"){[[25,12],[26,12],[27,13],[28,14],[28,15],[27,16],[26,17],[25,18],[25,19],[26,20],[27,21],[28,22]].forEach(([x,y])=>{box(x,y,3,2,"#ff9a2a");p(x+2,y+1,"#ffe0a8")})}
+  if(id==="negroni"){ // pepinillos en palillo y piel de naranja
+    box(12,3,1,23,"#c89a5a");[[8,5],[8,12]].forEach(([x,y])=>{box(x+1,y,7,6,"#4a7a24");box(x,y+1,9,4,"#4a7a24");box(x+1,y+1,6,1,"#76a838");[[2,1],[5,3],[7,1],[3,4]].forEach(([a,b])=>p(x+a,y+b,"#c4dc78"));box(x+2,y+5,5,1,"#2f5414")});box(12,2,1,2,"#e0262b");
+    [[25,12],[26,12],[27,13],[28,14],[28,15],[27,16],[26,17],[25,18],[25,19],[26,20],[27,21],[28,22]].forEach(([x,y])=>{box(x,y,3,2,"#ff9a2a");p(x+2,y+1,"#ffe0a8")})}
   // contorno
   const cv=document.createElement("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d");
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let c=G.get(y*w+x);
@@ -1017,6 +1019,11 @@ function escena(cv,id,f){
     for(let i=0;i<16;i++){const a=i/16*Math.PI*2+(f>>2)*.1;for(let r=25;r<60;r+=1)b(Math.round(56+Math.cos(a)*r),Math.round(24+Math.sin(a)*r),2,1,"#b04cc0")}
     disco(56,24,22,"#ff8a5a");disco(56,24,18,"#ffc83a");
     [["#2a6ad0",38,.35],["#35c8e0",43,-.45]].forEach(([c,y0,v])=>{for(let x=0;x<w;x++){const y=Math.round(y0+Math.sin(x*.28+f*v)*2.4);b(x,y,1,suelo-y,c);b(x,y,1,1,"#ffffff")}});
+    // humo de mezcal y los conejos del rito, que saltan por turnos
+    for(let q=0;q<3;q++)for(let k=0;k<9;k++){const y=19-k*2-((f>>1)%2),x=54+q*6+Math.round(Math.sin(k*.7+f*.25+q*2)*2);if(y>=0&&(k+q)%3)b(x,y,2,1,"#e8d4ff")}
+    const CON=[".#..#...",".#..#...",".#..#...",".####...","###.##..","######..",".######.","..######","..######",".##..##."];
+    [[4,0,0],[18,1,0],[86,2,1],[100,3,1]].forEach(([x,q,izq])=>{const y=suelo-10-(((f>>1)+q)%4===0?3:0),R=izq?CON.map(r=>[...r].reverse().join("")):CON;
+      [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,c])=>dib(R,x+a,y+c,"#1b1b22"));dib(R,x,y,"#fff4e4");b(x+(izq?4:3),y+4,1,1,"#e0262b")});
   }else if(id==="negroni"){ // club de jazz
     b(50,0,12,2,"#6a6a78");for(let y=2;y<suelo;y++){const k=6+Math.round(y*.55);for(let x=56-k;x<56+k;x++)if((x+y)&1)b(x,y,1,1,"#7a6448")}
     b(0,0,12,suelo,"#6a1422");b(100,0,12,suelo,"#6a1422");for(const x of[2,6,10,101,105,109])b(x,0,1,suelo,"#45101c");
@@ -1155,7 +1162,7 @@ let menuTab=null,cartaLista=null;
     if(foco!=null)carta.querySelector(`[data-ck="${foco}"]`).focus({preventScroll:true})};
    const ficha=i=>{clearInterval(anim);const c=CK[i],n=CK.length;
     carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p>${c.bienvenida?`<p class="ck-hi">Cocktail de bienvenida</p>`:""}<p>${esc(c.texto)}</p>
-     <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
+     <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v>5?v:v+" de 5"}">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}${v>5?`<span class="ck-x">x${v}</span>`:""}</dd>`).join("")}</dl>
      <p><b>Lleva:</b> ${esc(c.lleva)}</p><p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
      <div class="ck-nav"><button class="btn" data-go="lista">◀ CARTA</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
     const cv=carta.querySelector("canvas");let f=0;escena(cv,c.id,0);
