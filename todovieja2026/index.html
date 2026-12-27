@@ -186,6 +186,43 @@
   .m-star{font-family:"Press Start 2P",monospace;font-size:.45em;color:#b07800;vertical-align:2px;white-space:nowrap;animation:blink 1.2s steps(1) infinite}
   .sec li.st::before{content:"★";color:#e0a000;font-size:.85em;top:.05em}
   .sec ul{margin:.2em 0;padding-left:0;list-style:none}
+  /* carta de cócteles (v1.49): elige personaje → ficha */
+  .nuevo{position:absolute;z-index:2;padding:3px 4px 2px;background:var(--red);color:#fff;font-family:"Press Start 2P",monospace;font-size:8px;line-height:1;letter-spacing:0;
+     white-space:nowrap;pointer-events:none;text-shadow:none;box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);animation:nuevo .8s steps(1) infinite}
+  @keyframes nuevo{50%{background:var(--yellow);color:var(--ink)}}
+  nav button .nuevo{left:50%;top:-13px;transform:translateX(-50%)}
+  .m-tabs button{position:relative}
+  .m-tabs .nuevo{right:-5px;top:-9px;font-size:7px}
+  .ruta li .nuevo{left:50%;top:-9px;transform:translateX(-50%)}
+  .ck-t{margin:.9em 0 .7em!important;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),13px);color:var(--red);line-height:1.5}
+  .ck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 6px 6px 3px}
+  .ck{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;background:var(--bg);-webkit-tap-highlight-color:transparent;
+     box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),6px 6px 0 0 #0003}
+  .ck canvas{display:block;width:min(100%,96px);image-rendering:pixelated;margin:4px auto 2px}
+  .ck-n{box-sizing:border-box;width:100%;flex:1;display:grid;place-items:center;padding:6px 2px 5px;background:var(--ink);color:#fff;text-align:center;font-family:"Press Start 2P",monospace;
+     font-size:clamp(7px,min(.62vw,1.2vh),10px);line-height:1.45;letter-spacing:-.5px}
+  .ck:hover canvas,.ck:focus-visible canvas{animation:ckhop .4s steps(2) infinite}
+  @keyframes ckhop{50%{transform:translateY(-4px)}}
+  .ck:hover .ck-n,.ck:focus-visible .ck-n{background:var(--yellow);color:var(--ink)}
+  .ck:active{transform:translate(2px,2px)}
+  .ck.firma{grid-column:1/-1;flex-direction:row}
+  .ck.firma canvas{width:96px;flex:none;margin:4px 6px}
+  .ck.firma .ck-n{align-self:stretch;place-content:center;gap:9px;font-size:clamp(12px,min(1.1vw,2vh),17px);color:var(--yellow)}
+  .ck.firma .ck-n small{font-size:8px;color:#fff;line-height:1.6}
+  .ck.firma:hover .ck-n small,.ck.firma:focus-visible .ck-n small{color:var(--ink)}
+  .ck-art{display:block;width:calc(100% - 8px);margin:.8em 3px 0;image-rendering:pixelated;box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
+  .ck-f{padding:0 4px}
+  .sec .ck-f h3{margin:1em 0 .2em;font-size:clamp(13px,min(1.2vw,2.3vh),19px);color:var(--red);text-align:center;outline:none}
+  .ck-c{text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.7vw,1.3vh),11px);color:var(--purple);line-height:1.5}
+  .ck-f p{line-height:1.2}
+  .ck-s{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;margin:.6em 0!important}
+  .sec .ck-s dt,.sec .ck-s dd{margin:0;line-height:1.1}
+  .ck-b{display:flex;gap:4px}
+  .ck-b i{width:16px;height:11px;background:#cfcec2;box-shadow:inset 0 0 0 2px var(--ink)}
+  .ck-b i.on{background:var(--orange)}
+  .ck-nav{display:flex;justify-content:space-between;gap:12px;padding:0 4px 6px}
+  .sec .ck-nav .btn{margin-top:10px;padding:9px 10px;font-size:clamp(9px,min(.8vw,1.5vh),12px)}
+  .ck-w{text-align:center;font-size:.85em;color:#55555e}
   .sec li{margin:.3em 0;padding-left:1.3em;position:relative}
   .sec li::before{content:"▶";position:absolute;left:0;font-size:.65em;top:.35em;color:var(--red)}
   .sec .btn{font-size:clamp(11px,min(.9vw,1.7vh),13px)}
@@ -420,7 +457,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.48</div>
+  <div class="ver" id="ver">v1.49</div>
 </div>
 
 <script>
@@ -453,8 +490,31 @@ const CONFIG = {
       {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["Canelón"]},
       {nombre:"Level up · postre", icon:"tarta", platos:["Bizcocho de chocolate de Clara"]},
     ]},
-    {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", pronto:true,
-      texto:"Cuando cae la tarde, la cocina se convierte en coctelería. La carta está en el laboratorio: vuelve pronto a mirar.", niveles:[]},
+    {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", nuevo:true, niveles:[],
+      // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa
+      cocteles:[
+        {id:"ondarito", nombre:"Ondarito", clase:"Objeto legendario", firma:true,
+          texto:"El cóctel de la casa. Mitad onda, mitad rito: el primer sorbo te coge la onda y al segundo ya formas parte del rito. No existe en ningún otro bar del mundo, entre otras cosas porque no lo hemos contado.",
+          lleva:"Receta clasificada. Clara y Nico lo negarán todo.", poder:"Hacer la ola tú solo", stats:[["Misterio",5],["Buena onda",5],["Peligro",4]]},
+        {id:"espresso", nombre:"Espresso Martini", clase:"Mago nocturno",
+          texto:"Para quien quiere acostarse tarde y encima con elegancia. Te despierta y te tumba a la vez: la ciencia sigue sin explicarlo. Los tres granos de café cuentan como cena ligera.",
+          lleva:"Vodka, licor de café y un espresso de verdad", poder:"Llegar despierto a las uvas", stats:[["Energía",5],["Elegancia",5],["Siesta",0]]},
+        {id:"limonada", nombre:"Limonada Cha Cha Cha", clase:"Bardo bailongo",
+          texto:"Un, dos, cha cha cha. Entra fresquita, sonríe y, cuando te quieres dar cuenta, estás moviendo la cadera al lado de la nevera. No nos hacemos responsables de los pisotones.",
+          lleva:"Limón, hielo y mucho ritmo", poder:"Desbloquea la cadera izquierda", stats:[["Ritmo",5],["Frescor",5],["Vergüenza",0]]},
+        {id:"campari", nombre:"Campari Spritz", clase:"Guerrero amargo",
+          texto:"El primo intenso del Aperol: más rojo, más amargo y con más opiniones sobre cine italiano. Si te gusta a la primera, ya eres oficialmente una persona adulta.",
+          lleva:"Campari, prosecco, soda y naranja", poder:"Levantar una ceja con criterio", stats:[["Amargor",5],["Carácter",5],["Postureo",3]]},
+        {id:"aperol", nombre:"Aperol Spritz", clase:"Hechicero del sol",
+          texto:"Agosto metido en una copa, en pleno 31 de diciembre. Un trago y estás en una terraza de Venecia; dos, y le hablas en italiano a Laika. Combina con todos los filtros de Instagram.",
+          lleva:"Aperol, prosecco, soda y naranja", poder:"Hablar con las manos", stats:[["Verano",5],["Postureo",5],["Amargor",2]]},
+        {id:"gintonic", nombre:"Gin Tonic", clase:"Tanque clásico",
+          texto:"Viene en copa de balón porque en pecera quedaba raro. Aquí no hay ensalada flotando: ginebra, tónica, hielo y a jugar. Se puede sujetar durante horas mientras arreglas el mundo.",
+          lleva:"Ginebra, tónica, lima y mucho hielo", poder:"Tener razón en cualquier debate", stats:[["Burbujas",5],["Debate",5],["Riesgo",3]]},
+        {id:"combinado", nombre:"Combinados", clase:"Personaje a medida",
+          texto:"El modo libre: tú eliges el alcohol, tú eliges el refresco y tú das las explicaciones mañana. Para quien lleva pidiendo lo mismo desde 2004 y no piensa cambiar ahora.",
+          lleva:"Tu copa de siempre + tu refresco de siempre", poder:"«Ponme lo mío»", stats:[["Nostalgia",5],["Libertad",5],["Sorpresa",1]]},
+      ]},
     {servicio:"Cena", hora:"22h", icon:"cena", niveles:[
       {nombre:"Nivel 7 · Abrir apetito", icon:"hoja", platos:["Cogollo con manzana y mostaza","Crema de calabaza"]},
       {nombre:"Nivel 8 · Para entrar en calor", icon:"sarten", platos:["Gnocchi de calabaza"]},
@@ -868,6 +928,112 @@ ICON.misterio=()=>oflat([
  "yyyyyyyyyy",
  "yyyyddyyyy",
  "yyyyyyyyyy"],{y:"#ffc83a",d:"#8a4a10"});
+/* ---------- cócteles: copas y escenas en pixel art ----------
+   copa(id,f) dibuja la copa (40x48) en el fotograma f; escena(cv,id,f) la pone en su barra. */
+const TRAGO={
+  ondarito:{vaso:"bajo",tile:"#b9a2f0",liq:["#5ff0e0","#35c8e0","#3a8ee0","#5a55d0","#7b2d9e"],cielo:["#1c1040","#33186a","#5a2492","#8f3aa8"],hielo:[[13,24],[21,28]]},
+  espresso:{vaso:"martini",tile:"#e8cfa8",liq:["#5a3018","#45220f","#331709","#241006"],cielo:["#0e1030","#181a48","#262660","#3a3478"]},
+  limonada:{vaso:"vino",tile:"#a8e6b0",liq:["#fff6a0","#ffec6a","#fbdc45","#f0c830"],cielo:["#0f6a6a","#168a80","#28aa90","#58c8a0"],hielo:[[13,17],[20,20]]},
+  campari:{vaso:"vino",tile:"#f7b0a8",liq:["#ff5a4a","#ec2f34","#cc1a2c","#a01026"],cielo:["#4a1030","#7a1c3c","#b03844","#e06850"],hielo:[[13,18],[20,15]]},
+  aperol:{vaso:"vino",tile:"#8fdcf0",liq:["#ffc04a","#ff9e2a","#ff7e18","#f0600c"],cielo:["#3a9ad8","#68bce6","#a4dcec","#ffe6a8"],hielo:[[12,16],[20,19]]},
+  gintonic:{vaso:"balon",tile:"#9ec4f4",liq:["#e8fbff","#cdf1fa","#aee4f4","#8ed2ea"],cielo:["#0a1c40","#12305e","#1c4a80","#2e6ca0"],hielo:[[9,15],[17,19],[24,14]]},
+  combinado:{vaso:"vino",tile:"#ffd27a",liq:["#8a4420","#6a2e14","#4e1f0e","#38140a"],cielo:["#180c28","#2c1244","#481a5c","#6a2470"],hielo:[[12,17],[20,15]]},
+};
+const VASO={ // [fila inicial, medio ancho por fila], fila donde empieza el líquido
+  martini:{y:9,hw:[16,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2],liq:11,pie:42},
+  vino:{y:9,hw:[9,9,10,10,10,11,11,11,11,11,11,11,10,10,9,8,7,6,4,2],liq:14,pie:42},
+  balon:{y:8,hw:[10,11,12,13,14,14,15,15,15,15,15,15,14,14,13,12,11,9,7,5,2],liq:13,pie:42},
+  bajo:{y:18,hw:Array(26).fill(13),liq:22,pie:0},
+};
+function mezcla(a,b,t){const A=rgb(a),B=rgb(b);return"#"+[0,1,2].map(i=>Math.round(A[i]+(B[i]-A[i])*t).toString(16).padStart(2,"0")).join("")}
+function copa(id,f){
+  const T=TRAGO[id],V=VASO[T.vaso],w=40,h=48,cx=20,G=new Map();
+  const p=(x,y,c)=>{if(x>=0&&y>=0&&x<w&&y<h)G.set(y*w+x,c)},get=(x,y)=>G.get(y*w+x);
+  const box=(x,y,a,b,c)=>{for(let j=0;j<b;j++)for(let i=0;i<a;i++)p(x+i,y+j,c)};
+  const n=V.hw.length,yb=V.y+n,dentro=(x,y)=>{const k=V.hw[y-V.y];return k!=null&&x>=cx-k&&x<cx+k};
+  const rodaja=(x0,y0,r,cas,pulpa,cla)=>{for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=x*x+y*y;if(d>r*r+1)continue;
+    p(x0+x,y0+y,d>(r-1)*(r-1)+1?cas:d>(r-2)*(r-2)+1?cla:(x===0||y===0||Math.abs(x)===Math.abs(y))?cla:pulpa)}};
+  const pajita=(x,y,l,a,b)=>{for(let i=0;i<l;i++){const c=(i>>1)&1?a:b,X=x-(i>>2);p(X,y+i,c);p(X+1,y+i,c)}};
+  // detrás de la copa
+  if(id==="limonada")pajita(28,1,16,"#ffffff","#e0364a");
+  if(id==="combinado")pajita(27,1,16,"#ffd84a","#1fa0b0");
+  if(id==="aperol")rodaja(29,10,6,"#ff8a1a","#ffb23a","#ffe6b0");
+  if(id==="campari")rodaja(11,10,6,"#ff8a1a","#ffb23a","#ffe6b0");
+  // cristal y líquido
+  for(let i=0;i<n;i++){const y=V.y+i,k=V.hw[i];for(let x=cx-k;x<cx+k;x++){
+    let c="#e4f4fb";
+    if(y>=V.liq){const t=(y-V.liq)/(yb-V.liq)*T.liq.length-.35+(((x+y)&1)?.18:-.18);c=T.liq[Math.max(0,Math.min(T.liq.length-1,Math.floor(t)))];
+      if(x>=cx+k-2)c=mezcla(c,"#1b1b22",.22)}
+    p(x,y,c)}}
+  if(T.vaso==="bajo"){box(cx-13,41,26,3,"#cfe6f2");box(cx-13,43,26,1,"#9fc0d4")}
+  // superficie
+  {const k=V.hw[V.liq-V.y];if(id==="espresso"){for(let y=0;y<3;y++){const q=V.hw[V.liq-V.y+y];for(let x=cx-q;x<cx+q;x++)p(x,V.liq+y,y===2&&(x&1)?"#a06a38":y?"#d8a868":"#f0d0a0")}}
+   else for(let x=cx-k;x<cx+k;x++)p(x,V.liq,id==="ondarito"&&((x+f)%6<3)?"#ffffff":mezcla(T.liq[0],"#ffffff",.55))}
+  if(id==="ondarito")for(const[yy,s]of[[29,1],[35,-1]])for(let x=cx-12;x<cx+12;x++){const d=Math.round(Math.sin((x+s*f)*.75)*1.3);p(x,yy+d,mezcla(get(x,yy+d)||"#ffffff","#ffffff",.5))}
+  // hielos
+  (T.hielo||[]).forEach(([x,y],q)=>{const d=((f>>2)+q)&1;for(let j=0;j<7;j++)for(let i=0;i<7;i++){const X=x+i,Y=y+j+d;if(!dentro(X,Y)||Y<V.liq-2)continue;
+    const b=Y<V.liq?"#d8f0fa":get(X,Y),e=i===0||j===0,o=i===6||j===6;p(X,Y,mezcla(b,"#ffffff",e?.85:o?.25:.5))}});
+  // burbujas
+  if(id!=="espresso")for(let q=0;q<9;q++){const al=yb-4-V.liq,X=cx-8+(q*7)%17,Y=yb-4-((f+q*5)%al);if(dentro(X-2,Y)&&dentro(X+2,Y)&&Y>V.liq)p(X,Y,mezcla(get(X,Y),"#ffffff",.75))}
+  // brillo del cristal
+  for(let i=2;i<n-4;i++){const y=V.y+i,k=V.hw[i];if(i!==7&&i!==8)p(cx-k+2,y,"#ffffff");if(i>2&&i<6)p(cx-k+3,y,"#ffffff")}
+  // tallo y pie
+  if(V.pie){for(let y=yb;y<V.pie;y++){p(cx-1,y,"#ffffff");p(cx,y,"#b4d2e2")}
+    box(cx-5,V.pie,10,1,"#e4f4fb");box(cx-9,V.pie+1,18,1,"#ffffff");box(cx-9,V.pie+2,18,1,"#a8c8da")}
+  // adornos por delante
+  if(id==="espresso")[[15,11],[20,12],[24,10]].forEach(([x,y])=>{box(x,y,3,2,"#3a1a0a");p(x+1,y,"#8a5228")});
+  if(id==="limonada"){rodaja(10,10,5,"#f2c21a","#fff07a","#fffbd8");[[23,8],[24,7],[25,8],[24,9],[26,6],[22,7],[23,6]].forEach(([x,y],i)=>p(x,y,i&1?"#2f8a34":"#5cc850"))}
+  if(id==="aperol"){box(13,5,1,9,"#8a5a2a");box(11,7,5,4,"#7a9a34");box(12,6,3,6,"#7a9a34");p(12,7,"#b8d060");p(14,8,"#d83a2a")}
+  if(id==="campari"){[[24,8],[25,7],[26,6],[27,5],[28,4]].forEach(([x,y])=>{p(x,y,"#3a7a3a");p(x+1,y-1,"#5aa84a");p(x-1,y-1,"#5aa84a")})}
+  if(id==="gintonic"){rodaja(29,10,5,"#3f9a34","#9adc5a","#e2f8c0");[[13,14],[17,13],[21,14]].forEach(([x,y])=>{box(x,y,2,2,"#4a3a8a");p(x,y,"#8a7ad0")})}
+  if(id==="combinado"){rodaja(11,10,5,"#3f9a34","#9adc5a","#e2f8c0")}
+  if(id==="ondarito"){rodaja(30,17,5,"#e0508a","#ff9ab8","#ffe0ea");box(10,10,1,14,"#8a5a2a");box(7,9,7,2,"#ffd84a");box(8,8,5,1,"#ffd84a");box(9,7,3,1,"#fff4b0");p(8,11,"#e0a020");p(10,11,"#e0a020");p(12,11,"#e0a020")}
+  // contorno
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d");
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let c=G.get(y*w+x);
+    if(!c&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>x+a>=0&&x+a<w&&y+b>=0&&y+b<h&&G.has((y+b)*w+x+a)))c="#1b1b22";
+    if(c){g.fillStyle=c;g.fillRect(x,y,1,1)}}
+  return cv}
+function escena(cv,id,f){
+  const g=cv.getContext("2d"),w=cv.width,h=cv.height,T=TRAGO[id],suelo=48,C=T.cielo;
+  const b=(x,y,a,l,c)=>{g.fillStyle=c;g.fillRect(x,y,a,l)};
+  const disco=(x,y,r,c)=>{g.fillStyle=c;for(let j=-r;j<=r;j++){const k=Math.round(Math.sqrt(r*r-j*j));g.fillRect(x-k,y+j,k*2+1,1)}};
+  const dib=(filas,x,y,c)=>{g.fillStyle=c;filas.forEach((r,j)=>[...r].forEach((q,i)=>{if(q==="#")g.fillRect(x+i,y+j,1,1)}))};
+  const NOTA=["..###","..#.#","..#.#",".##.#","##.##","...##"],BRI=["..#..","..#..","##.##","..#..","..#.."];
+  for(let y=0;y<suelo;y++)for(let x=0;x<w;x++){const t=y/suelo*C.length-.5,k=Math.floor(t),d=t-k>[.2,.7,.95,.45][(x&1)+(y&1)*2]?1:0;b(x,y,1,1,C[Math.max(0,Math.min(C.length-1,k+d))])}
+  const estrellas=n=>{for(let i=0;i<n;i++){const x=(i*37+11)%w,y=(i*23+5)%36;if((f+i*3)%14>2)b(x,y,1,1,i%3?"#ffffff":"#ffe98a")}};
+  if(id==="ondarito"){ // sol ritual y olas
+    for(let i=0;i<16;i++){const a=i/16*Math.PI*2+(f>>2)*.1;for(let r=25;r<60;r+=1)b(Math.round(56+Math.cos(a)*r),Math.round(24+Math.sin(a)*r),2,1,"#b04cc0")}
+    disco(56,24,22,"#ff8a5a");disco(56,24,18,"#ffc83a");
+    [["#2a6ad0",38,.35],["#35c8e0",43,-.45]].forEach(([c,y0,v])=>{for(let x=0;x<w;x++){const y=Math.round(y0+Math.sin(x*.28+f*v)*2.4);b(x,y,1,suelo-y,c);b(x,y,1,1,"#ffffff")}});
+  }else if(id==="espresso"){ // luna y tejados de Madrid
+    estrellas(26);disco(90,13,8,"#fff4c0");disco(93,11,7,C[0]);
+    [[0,14,16],[14,10,24],[24,16,13],[40,12,20],[52,18,10],[70,12,18],[82,10,26],[92,20,15]].forEach(([x,a,l],q)=>{b(x,suelo-l,a,l,"#0a0a1e");for(let y=suelo-l+3;y<suelo-2;y+=4)for(let X=x+2;X<x+a-2;X+=4)if((X*7+y*3+q)%5<2)b(X,y,2,2,(X+y+(f>>4))%7?"#ffd84a":"#6a5a2a")});
+  }else if(id==="limonada"){ // pista de baile
+    disco(20,12,7,"#c8d4e0");for(let y=6;y<19;y+=3)for(let x=14;x<27;x+=3)if((x-20)**2+(y-12)**2<40)b(x,y,2,2,(x+y+f)%4?"#ffffff":"#8aa0c0");b(20,0,1,5,"#1b1b22");
+    for(let x=0;x<w;x+=8)b(x,40,8,8,["#ff5aa0","#ffd84a","#5ae0ff","#a06aff"][((x>>3)+(f>>1))%4]);
+    [[36,20],[82,12],[96,24],[8,28]].forEach(([x,y],i)=>dib(NOTA,x,y+(((f>>1)+i)&1)*2,i&1?"#ffffff":"#ffe98a"));
+  }else if(id==="campari"){ // atardecer y Coliseo
+    disco(24,34,13,"#ffb060");b(68,24,40,24,"#5a1430");b(68,24,26,3,"#7a2440");for(let r=0;r<3;r++)for(let x=70;x<106;x+=6)if(!(r===0&&x>92))b(x,28+r*7,3,4,"#2a0818");b(94,24,14,6,C[2]);
+    estrellas(8);
+  }else if(id==="aperol"){ // Venecia de día
+    disco(92,12,8,"#fff4b0");disco(92,12,6,"#ffd23a");for(let i=0;i<8;i++){const a=i/8*Math.PI*2+(f>>2)*.2;b(Math.round(92+Math.cos(a)*11),Math.round(12+Math.sin(a)*11),2,2,"#ffd23a")}
+    b(8,16,7,26,"#c8603a");b(7,14,9,3,"#f0e0c0");b(9,9,5,5,"#5aa088");b(11,6,1,3,"#5aa088");b(18,30,20,12,"#f0b078");b(70,28,16,14,"#e88a6a");b(86,31,26,11,"#f6d090");
+    for(const x of[20,26,32,72,78,89,96,103])b(x,34,3,4,"#7a3a2a");
+    b(0,41,w,7,"#2a8ac0");for(let x=0;x<w;x+=7)b((x+(f>>1))%w,43+(x%3),4,1,"#a4e4f4");
+  }else if(id==="gintonic"){ // noche polar
+    estrellas(30);for(let x=0;x<w;x++){const y=8+Math.round(Math.sin(x*.12+f*.12)*4);for(let j=0;j<9;j+=1)if((x+j)&1)b(x,y+j,1,1,j<4?"#5affc0":"#3aa0d0")}
+    [[16,24],[36,16],[80,18],[100,26]].forEach(([x,l])=>{for(let j=0;j<l;j++){b(x-j,suelo-l+j,j*2+1,1,j<l*.35?"#ffffff":"#7ab0d8")}});
+  }else{ // recreativos
+    [["#ff3aa0",10],["#3ae0ff",86]].forEach(([c,x])=>{b(x,14,18,34,"#0c0818");b(x+1,15,16,5,c);b(x+3,22,12,10,(f>>2)&1?"#2a6a3a":"#1a4a5a");b(x+4+(f%8),25,3,2,"#ffffff");b(x+2,35,14,3,"#3a3050");b(x+4,33,1,2,"#e0262b");b(x+10,34,2,1,"#ffd84a")});
+    for(let x=0;x<w;x+=6)b(x,3,3,3,((x/6+f)>>1)&1?"#ffd84a":"#ff3aa0");
+  }
+  // barra
+  b(0,suelo,w,2,"#e0a060");b(0,suelo+2,w,3,"#b06a34");b(0,suelo+5,w,h-suelo-5,"#6a3a1c");for(let x=6;x<w;x+=16)b(x,suelo+5,1,h-suelo-5,"#45220f");
+  b(43,suelo+1,28,2,"#8a5228");
+  g.drawImage(copa(id,f),36,suelo-44);
+  [[34,8],[76,30],[78,6],[31,34]].forEach(([x,y],i)=>{const k=(f+i*4)%16;if(k<3)dib(BRI,x,y,"#ffffff");else if(k<5)b(x+2,y+2,1,1,"#ffffff")});
+}
 function nodeFrame(){ // rounded pixel tile behind each phase icon
   const n=14,c=document.createElement("canvas");c.width=n;c.height=n;const g=c.getContext("2d"),T=[3,1,1];
   const sh=(x0,y0,x1,y1,col)=>{g.fillStyle=col;for(let i=0;i<y1-y0;i++){const k=i<T.length?T[i]:(y1-y0-1-i<T.length?T[y1-y0-1-i]:0);g.fillRect(x0+k,y0+i,x1-x0-2*k,1)}};
@@ -944,23 +1110,45 @@ document.getElementById("maps").href="https://www.google.com/maps/search/?api=1&
 document.getElementById("pl").innerHTML=
   (CONFIG.spotifyInvite?`<a class="btn" href="${CONFIG.spotifyInvite}" target="_blank" rel="noopener">AÑADIR CANCIONES +</a> `:"")+
   (CONFIG.spotifyUrl?`<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ESCUCHAR ▶</a>`:"");
-let menuTab=null;
+let menuTab=null,cartaLista=null;
 {const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const box=document.getElementById("menu");
  if(!(CONFIG.menu&&CONFIG.menu.length)){box.innerHTML=`<p class="soon">COMING SOON...</p><p style="text-align:center">Estamos cocinando el menú. Vuelve pronto a mirar.</p>`}
  else{
   box.innerHTML=
-   `<div class="m-tabs" role="tablist">${CONFIG.menu.map((s,si)=>`<button role="tab" data-tab="${si}" aria-selected="${si?"false":"true"}"><span class="m-ico" data-ico="${esc(s.icon)}"></span>${esc(s.servicio)}${s.hora?` <small>${esc(s.hora)}</small>`:""}</button>`).join("")}</div>`+
+   `<div class="m-tabs" role="tablist">${CONFIG.menu.map((s,si)=>`<button role="tab" data-tab="${si}" aria-selected="${si?"false":"true"}"><span class="m-ico" data-ico="${esc(s.icon)}"></span>${esc(s.servicio)}${s.hora?` <small>${esc(s.hora)}</small>`:""}${s.nuevo?`<span class="nuevo">¡NUEVO!</span>`:""}</button>`).join("")}</div>`+
    CONFIG.menu.map((s,si)=>`<div class="m-serv" data-serv="${si}"${si?" hidden":""}><div class="m-head"><span class="m-ico" data-ico="${esc(s.icon)}"></span><span class="m-name">${esc(s.servicio)}</span><span class="m-hr">${esc(s.hora||"")}</span></div>`+
     (s.pronto?`<div class="m-soon"><p class="m-soon-t">Próximamente...</p><p class="m-soon-s">Menú de cócteles · tardeo</p><p>${esc(s.texto||"")}</p><p class="m-locked">${"<span>?</span>".repeat(4)}</p></div>`:"")+
+    (s.cocteles?`<div id="carta"></div>`:"")+
     s.niveles.map(l=>`<div class="lvl"><span class="m-ico" data-ico="${esc(l.icon)}"></span><div><h3>${esc(l.nombre)}${l.tag?` <span class="m-tag">${esc(l.tag)}</span>`:""}</h3><ul>${
       l.platos.map(p=>{const st=/^★\s*/.test(p);return `<li${st?' class="st"':""}>${esc(p.replace(/^★\s*/,""))}</li>`}).join("")}</ul></div></div>`).join("")+`</div>`).join("")+
    (CONFIG.powerup?`<p class="m-power"><span class="m-ico" data-ico="star"></span><span><b>Power-up</b> ${esc(CONFIG.powerup)}</span></p>`:"")+
    `<p class="m-foot">De pie y con la mano · un bocado de cada<br>Logro: probarlo todo sin llenarte</p>`;
   menuTab=i=>{i=String(i);box.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===i?"true":"false"));
-    box.querySelectorAll("[data-serv]").forEach(x=>x.hidden=x.dataset.serv!==i);inv.querySelector(".scroll").scrollTop=0};
+    box.querySelectorAll("[data-serv]").forEach(x=>x.hidden=x.dataset.serv!==i);if(cartaLista)cartaLista();inv.querySelector(".scroll").scrollTop=0};
   box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;menuTab(b.dataset.tab)}));
   box.querySelectorAll("[data-ico]").forEach(e=>{if(ICON[e.dataset.ico])e.appendChild(iconImg(e.dataset.ico))});
+  /* carta de cócteles: rejilla → ficha con dibujo animado */
+  const carta=document.getElementById("carta"),CK=(CONFIG.menu.find(s=>s.cocteles)||{}).cocteles;
+  if(carta&&CK){
+   let anim=0;const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+   const lista=foco=>{clearInterval(anim);
+    carta.innerHTML=`<p class="ck-t">Elige tu poción</p><div class="ck-grid">${CK.map((c,i)=>`<button class="ck${c.firma?" firma":""}" data-ck="${i}" style="--bg:${TRAGO[c.id].tile}"><span class="ck-n">${c.firma?`<span>★ ${esc(c.nombre)} ★</span><small>El cóctel de la casa</small>`:esc(c.nombre)}</span></button>`).join("")}</div><p class="ck-w">Pulsa una copa para ver sus poderes. Barra solo para mayores de 18.</p>`;
+    carta.querySelectorAll("[data-ck]").forEach(b=>{b.prepend(copa(CK[b.dataset.ck].id,0));b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(+b.dataset.ck)})});
+    if(foco!=null)carta.querySelector(`[data-ck="${foco}"]`).focus({preventScroll:true})};
+   const ficha=i=>{clearInterval(anim);const c=CK[i],n=CK.length;
+    carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p><p>${esc(c.texto)}</p>
+     <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
+     <p><b>Lleva:</b> ${esc(c.lleva)}</p><p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
+     <div class="ck-nav"><button class="btn" data-go="lista">◀ CARTA</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
+    const cv=carta.querySelector("canvas");let f=0;escena(cv,c.id,0);
+    if(!quieto)anim=setInterval(()=>{if(!cv.isConnected){clearInterval(anim);return}if(cv.offsetParent)escena(cv,c.id,++f)},180);
+    carta.querySelector('[data-go="lista"]').addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;lista(i)});
+    carta.querySelector('[data-go="sig"]').addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha((i+1)%n)});
+    inv.querySelector(".scroll").scrollTop=0;carta.querySelector("h3").focus({preventScroll:true})};
+   cartaLista=()=>lista();lista();
+   const m=document.querySelector('[data-open="menu"]');m.insertAdjacentHTML("beforeend",'<span class="nuevo">¡NUEVO!</span>');
+  }
  }}
 /* phases path: aperitivo → comida → tardeo → cena → uvas → fiesta */
 {const ruta=document.getElementById("ruta");
@@ -976,6 +1164,7 @@ let menuTab=null;
      li.setAttribute("aria-label",dest==="menu"?"Ver menú: "+name:dest==="uvas"?"Votar canal de las uvas":"Ver la playlist");
      const go=e=>{e.stopPropagation();if(current!==dest)openSec(dest);hoverOpen=false;if(dest==="menu"&&menuTab)menuTab(t)};
      li.addEventListener("click",go);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}})}
+   if(t>=0&&CONFIG.menu[t].nuevo)n.insertAdjacentHTML("beforeend",'<span class="nuevo">¡NUEVO!</span>');
    ruta.appendChild(li)})}
 function burstSVG(w,h){const pts=[];const n=10;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?0.72:1;pts.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}
   return `<svg viewBox="-2 -2 ${w+4} ${h+4}" width="100%" height="100%" shape-rendering="crispEdges"><polygon points="${pts.map(p=>p.map(v=>Math.round(v)).join(",")).join(" ")}" fill="#fff" stroke="#1b1b22" stroke-width="2"/></svg>`}
