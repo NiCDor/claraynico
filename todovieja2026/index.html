@@ -206,6 +206,8 @@
   .ck:hover .ck-n,.ck:focus-visible .ck-n{background:var(--yellow);color:var(--ink)}
   .ck:active{transform:translate(2px,2px)}
   .ck.firma{grid-column:span 3}
+  .ck-hi{box-sizing:border-box;width:100%;padding:6px 2px 4px;background:var(--red);color:#fff;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.68vw,1.3vh),11px);line-height:1.3;box-shadow:0 3px 0 0 var(--ink)}
+  .sec p.ck-hi{width:auto;margin:.7em 0 0;padding:7px 6px 6px;box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
   .ck.firma canvas{width:min(100%,120px)}
   .ck.firma .ck-n{align-content:center;gap:5px;font-size:clamp(9px,min(.8vw,1.5vh),13px);color:var(--yellow)}
   .ck.firma .ck-n small{font-size:7px;color:#fff;line-height:1.4}
@@ -457,7 +459,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.52</div>
+  <div class="ver" id="ver">v1.53</div>
 </div>
 
 <script>
@@ -491,12 +493,12 @@ const CONFIG = {
       {nombre:"Level up · postre", icon:"tarta", platos:["Bizcocho de chocolate de Clara"]},
     ]},
     {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", nuevo:true, niveles:[],
-      // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa
+      // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa; bienvenida:true = copa de bienvenida
       cocteles:[
-        {id:"ondarito", nombre:"Ondarito", clase:"Objeto legendario", firma:true,
+        {id:"ondarito", nombre:"Ondarito", clase:"Objeto legendario", firma:true, bienvenida:true,
           texto:"Cóctel de la casa. Mitad onda, mitad rito: el vermú te coge la onda y el mezcal, ahumado y misterioso, se encarga del rito. A veces lleva pepinillos, al estilo Dua Lipa, que se los echa hasta al refresco. Y a Dua Lipa no se le discute.",
           lleva:"Vermú, mezcal, un twist de limón y una aceituna. Pepinillos, si te atreves.", poder:"Bailar como Dua Lipa (o creértelo)", stats:[["Buena onda",5],["Humo",4],["Pepinillo",2]]},
-        {id:"limonada", nombre:"Limonada Cha Cha Cha", clase:"Bardo bailongo", firma:true,
+        {id:"limonada", nombre:"Limonada Cha Cha Cha", clase:"Bardo bailongo", firma:true, bienvenida:true,
           texto:"El otro cóctel de la casa. Un, dos, cha cha cha. Entra fresquita, sonríe y, cuando te quieres dar cuenta, estás moviendo la cadera al lado de la nevera. No nos hacemos responsables de los pisotones.",
           lleva:"Limón, hielo y mucho ritmo", poder:"Desbloquea la cadera izquierda", stats:[["Ritmo",5],["Frescor",5],["Vergüenza",0]]},
         {id:"espresso", nombre:"Espresso Martini", clase:"Mago nocturno",
@@ -1148,11 +1150,11 @@ let menuTab=null,cartaLista=null;
   if(carta&&CK){
    let anim=0;const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
    const lista=foco=>{clearInterval(anim);
-    carta.innerHTML=`<p class="ck-t">Elige tu poción</p><div class="ck-grid">${CK.map((c,i)=>`<button class="ck${c.firma?" firma":""}" data-ck="${i}" style="--bg:${TRAGO[c.id].tile}"><span class="ck-n">${c.firma?`<span>${esc(c.nombre)}</span><small>★ De la casa ★</small>`:esc(c.nombre)}</span></button>`).join("")}</div><p class="ck-w">Pulsa una copa para ver sus poderes. Barra solo para mayores de 18.</p>`;
-    carta.querySelectorAll("[data-ck]").forEach(b=>{b.prepend(copa(CK[b.dataset.ck].id,0));b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(+b.dataset.ck)})});
+    carta.innerHTML=`<p class="ck-t">Elige tu poción</p><div class="ck-grid">${CK.map((c,i)=>`<button class="ck${c.firma?" firma":""}" data-ck="${i}" style="--bg:${TRAGO[c.id].tile}">${c.bienvenida?`<span class="ck-hi">¡Bienvenida!</span>`:""}<span class="ck-n">${c.firma?`<span>${esc(c.nombre)}</span><small>★ De la casa ★</small>`:esc(c.nombre)}</span></button>`).join("")}</div><p class="ck-w">Pulsa una copa para ver sus poderes. Barra solo para mayores de 18.</p>`;
+    carta.querySelectorAll("[data-ck]").forEach(b=>{b.insertBefore(copa(CK[b.dataset.ck].id,0),b.querySelector(".ck-n"));b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(+b.dataset.ck)})});
     if(foco!=null)carta.querySelector(`[data-ck="${foco}"]`).focus({preventScroll:true})};
    const ficha=i=>{clearInterval(anim);const c=CK[i],n=CK.length;
-    carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p><p>${esc(c.texto)}</p>
+    carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p>${c.bienvenida?`<p class="ck-hi">Copa de bienvenida</p>`:""}<p>${esc(c.texto)}</p>
      <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
      <p><b>Lleva:</b> ${esc(c.lleva)}</p><p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
      <div class="ck-nav"><button class="btn" data-go="lista">◀ CARTA</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
