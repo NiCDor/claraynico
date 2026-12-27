@@ -195,8 +195,8 @@
   .m-tabs .nuevo{right:-5px;top:-9px;font-size:7px}
   .ruta li .nuevo{left:50%;top:-9px;transform:translateX(-50%)}
   .ck-t{margin:.9em 0 .7em!important;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),13px);color:var(--red);line-height:1.5}
-  .ck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 6px 6px 3px}
-  .ck{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;background:var(--bg);-webkit-tap-highlight-color:transparent;
+  .ck-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:0 6px 6px 3px}
+  .ck{all:unset;grid-column:span 2;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;background:var(--bg);-webkit-tap-highlight-color:transparent;
      box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),6px 6px 0 0 #0003}
   .ck canvas{display:block;width:min(100%,96px);image-rendering:pixelated;margin:4px auto 2px}
   .ck-n{box-sizing:border-box;width:100%;flex:1;display:grid;place-items:center;padding:6px 2px 5px;background:var(--ink);color:#fff;text-align:center;font-family:"Press Start 2P",monospace;
@@ -205,11 +205,11 @@
   @keyframes ckhop{50%{transform:translateY(-4px)}}
   .ck:hover .ck-n,.ck:focus-visible .ck-n{background:var(--yellow);color:var(--ink)}
   .ck:active{transform:translate(2px,2px)}
-  .ck.firma{grid-column:1/-1;flex-direction:row}
-  .ck.firma canvas{width:96px;flex:none;margin:4px 6px}
-  .ck.firma .ck-n{align-self:stretch;place-content:center;gap:9px;font-size:clamp(12px,min(1.1vw,2vh),17px);color:var(--yellow)}
-  .ck.firma .ck-n small{font-size:8px;color:#fff;line-height:1.6}
-  .ck.firma:hover .ck-n small,.ck.firma:focus-visible .ck-n small{color:var(--ink)}
+  .ck.firma{grid-column:span 3}
+  .ck.firma canvas{width:min(100%,120px)}
+  .ck.firma .ck-n{align-content:center;gap:5px;font-size:clamp(9px,min(.8vw,1.5vh),13px);color:var(--yellow)}
+  .ck.firma .ck-n small{font-size:7px;color:#fff;line-height:1.4}
+  .ck.firma:hover .ck-n,.ck.firma:focus-visible .ck-n,.ck.firma:hover .ck-n small,.ck.firma:focus-visible .ck-n small{color:var(--ink)}
   .ck-art{display:block;width:calc(100% - 8px);margin:.8em 3px 0;image-rendering:pixelated;box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
   .ck-f{padding:0 4px}
   .sec .ck-f h3{margin:1em 0 .2em;font-size:clamp(13px,min(1.2vw,2.3vh),19px);color:var(--red);text-align:center;outline:none}
@@ -457,7 +457,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.49</div>
+  <div class="ver" id="ver">v1.50</div>
 </div>
 
 <script>
@@ -494,14 +494,17 @@ const CONFIG = {
       // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa
       cocteles:[
         {id:"ondarito", nombre:"Ondarito", clase:"Objeto legendario", firma:true,
-          texto:"El cóctel de la casa. Mitad onda, mitad rito: el primer sorbo te coge la onda y al segundo ya formas parte del rito. No existe en ningún otro bar del mundo, entre otras cosas porque no lo hemos contado.",
-          lleva:"Receta clasificada. Clara y Nico lo negarán todo.", poder:"Hacer la ola tú solo", stats:[["Misterio",5],["Buena onda",5],["Peligro",4]]},
+          texto:"Cóctel de la casa. Mitad onda, mitad rito: el primer sorbo te coge la onda y al segundo ya formas parte del rito. ¿Con pepinillos? Opcionales, al estilo Dua Lipa, que se los echa hasta al refresco. Y a Dua Lipa no se le discute.",
+          lleva:"Ginebra, Campari y vermú a partes iguales. Toque de pepinillos, si te atreves.", poder:"Bailar como Dua Lipa (o creértelo)", stats:[["Buena onda",5],["Peligro",4],["Pepinillo",3]]},
+        {id:"limonada", nombre:"Limonada Cha Cha Cha", clase:"Bardo bailongo", firma:true,
+          texto:"El otro cóctel de la casa. Un, dos, cha cha cha. Entra fresquita, sonríe y, cuando te quieres dar cuenta, estás moviendo la cadera al lado de la nevera. No nos hacemos responsables de los pisotones.",
+          lleva:"Limón, hielo y mucho ritmo", poder:"Desbloquea la cadera izquierda", stats:[["Ritmo",5],["Frescor",5],["Vergüenza",0]]},
         {id:"espresso", nombre:"Espresso Martini", clase:"Mago nocturno",
           texto:"Para quien quiere acostarse tarde y encima con elegancia. Te despierta y te tumba a la vez: la ciencia sigue sin explicarlo. Los tres granos de café cuentan como cena ligera.",
           lleva:"Vodka, licor de café y un espresso de verdad", poder:"Llegar despierto a las uvas", stats:[["Energía",5],["Elegancia",5],["Siesta",0]]},
-        {id:"limonada", nombre:"Limonada Cha Cha Cha", clase:"Bardo bailongo",
-          texto:"Un, dos, cha cha cha. Entra fresquita, sonríe y, cuando te quieres dar cuenta, estás moviendo la cadera al lado de la nevera. No nos hacemos responsables de los pisotones.",
-          lleva:"Limón, hielo y mucho ritmo", poder:"Desbloquea la cadera izquierda", stats:[["Ritmo",5],["Frescor",5],["Vergüenza",0]]},
+        {id:"negroni", nombre:"Negroni", clase:"Caballero oscuro",
+          texto:"Tres ingredientes, cero tonterías. Se toma despacio, con cara de saber algo que los demás no saben. Es el padre serio del Ondarito: misma sangre, pero este no sale a la pista hasta las dos.",
+          lleva:"Ginebra, Campari y vermú rojo, con piel de naranja", poder:"Parecer interesante sin hablar", stats:[["Seriedad",5],["Amargor",4],["Tonterías",0]]},
         {id:"campari", nombre:"Campari Spritz", clase:"Guerrero amargo",
           texto:"El primo intenso del Aperol: más rojo, más amargo y con más opiniones sobre cine italiano. Si te gusta a la primera, ya eres oficialmente una persona adulta.",
           lleva:"Campari, prosecco, soda y naranja", poder:"Levantar una ceja con criterio", stats:[["Amargor",5],["Carácter",5],["Postureo",3]]},
@@ -931,7 +934,8 @@ ICON.misterio=()=>oflat([
 /* ---------- cócteles: copas y escenas en pixel art ----------
    copa(id,f) dibuja la copa (40x48) en el fotograma f; escena(cv,id,f) la pone en su barra. */
 const TRAGO={
-  ondarito:{vaso:"bajo",tile:"#b9a2f0",liq:["#5ff0e0","#35c8e0","#3a8ee0","#5a55d0","#7b2d9e"],cielo:["#1c1040","#33186a","#5a2492","#8f3aa8"],hielo:[[13,24],[21,28]]},
+  ondarito:{vaso:"bajo",tile:"#b9a2f0",liq:["#ff7a4a","#f04a30","#d02a2c","#a81a2c","#7a1028"],cielo:["#1c1040","#33186a","#5a2492","#8f3aa8"],hielo:[[13,24],[21,28]]},
+  negroni:{vaso:"bajo",tile:"#c9ccd6",liq:["#e0552a","#c43a22","#a0261e","#7c181a","#580f16"],cielo:["#14141c","#1e1c28","#2c2634","#3e3040"],hielo:[[12,24],[21,26]]},
   espresso:{vaso:"martini",tile:"#e8cfa8",liq:["#5a3018","#45220f","#331709","#241006"],cielo:["#0e1030","#181a48","#262660","#3a3478"]},
   limonada:{vaso:"vino",tile:"#a8e6b0",liq:["#fff6a0","#ffec6a","#fbdc45","#f0c830"],cielo:["#0f6a6a","#168a80","#28aa90","#58c8a0"],hielo:[[13,17],[20,20]]},
   campari:{vaso:"vino",tile:"#f7b0a8",liq:["#ff5a4a","#ec2f34","#cc1a2c","#a01026"],cielo:["#4a1030","#7a1c3c","#b03844","#e06850"],hielo:[[13,18],[20,15]]},
@@ -987,7 +991,10 @@ function copa(id,f){
   if(id==="campari"){[[24,8],[25,7],[26,6],[27,5],[28,4]].forEach(([x,y])=>{p(x,y,"#3a7a3a");p(x+1,y-1,"#5aa84a");p(x-1,y-1,"#5aa84a")})}
   if(id==="gintonic"){rodaja(29,10,5,"#3f9a34","#9adc5a","#e2f8c0");[[13,14],[17,13],[21,14]].forEach(([x,y])=>{box(x,y,2,2,"#4a3a8a");p(x,y,"#8a7ad0")})}
   if(id==="combinado"){rodaja(11,10,5,"#3f9a34","#9adc5a","#e2f8c0")}
-  if(id==="ondarito"){rodaja(30,17,5,"#e0508a","#ff9ab8","#ffe0ea");box(10,10,1,14,"#8a5a2a");box(7,9,7,2,"#ffd84a");box(8,8,5,1,"#ffd84a");box(9,7,3,1,"#fff4b0");p(8,11,"#e0a020");p(10,11,"#e0a020");p(12,11,"#e0a020")}
+  if(id==="ondarito"){ // pepinillos pinchados y rodaja en el borde
+    rodaja(30,17,5,"#3a6e1e","#a6c84a","#dcea9a");box(12,3,1,23,"#c89a5a");
+    [[8,5],[8,12]].forEach(([x,y])=>{box(x+1,y,7,6,"#5a8a28");box(x,y+1,9,4,"#5a8a28");box(x+1,y+1,6,2,"#86b43c");[[2,1],[5,3],[7,1],[3,4]].forEach(([a,b])=>p(x+a,y+b,"#c4dc78"));box(x+2,y+5,5,1,"#3a6018")});box(12,2,1,2,"#e0262b")}
+  if(id==="negroni"){[[25,12],[26,12],[27,13],[28,14],[28,15],[27,16],[26,17],[25,18],[25,19],[26,20],[27,21],[28,22]].forEach(([x,y])=>{box(x,y,3,2,"#ff9a2a");p(x+2,y+1,"#ffe0a8")})}
   // contorno
   const cv=document.createElement("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d");
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let c=G.get(y*w+x);
@@ -1006,6 +1013,12 @@ function escena(cv,id,f){
     for(let i=0;i<16;i++){const a=i/16*Math.PI*2+(f>>2)*.1;for(let r=25;r<60;r+=1)b(Math.round(56+Math.cos(a)*r),Math.round(24+Math.sin(a)*r),2,1,"#b04cc0")}
     disco(56,24,22,"#ff8a5a");disco(56,24,18,"#ffc83a");
     [["#2a6ad0",38,.35],["#35c8e0",43,-.45]].forEach(([c,y0,v])=>{for(let x=0;x<w;x++){const y=Math.round(y0+Math.sin(x*.28+f*v)*2.4);b(x,y,1,suelo-y,c);b(x,y,1,1,"#ffffff")}});
+  }else if(id==="negroni"){ // club de jazz
+    b(50,0,12,2,"#6a6a78");for(let y=2;y<suelo;y++){const k=6+Math.round(y*.55);for(let x=56-k;x<56+k;x++)if((x+y)&1)b(x,y,1,1,"#7a6448")}
+    b(0,0,12,suelo,"#6a1422");b(100,0,12,suelo,"#6a1422");for(const x of[2,6,10,101,105,109])b(x,0,1,suelo,"#45101c");
+    b(16,30,22,18,"#0a0a12");b(16,28,22,2,"#2a2836");b(15,38,24,2,"#f4f0e4");for(let x=16;x<38;x+=3)b(x,38,1,1,"#0a0a12");
+    b(86,14,2,34,"#8a8a98");b(84,8,6,8,"#c8c8d4");b(84,10,6,1,"#5a5a68");b(84,13,6,1,"#5a5a68");
+    [[20,18],[32,10],[74,20]].forEach(([x,y],i)=>dib(NOTA,x,y-(((f>>1)+i*2)%6),i&1?"#ffd84a":"#c8c8d4"));
   }else if(id==="espresso"){ // luna y tejados de Madrid
     estrellas(26);disco(90,13,8,"#fff4c0");disco(93,11,7,C[0]);
     [[0,14,16],[14,10,24],[24,16,13],[40,12,20],[52,18,10],[70,12,18],[82,10,26],[92,20,15]].forEach(([x,a,l],q)=>{b(x,suelo-l,a,l,"#0a0a1e");for(let y=suelo-l+3;y<suelo-2;y+=4)for(let X=x+2;X<x+a-2;X+=4)if((X*7+y*3+q)%5<2)b(X,y,2,2,(X+y+(f>>4))%7?"#ffd84a":"#6a5a2a")});
@@ -1133,7 +1146,7 @@ let menuTab=null,cartaLista=null;
   if(carta&&CK){
    let anim=0;const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
    const lista=foco=>{clearInterval(anim);
-    carta.innerHTML=`<p class="ck-t">Elige tu poción</p><div class="ck-grid">${CK.map((c,i)=>`<button class="ck${c.firma?" firma":""}" data-ck="${i}" style="--bg:${TRAGO[c.id].tile}"><span class="ck-n">${c.firma?`<span>★ ${esc(c.nombre)} ★</span><small>El cóctel de la casa</small>`:esc(c.nombre)}</span></button>`).join("")}</div><p class="ck-w">Pulsa una copa para ver sus poderes. Barra solo para mayores de 18.</p>`;
+    carta.innerHTML=`<p class="ck-t">Elige tu poción</p><div class="ck-grid">${CK.map((c,i)=>`<button class="ck${c.firma?" firma":""}" data-ck="${i}" style="--bg:${TRAGO[c.id].tile}"><span class="ck-n">${c.firma?`<span>${esc(c.nombre)}</span><small>★ De la casa ★</small>`:esc(c.nombre)}</span></button>`).join("")}</div><p class="ck-w">Pulsa una copa para ver sus poderes. Barra solo para mayores de 18.</p>`;
     carta.querySelectorAll("[data-ck]").forEach(b=>{b.prepend(copa(CK[b.dataset.ck].id,0));b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(+b.dataset.ck)})});
     if(foco!=null)carta.querySelector(`[data-ck="${foco}"]`).focus({preventScroll:true})};
    const ficha=i=>{clearInterval(anim);const c=CK[i],n=CK.length;
