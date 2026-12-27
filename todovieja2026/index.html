@@ -461,7 +461,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.56</div>
+  <div class="ver" id="ver">v1.57</div>
 </div>
 
 <script>
@@ -497,9 +497,9 @@ const CONFIG = {
     {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", nuevo:true, niveles:[],
       // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa; bienvenida:true = copa de bienvenida
       cocteles:[
-        {id:"ondarito", nombre:"Ondarito", clase:"Objeto legendario", firma:true, bienvenida:true,
-          texto:"La estrella de la casa. Más que un cóctel, una ceremonia: el vermú pone la onda y el mezcal 400 Conejos pone el rito. Cuentan los aztecas que cuatrocientos dioses conejo mandaban sobre la borrachera, cada uno a su manera. Con el primer sorbo se te aparece uno. Salúdalo con respeto, que quedan 399 y la noche es larga.",
-          lleva:"Vermú, mezcal 400 Conejos, un twist de limón y una aceituna. Se bebe despacio y mirando a los ojos.", poder:"Invocar a tu conejo interior", stats:[["Ritual",5],["Humo",5],["Conejos",400]]},
+        {id:"ondarito", nombre:"Ondarito", clase:"Bebida ceremonial", firma:true, bienvenida:true,
+          texto:"La estrella de la casa, y la que pide más calma. Su alma es el mezcal 400 Conejos, que toma el nombre de los Centzon Totochtin, «cuatrocientos conejos» en náhuatl: los dioses mexicas de la bebida del maguey, hijos de la diosa Mayahuel. Cuatrocientos quería decir incontables, y cada conejo tenía su propio carácter.\nAquellas bebidas eran sagradas: se guardaban para las ceremonias, y con ellas los sacerdotes hablaban con los dioses.\nPor eso abrimos el día con él. Huélelo primero, bébelo despacio y brinda mirando a los ojos.",
+          lleva:"Vermú, mezcal 400 Conejos, un twist de limón y una aceituna", poder:"Parar el tiempo lo que dura un brindis", stats:[["Ritual",5],["Humo",5],["Respeto",5]]},
         {id:"limonada", nombre:"Limonada Cha Cha Cha", clase:"Bardo bailongo", firma:true, bienvenida:true,
           texto:"El otro cóctel de la casa. Un, dos, cha cha cha. Entra fresquita, sonríe y, cuando te quieres dar cuenta, estás moviendo la cadera al lado de la nevera. No nos hacemos responsables de los pisotones.",
           lleva:"Limón, hielo y mucho ritmo", poder:"Desbloquea la cadera izquierda", stats:[["Ritmo",5],["Frescor",5],["Vergüenza",0]]},
@@ -1015,15 +1015,16 @@ function escena(cv,id,f){
   const NOTA=["..###","..#.#","..#.#",".##.#","##.##","...##"],BRI=["..#..","..#..","##.##","..#..","..#.."];
   for(let y=0;y<suelo;y++)for(let x=0;x<w;x++){const t=y/suelo*C.length-.5,k=Math.floor(t),d=t-k>[.2,.7,.95,.45][(x&1)+(y&1)*2]?1:0;b(x,y,1,1,C[Math.max(0,Math.min(C.length-1,k+d))])}
   const estrellas=n=>{for(let i=0;i<n;i++){const x=(i*37+11)%w,y=(i*23+5)%36;if((f+i*3)%14>2)b(x,y,1,1,i%3?"#ffffff":"#ffe98a")}};
-  if(id==="ondarito"){ // sol ritual y olas
-    for(let i=0;i<16;i++){const a=i/16*Math.PI*2+(f>>2)*.1;for(let r=25;r<60;r+=1)b(Math.round(56+Math.cos(a)*r),Math.round(24+Math.sin(a)*r),2,1,"#b04cc0")}
-    disco(56,24,22,"#ff8a5a");disco(56,24,18,"#ffc83a");
-    [["#2a6ad0",38,.35],["#35c8e0",43,-.45]].forEach(([c,y0,v])=>{for(let x=0;x<w;x++){const y=Math.round(y0+Math.sin(x*.28+f*v)*2.4);b(x,y,1,suelo-y,c);b(x,y,1,1,"#ffffff")}});
-    // humo de mezcal y los conejos del rito, que saltan por turnos
-    for(let q=0;q<3;q++)for(let k=0;k<9;k++){const y=19-k*2-((f>>1)%2),x=54+q*6+Math.round(Math.sin(k*.7+f*.25+q*2)*2);if(y>=0&&(k+q)%3)b(x,y,2,1,"#e8d4ff")}
+  if(id==="ondarito"){ // noche de ceremonia: luna llena, campo de magueyes, humo y dos conejos quietos
+    estrellas(24);disco(56,22,21,"#e8dcc0");disco(56,22,19,"#fff6dc");[[46,14,4],[64,12,3],[68,26,4],[45,29,3]].forEach(([x,y,r])=>disco(x,y,r,"#f0e2bc"));
+    for(let x=0;x<w;x++){const y=37+Math.round(Math.sin(x*.07+1)*3);b(x,y,1,suelo-y,"#2a1848")}
+    for(let x=0;x<w;x++){const y=43+Math.round(Math.sin(x*.11)*1.5);b(x,y,1,suelo-y,"#1c1034")}
+    const maguey=(x,y,l,c,d)=>{[-1.25,-.95,-.65,-.32,0,.32,.65,.95,1.25].forEach((a,q)=>{for(let r=0;r<l;r++){const g2=r<l*.55?3:r<l*.85?2:1;b(Math.round(x+Math.sin(a)*r-g2/2),Math.round(y-Math.cos(a)*r),g2,1,q&1?d:c)}})};
+    maguey(84,42,8,"#3f6f78","#2f5562");maguey(27,42,8,"#3f6f78","#2f5562");maguey(11,suelo-1,16,"#5aa08c","#3d7a74");maguey(101,suelo-1,16,"#5aa08c","#3d7a74");
+    for(let q=0;q<3;q++)for(let k=0;k<10;k++){const x=53+q*6+Math.round(Math.sin(k*.6+f*.1+q*2)*2);if((k+q)%3)b(x,20-k*2,2,1,"#b8a4d8")}
     const CON=[".#..#...",".#..#...",".#..#...",".####...","###.##..","######..",".######.","..######","..######",".##..##."];
-    [[4,0,0],[18,1,0],[86,2,1],[100,3,1]].forEach(([x,q,izq])=>{const y=suelo-10-(((f>>1)+q)%4===0?3:0),R=izq?CON.map(r=>[...r].reverse().join("")):CON;
-      [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,c])=>dib(R,x+a,y+c,"#1b1b22"));dib(R,x,y,"#fff4e4");b(x+(izq?4:3),y+4,1,1,"#e0262b")});
+    [[24,0],[80,1]].forEach(([x,izq])=>{const y=suelo-10,R=izq?CON.map(r=>[...r].reverse().join("")):CON;
+      [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,c])=>dib(R,x+a,y+c,"#1b1b22"));dib(R,x,y,"#f4ead6");b(x+(izq?4:3),y+4,1,1,"#1b1b22")});
   }else if(id==="negroni"){ // club de jazz
     b(50,0,12,2,"#6a6a78");for(let y=2;y<suelo;y++){const k=6+Math.round(y*.55);for(let x=56-k;x<56+k;x++)if((x+y)&1)b(x,y,1,1,"#7a6448")}
     b(0,0,12,suelo,"#6a1422");b(100,0,12,suelo,"#6a1422");for(const x of[2,6,10,101,105,109])b(x,0,1,suelo,"#45101c");
@@ -1161,7 +1162,7 @@ let menuTab=null,cartaLista=null;
     carta.querySelectorAll("[data-ck]").forEach(b=>{b.insertBefore(copa(CK[b.dataset.ck].id,0),b.querySelector(".ck-n"));b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(+b.dataset.ck)})});
     if(foco!=null)carta.querySelector(`[data-ck="${foco}"]`).focus({preventScroll:true})};
    const ficha=i=>{clearInterval(anim);const c=CK[i],n=CK.length;
-    carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p>${c.bienvenida?`<p class="ck-hi">Cocktail de bienvenida</p>`:""}<p>${esc(c.texto)}</p>
+    carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p>${c.bienvenida?`<p class="ck-hi">Cocktail de bienvenida</p>`:""}<p>${esc(c.texto).replace(/\n/g,"</p><p>")}</p>
      <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v>5?v:v+" de 5"}">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}${v>5?`<span class="ck-x">x${v}</span>`:""}</dd>`).join("")}</dl>
      <p><b>Lleva:</b> ${esc(c.lleva)}</p><p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
      <div class="ck-nav"><button class="btn" data-go="lista">◀ CARTA</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
