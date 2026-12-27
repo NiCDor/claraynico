@@ -459,7 +459,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.54</div>
+  <div class="ver" id="ver">v1.55</div>
 </div>
 
 <script>
@@ -1150,11 +1150,11 @@ let menuTab=null,cartaLista=null;
   if(carta&&CK){
    let anim=0;const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
    const lista=foco=>{clearInterval(anim);
-    carta.innerHTML=`<p class="ck-t">Elige tu poción</p><div class="ck-grid">${CK.map((c,i)=>`<button class="ck${c.firma?" firma":""}" data-ck="${i}" style="--bg:${TRAGO[c.id].tile}">${c.bienvenida?`<span class="ck-hi">¡Bienvenida!</span>`:""}<span class="ck-n">${c.firma?`<span>${esc(c.nombre)}</span><small>★ De la casa ★</small>`:esc(c.nombre)}</span></button>`).join("")}</div><p class="ck-w">Pulsa una copa para ver sus poderes. Barra solo para mayores de 18.</p>`;
+    carta.innerHTML=`<p class="ck-t">Elige tu poción</p><div class="ck-grid">${CK.map((c,i)=>`<button class="ck${c.firma?" firma":""}" data-ck="${i}" style="--bg:${TRAGO[c.id].tile}">${c.bienvenida?`<span class="ck-hi">Cocktail de&nbsp;bienvenida</span>`:""}<span class="ck-n">${c.firma?`<span>${esc(c.nombre)}</span><small>★ De la casa ★</small>`:esc(c.nombre)}</span></button>`).join("")}</div><p class="ck-w">Pulsa una copa para ver sus poderes. Barra solo para mayores de 18.</p>`;
     carta.querySelectorAll("[data-ck]").forEach(b=>{b.insertBefore(copa(CK[b.dataset.ck].id,0),b.querySelector(".ck-n"));b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(+b.dataset.ck)})});
     if(foco!=null)carta.querySelector(`[data-ck="${foco}"]`).focus({preventScroll:true})};
    const ficha=i=>{clearInterval(anim);const c=CK[i],n=CK.length;
-    carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p>${c.bienvenida?`<p class="ck-hi">Copa de bienvenida</p>`:""}<p>${esc(c.texto)}</p>
+    carta.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3><p class="ck-c">${esc(c.clase)}</p>${c.bienvenida?`<p class="ck-hi">Cocktail de bienvenida</p>`:""}<p>${esc(c.texto)}</p>
      <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
      <p><b>Lleva:</b> ${esc(c.lleva)}</p><p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
      <div class="ck-nav"><button class="btn" data-go="lista">◀ CARTA</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
