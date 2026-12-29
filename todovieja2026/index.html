@@ -261,7 +261,6 @@
   .avs li.si{background:#ffd0c8}.avs li.si b{color:#a8141c}
   .avs li.qu{background:#fff0a8}.avs li.qu b{color:#7a4a00}
   .sec .avs .avs-n{padding:7px 9px;background:var(--ink);color:#fff}
-  .sec .avs .avs-p{font-size:.82em;color:#55555e}
   .sec li{margin:.3em 0;padding-left:1.3em;position:relative}
   .sec li::before{content:"▶";position:absolute;left:0;font-size:.65em;top:.35em;color:var(--red)}
   .sec .btn{font-size:clamp(11px,min(.9vw,1.7vh),13px)}
@@ -498,7 +497,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.62</div>
+  <div class="ver" id="ver">v1.63</div>
 </div>
 
 <script>
@@ -1509,7 +1508,7 @@ const AVISOS=[["pez","Pescado"],["gamba","Marisco"],["trigo","Gluten"],["carne",
     caja.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3>${c.insignia?`<p class="ck-hi">★ Plato insignia del chef ★</p>`:`<p class="ck-c">${esc(c.clase)}</p>`}<p>${esc(c.texto).replace(/\n/g,"</p><p>")}</p>
      <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
      <p><b>Lleva:</b> ${esc(c.lleva)}.</p>
-     <div class="avs"><p class="avs-t">Antes de comer</p><ul>${c.avisos.map((v,i)=>`<li class="${v===1?"si":v==="?"?"qu":"no"}"><span class="av" data-ai="${AVISOS[i][0]}"></span><span>${AVISOS[i][1]}</span><b>${v===1?"SÍ":v==="?"?"PREGUNTA":"NO"}</b></li>`).join("")}</ul>${c.nota?`<p class="avs-n">${esc(c.nota)}</p>`:""}<p class="avs-p">Según nuestras recetas. En la cocina hay trigo, pescado y marisco, y puede haber trazas: con alergia o celiaquía, pregunta a Nico antes de cada bocado.</p></div>
+     <div class="avs"><p class="avs-t">Antes de comer</p><ul>${c.avisos.map((v,i)=>`<li class="${v===1?"si":v==="?"?"qu":"no"}"><span class="av" data-ai="${AVISOS[i][0]}"></span><span>${AVISOS[i][1]}</span><b>${v===1?"SÍ":v==="?"?"PREGUNTA":"NO"}</b></li>`).join("")}</ul>${c.nota?`<p class="avs-n">${esc(c.nota)}</p>`:""}</div>
      <p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
      <div class="ck-nav"><button class="btn" data-go="lista">◀ MENÚ</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
     pon(caja,"[data-ai]");
