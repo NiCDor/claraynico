@@ -9,6 +9,8 @@ Web: https://claraynico.com/todovieja2026/ (versión visible abajo a la derecha)
 - [x] v1.53: Ondarito y Limonada Cha Cha Cha marcados como copa de bienvenida (`bienvenida:true`), además de "De la casa".
 - [x] v1.56: Ondarito sin pepinillos (vermú, mezcal 400 Conejos, twist de limón y aceituna); los pepinillos al estilo Dua Lipa van en el Negroni, que es como se sirve en Palma 42. Un stat mayor que 5 sale como "x400".
 - [x] v1.57: Ondarito con tono serio y el origen real del nombre 400 Conejos (Centzon Totochtin). Por respeto al mezcal, sin bromas en esta ficha.
+- [x] v1.58 (29-dic): **fichas de los 25 platos** (Aperitivo, Comida y Cena). El menú pasa de lista a baldosas que se pulsan; cada una abre su ficha con escena animada, texto, stats, ingredientes y avisos de pescado, marisco, gluten, carne y huevo. Textos y avisos en `CONFIG.fichas`; dibujos en `PLATO`, `BOCADO` y `escenaPlato()`. La tortilla es el "Plato insignia del chef" (`insignia:true`).
+- [ ] **Avisos de alérgenos**: los marcados `"?"` están sin confirmar. La tabla buena es `alergenos.md` del repo todovieja2026-catering: al confirmar algo allí, cambiarlo aquí en `avisos` y `nota`.
 - [ ] Cócteles: confirmar qué lleva la Limonada Cha Cha Cha.
 - [ ] Playlist de la tarde (cocktail): la hace Nico, no va en la web.
 - [ ] Revisar que el enlace de invitación de Spotify sigue vigente cerca de la fiesta. v1.48 (25-dic): enlace de invitación renovado porque había caducado (`CONFIG.spotifyInvite`).

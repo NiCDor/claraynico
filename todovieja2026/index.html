@@ -227,6 +227,40 @@
   .ck-nav{display:flex;justify-content:space-between;gap:12px;padding:0 4px 6px}
   .sec .ck-nav .btn{margin-top:10px;padding:9px 10px;font-size:clamp(9px,min(.8vw,1.5vh),12px)}
   .ck-w{text-align:center;font-size:.85em;color:#55555e}
+  /* platos (v1.58): baldosas que se pulsan → ficha con avisos */
+  .pl-t{animation:plt 1.2s steps(1) infinite}
+  @keyframes plt{50%{color:var(--purple)}}
+  .pl-ley{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:0 0 .5em!important;font-size:.8em;line-height:1.2}
+  .pl-ley>span{display:inline-flex;align-items:center;gap:4px}
+  .pl-ley b{color:var(--red);font-family:"Press Start 2P",monospace;font-size:.7em;font-weight:400}
+  .av{display:inline-block;position:relative;flex:none;width:18px}
+  .av img{width:18px!important;height:auto;display:block;image-rendering:pixelated}
+  .lvl-p{margin-top:.9em}
+  .lvl-h{display:flex;align-items:center;gap:8px;margin:0 0 .55em}
+  .lvl-h .m-ico img{width:24px}
+  .sec .lvl-h h3{margin:0;font-size:clamp(9px,min(.8vw,1.5vh),12px);line-height:1.5}
+  .ck.pt{position:relative}
+  .ck.pt.n1{grid-column:span 6}.ck.pt.n2{grid-column:span 3}
+  .ck.pt canvas{width:min(100%,96px);margin:8px auto 2px}
+  .ck.pt.n1 canvas,.ck.pt.n2 canvas{width:min(100%,144px)}
+  .ck.pt.top .ck-n{color:var(--yellow)}
+  .ck.pt.top:hover .ck-n,.ck.pt.top:focus-visible .ck-n{color:var(--ink)}
+  .pt-ver{position:absolute;right:-5px;top:-8px;z-index:1;width:18px;height:18px;display:grid;place-items:center;padding:1px 0 0 1px;box-sizing:border-box;background:var(--yellow);color:var(--ink);font-family:"Press Start 2P",monospace;font-size:10px;line-height:1;
+     box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink)}
+  .pt-av{display:flex;justify-content:center;gap:3px;min-height:20px;padding:0 2px 5px}
+  .pt-av .av,.pt-av .av img{width:17px!important}
+  .pt-av .av-q::after{content:"?";position:absolute;right:-3px;bottom:-3px;padding:1px 0 0 1px;background:var(--red);color:#fff;font-family:"Press Start 2P",monospace;font-size:7px;line-height:1.1}
+  .avs{margin:.9em 3px;padding:9px 10px 10px;background:#fff;box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
+  .sec .avs p{margin:.5em 0 0}
+  .sec .avs .avs-t{margin:0 0 .6em;font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.8vw,1.5vh),12px);color:var(--purple);text-align:center;line-height:1.4}
+  .sec .avs ul{margin:0;display:grid;gap:4px}
+  .sec .avs li{margin:0;padding:3px 6px;display:flex;align-items:center;gap:8px;line-height:1.1;background:#ecebe2}
+  .sec .avs li::before{content:none}
+  .avs li b{margin-left:auto;font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.75vw,1.4vh),11px);font-weight:400;color:#55555e}
+  .avs li.si{background:#ffd0c8}.avs li.si b{color:#a8141c}
+  .avs li.qu{background:#fff0a8}.avs li.qu b{color:#7a4a00}
+  .sec .avs .avs-n{padding:7px 9px;background:var(--ink);color:#fff}
+  .sec .avs .avs-p{font-size:.82em;color:#55555e}
   .sec li{margin:.3em 0;padding-left:1.3em;position:relative}
   .sec li::before{content:"▶";position:absolute;left:0;font-size:.65em;top:.35em;color:var(--red)}
   .sec .btn{font-size:clamp(11px,min(.9vw,1.7vh),13px)}
@@ -461,7 +495,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.57</div>
+  <div class="ver" id="ver">v1.58</div>
 </div>
 
 <script>
@@ -479,20 +513,20 @@ const CONFIG = {
   // fases del día (icono, nombre, hora opcional)
   fases: [["aperitivo","Aperitivo","14h"],["comida","Comida",""],["tardeo","Tardeo",""],["cena","Cena",""],["uvas","Uvas","00h"],["fiesta","Fiesta",""]],
   // menú: vacío = "coming soon". Cada servicio tiene niveles; cada nivel, icono (ver ICON), etiqueta opcional y platos.
-  // Un plato que empieza por "★" sale como plato estrella. Para mover un plato, muévelo de lista.
+  // Cada plato es el id de su ficha (ver "fichas", más abajo). Para mover un plato, muévelo de lista.
   menu: [
     {servicio:"Aperitivo", hora:"14h", icon:"aperitivo", niveles:[
-      {nombre:"Nivel 1 · Bienvenida", icon:"aperitivo", platos:["Caldo en copita","Gildas","Lomo ibérico de Esther y Javi"]},
-      {nombre:"Nivel 2 · Los clásicos", icon:"sarten", platos:["★ Tortilla de patata","Croquetas"]},
-      {nombre:"Nivel 3 · Ensaladillas", icon:"hoja", platos:["Ensaladilla rusa","Coronation chicken","Tomate de invierno"]},
-      {nombre:"Modo peques · 15:00", icon:"star", platos:["Mac and cheese (solo peques… o no)"]},
+      {nombre:"Nivel 1 · Bienvenida", icon:"aperitivo", platos:["caldo","gildas","lomoiberico"]},
+      {nombre:"Nivel 2 · Los clásicos", icon:"sarten", platos:["tortilla","croquetas"]},
+      {nombre:"Nivel 3 · Ensaladillas", icon:"hoja", platos:["ensaladilla","coronation","tomate"]},
+      {nombre:"Modo peques · 15:00", icon:"star", platos:["mac"]},
     ]},
     {servicio:"Comida", hora:"", icon:"comida", niveles:[
-      {nombre:"Nivel 4 · Mar", icon:"pez", platos:["Langostino crudo","Nori con salmón ahumado"]},
-      {nombre:"Nivel 5 · Combo nigiri", icon:"nigiri", tag:"x2", platos:["Salmonete al soplete","Wagyu"]},
-      {nombre:"Nivel 6 · Carnes", icon:"comida", platos:["Cogollo de miso y naranja","Steak tartar","Nacho con rabo de toro"]},
-      {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["Canelón"]},
-      {nombre:"Level up · postre", icon:"tarta", platos:["Bizcocho de chocolate de Clara"]},
+      {nombre:"Nivel 4 · Mar", icon:"pez", platos:["langostino","nori"]},
+      {nombre:"Nivel 5 · Combo nigiri", icon:"nigiri", tag:"x2", platos:["salmonete","wagyu"]},
+      {nombre:"Nivel 6 · Carnes", icon:"comida", platos:["cogollomiso","tartar","nacho"]},
+      {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["canelon"]},
+      {nombre:"Level up · postre", icon:"tarta", platos:["bizcocho"]},
     ]},
     {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", nuevo:true, niveles:[],
       // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa; bienvenida:true = copa de bienvenida
@@ -523,13 +557,118 @@ const CONFIG = {
           lleva:"Tu copa de siempre + tu refresco de siempre", poder:"«Ponme lo mío»", stats:[["Nostalgia",5],["Libertad",5],["Sorpresa",1]]},
       ]},
     {servicio:"Cena", hora:"22h", icon:"cena", niveles:[
-      {nombre:"Nivel 7 · Abrir apetito", icon:"hoja", platos:["Cogollo con manzana y mostaza","Crema de calabaza"]},
-      {nombre:"Nivel 8 · Para entrar en calor", icon:"sarten", platos:["Gnocchi de calabaza"]},
-      {nombre:"Nivel 9 · Combo", icon:"comida", tag:"x2", platos:["★ Lomo alto","Patatas fritas"]},
-      {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["Saam de costilla con chipotle"]},
-      {nombre:"Level up · postre", icon:"tarta", platos:["Tarta de queso de Toti"]},
+      {nombre:"Nivel 7 · Abrir apetito", icon:"hoja", platos:["cogollomanzana","crema"]},
+      {nombre:"Nivel 8 · Para entrar en calor", icon:"sarten", platos:["gnocchi"]},
+      {nombre:"Nivel 9 · Combo", icon:"comida", tag:"x2", platos:["lomoalto","patatas"]},
+      {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["saam"]},
+      {nombre:"Level up · postre", icon:"tarta", platos:["tarta"]},
     ]},
   ],
+  // fichas de los platos: id (dibujo, ver PLATO y BOCADO), nombre, clase, texto, lleva, poder y stats de 0 a 5.
+  // avisos: pescado, marisco, gluten, carne, huevo → 1 = lleva · 0 = no lleva (según la receta) · "?" = sin confirmar, que pregunten. nota = aviso importante; insignia:true = plato insignia
+  // La tabla completa y lo que falta por confirmar están en el repo todovieja2026-catering (alergenos.md): si cambia allí, cambiarlo aquí.
+  fichas: {
+    caldo:{nombre:"Caldo en copita", clase:"Poción de inicio",
+      texto:"Entras por la puerta con frío y a los dos minutos ya no. Pollo asado, verduras doradas y una hora de olla exprés para que quepa todo en una copita. Se bebe de pie y resucita a cualquiera.",
+      lleva:"Pollo asado, cebolla, zanahoria, ajo y un chorrito de vino fino", avisos:[0,0,0,1,0], nota:"El fino se echa al final, así que lleva alcohol. Hay un termo aparte sin fino: pídelo.",
+      poder:"+10 de temperatura corporal", stats:[["Calorcito",5],["Paciencia",5],["Cuchara",0]]},
+    gildas:{nombre:"Gildas", clase:"Pícara de barra",
+      texto:"Verde, salada y un poco picante, como Rita Hayworth en la película que le dio el nombre. Aceituna, boquerón, piparra, aceituna y para dentro. Hay unas cien, así que aquí sí se puede repetir.",
+      lleva:"Aceitunas rellenas de anchoa, boquerón en vinagre y piparra dulce", avisos:[1,0,0,0,0],
+      poder:"Abrir el apetito con llave maestra", stats:[["Chispa",5],["Vinagre",4],["Comerse solo una",0]]},
+    lomoiberico:{nombre:"Lomo ibérico de Esther y Javi", clase:"Regalo legendario",
+      texto:"Este objeto no se compra: te lo regalan. Lo traen Esther y Javi, y nosotros solo tenemos que cortarlo tan fino que casi se vea el otro lado. Si te gusta, ya sabes a quién abrazar.",
+      lleva:"Lomo ibérico curado y nada más", avisos:[0,0,0,1,0],
+      poder:"Hacer amigos sin decir una palabra", stats:[["Generosidad",5],["Finura",5],["Lonchas que sobran",0]]},
+    tortilla:{nombre:"Tortilla de patata", clase:"Plato insignia del chef", insignia:true,
+      texto:"Si Nico tuviera que defender su honor con un solo plato, sería este. Patata cortada finísima a pelador, frita sin llegar a dorarse y directa al huevo, para que se empape bien.\nSe cuaja lo que dura un padrenuestro por cada lado. Ni uno más. Por fuera, tortilla; por dentro, lava. Salen cuatro, de una en una y recién hechas, así que cuando veas pasar la bandeja, corre.\nY no, no lleva cebolla. El debate se abre en la terraza.",
+      lleva:"Patata, huevo pasteurizado, aceite de oliva virgen extra y sal, sobre una tosta sin gluten", avisos:[0,0,0,0,1], nota:"La tosta de la tortilla ya es sin gluten para todo el mundo.",
+      poder:"Parar todas las conversaciones de la sala", stats:[["Jugosidad",5],["Orgullo del chef",5],["Cebolla",0]]},
+    croquetas:{nombre:"Croquetas", clase:"Escudera crujiente",
+      texto:"Vienen de Cárnico, nuestra carnicería de confianza, y se fríen al momento. Queman. Lo sabes, te lo decimos, y aun así te vas a quemar. Tradición es tradición.",
+      lleva:"Croqueta fresca de carnicería, rebozada. El sabor, por confirmar", avisos:["?","?",1,"?","?"], nota:"Llevan gluten y no hay versión sin él. Del relleno aún no sabemos el sabor: si no comes carne, o tienes alergia al pescado o al marisco, pregunta antes.",
+      poder:"Soplar y masticar a la vez", stats:[["Crujido",5],["Peligro térmico",5],["Autocontrol",0]]},
+    ensaladilla:{nombre:"Ensaladilla rusa", clase:"Clásica invencible",
+      texto:"La receta de casa, montada sobre una corteza de trigo que cruje. La mayonesa se hace con el aceite del propio bonito, y por encima lleva «sal de anchoa»: pan rallado tostado con anchoas. Potente, avisamos.",
+      lleva:"Patata, zanahoria, huevo, bonito del norte, aceitunas rellenas de anchoa, mayonesa casera, corteza de trigo y sal de anchoa (con pan rallado)", avisos:[1,0,1,0,1], nota:"¿Celíaca o sin gluten? No cojas de la bandeja: pide la tuya en tosta especial sin gluten y SIN sal de anchoa, que lleva pan rallado. Pregunta en cocina.",
+      poder:"Recordarte a tu abuela (con respeto)", stats:[["Nostalgia",5],["Crujido",4],["Rusia",0]]},
+    coronation:{nombre:"Coronation chicken", clase:"Realeza británica",
+      texto:"Lo inventaron para la coronación de Isabel II y aquí lo servimos sin protocolo. Pollo asado en una salsa de curry, cremosa y un pelín dulce, sobre pan de semillas tostado y con una piparra por corona.",
+      lleva:"Pollo asado, cebolla, tomate, curry, pimentón picante, vino blanco, caldo de pollo, mayonesa, yogur griego, mermelada de melocotón, mostaza de Dijon, pan de semillas y piparra", avisos:[0,0,1,1,1], nota:"¿Celíaca o sin gluten? No cojas de la bandeja: pide la tuya en tosta especial sin gluten. Pregunta en cocina.",
+      poder:"Levantar el meñique sin querer", stats:[["Majestad",5],["Curry",4],["Protocolo",0]]},
+    tomate:{nombre:"Tomate de invierno", clase:"Druida de la huerta",
+      texto:"Un cuarto de tomate, aceite de albahaca y sal en escamas. Tres cosas. Cuando el tomate es bueno, lo mejor que puede hacer un cocinero es apartarse.",
+      lleva:"Tomate tipo Raf, aceite de oliva, albahaca y sal en escamas", avisos:[0,0,0,0,0], nota:"El único plato del aperitivo sin carne, pescado, huevo ni gluten.",
+      poder:"Verano instantáneo", stats:[["Frescor",5],["Sencillez",5],["Artificio",0]]},
+    mac:{nombre:"Mac and cheese (solo peques… o no)", clase:"Modo cooperativo infantil",
+      texto:"A las 15:00 en punto, en plato y para los peques. Tres quesos, costra crujiente y cero verduras a la vista. Los adultos podéis rondar la bandeja con cara de estar vigilando.",
+      lleva:"Pasta de trigo, cheddar, mozzarella, parmesano, leche, nata, mantequilla, harina, mostaza y panko", avisos:[0,0,1,0,0], nota:"Mucho gluten y mucho lácteo. No hay versión sin gluten.",
+      poder:"Silencio absoluto en la mesa de los niños", stats:[["Queso",5],["Felicidad",5],["Verdura",0]]},
+    langostino:{nombre:"Langostino crudo", clase:"Espadachín del Mediterráneo",
+      texto:"Crudo, frío y casi sin nada: un hilo de aceite, ralladura de limón y sal en escamas. Se coge por la cola y se come de un bocado. Para valientes, aunque luego todos quieren otro.",
+      lleva:"Langostino mediterráneo crudo (ultracongelado), aceite de oliva, ralladura de limón y sal en escamas", avisos:[0,1,0,0,0], nota:"Marisco crudo. Si eres alérgico al marisco, ni probarlo ni tocar la bandeja.",
+      poder:"Oír las olas desde un primero", stats:[["Mar",5],["Valentía",5],["Fuego",0]]},
+    nori:{nombre:"Nori con salmón ahumado", clase:"Ninja del bocado",
+      texto:"Un cracker de alga que cruje, salmón ahumado y una lluvia de furikake, que es la purpurina de los japoneses. Se monta al momento porque el cracker no espera a nadie.",
+      lleva:"Cracker de alga nori, salmón ahumado y furikake", avisos:[1,0,"?",0,"?"], nota:"El cracker y el furikake pueden llevar trigo o huevo: falta confirmarlo. Si eres celíaca, no lo cojas sin preguntar.",
+      poder:"Desaparecer de la bandeja sin dejar rastro", stats:[["Umami",5],["Crujido",5],["Duración",1]]},
+    salmonete:{nombre:"Nigiri de salmonete al soplete", clase:"Samurái de fuego",
+      texto:"Primero el arroz, bola a bola. Luego el salmonete con la piel hacia arriba. Y entonces, fuego: soplete hasta que la piel se tuesta y huele a chiringuito japonés. Sabe a mar de verdad, sin disimulo.",
+      lleva:"Salmonete, arroz de sushi, vinagre de arroz, wasabi, soja blanca, ponzu de yuzu y sal en escamas", avisos:[1,0,1,0,0], nota:"El arroz no tiene gluten, pero la soja blanca y el ponzu llevan trigo. Si eres celíaca, no lo cojas de la bandeja: pregunta en cocina.",
+      poder:"Aliento de dragón", stats:[["Fuego",5],["Mar",5],["Timidez",0]]},
+    wagyu:{nombre:"Nigiri de wagyu", clase:"Leyenda de cinco estrellas",
+      texto:"Wagyu japonés A5, el nivel máximo del juego. Veinte segundos de sartén por un solo lado, sal y nada más, porque ponerle algo encima sería una falta de educación. Hay uno por persona. Cierra los ojos.",
+      lleva:"Wagyu japonés A5, arroz de sushi, vinagre de arroz y sal en escamas", avisos:["?",0,"?",1,0], nota:"No lleva pescado ni soja, pero se prepara y se sirve al lado del salmonete, que sí. Si tienes alergia al pescado o eres celíaca, pregunta antes para que te den uno aparte.",
+      poder:"Dejarte sin palabras (literal)", stats:[["Se deshace",5],["Lujo",5],["Repetir",0]]},
+    cogollomiso:{nombre:"Cogollo de miso y naranja", clase:"Sanador del grupo",
+      texto:"Entre tanto combate, alguien tiene que curar. Cogollo crujiente empapado en miso y naranja, con lascas de comté y sésamo umeboshi, que es de color rosa y está buenísimo. Limpia el paladar y la conciencia.",
+      lleva:"Cogollo, miso blanco, naranja, vinagre de arroz, aceite de girasol y de sésamo, queso comté y sésamo umeboshi", avisos:["?",0,"?",0,0], nota:"El miso y el sésamo umeboshi pueden llevar cebada, trigo o pescado: falta confirmarlo. Si eres celíaca o tienes alergia al pescado, pregunta antes. Lleva sésamo.",
+      poder:"Restaurar la barra de vida", stats:[["Frescor",5],["Crujido",5],["Culpa",0]]},
+    tartar:{nombre:"Steak tartar", clase:"Bárbaro refinado",
+      texto:"Picaña de ternera cortada a cuchillo esa misma mañana y aliñada en el último minuto. Cebolla roja, pepinillo agridulce y el punto justo de Tabasco. Salvaje por dentro, educadísimo por fuera.",
+      lleva:"Ternera cruda, cebolla roja, pepinillo agridulce, yema pasteurizada, mostaza de Dijon, salsa Perrins, Tabasco, aceite de oliva y pan pergamino", avisos:[1,0,1,1,1], nota:"Ojo, dos trampas: la salsa Perrins lleva anchoa y también cebada (gluten). Con alergia al pescado, no lo cojas. Celíacas: cambiar la tosta no basta; preguntad en cocina si hay uno sin Perrins y en tosta especial sin gluten.",
+      poder:"Rugir por dentro", stats:[["Cuchillo",5],["Carácter",5],["Cocción",0]]},
+    nacho:{nombre:"Nacho con rabo de toro", clase:"Mestizo de dos mundos",
+      texto:"Córdoba y México se encuentran en un totopo. Rabo de toro guisado con vino tinto hasta que se deshace solo, y una rodaja de jalapeño para que no te duermas. Cómetelo rápido, que el totopo tiene los minutos contados.",
+      lleva:"Rabo de toro, verduras, tomate, Pedro Ximénez, vino tinto, caldo, totopo de maíz y jalapeño", avisos:[0,0,"?",1,0], nota:"El totopo es de maíz, pero falta confirmar su etiqueta y si el guiso lleva algo de harina. Celíacas, preguntad antes.",
+      poder:"Olé y ándale en el mismo bocado", stats:[["Melosidad",5],["Picante",3],["Elegancia al comerlo",1]]},
+    canelon:{nombre:"Canelón", clase:"Jefe final de la comida",
+      texto:"Receta de Carme Ruscalleda en tamaño mini. Tres carnes asadas durante más de dos horas, bechamel sedosa y queso gratinado. Llega en su propia cucharita, recién salido del horno. Cuando creas que ya no puedes más, aparece él.",
+      lleva:"Pollo, cerdo y ternera asados, verduras, miga de pan, nata, leche, harina, mantequilla, placa de canelón, emmental y parmesano", avisos:[0,0,1,1,"?"], nota:"Lleva gluten y no hay versión sin él. La cucharita sale caliente: cuidado.",
+      poder:"Golpe crítico de bechamel", stats:[["Contundencia",5],["Mimo",5],["Hueco para el postre",1]]},
+    bizcocho:{nombre:"Bizcocho de chocolate de Clara", clase:"Hechizo de la anfitriona",
+      texto:"Aquí Nico no toca nada. Lo hace Clara, con su receta y sus reglas. Tú pon la mano, di gracias y no preguntes cuántas calorías tiene, porque no te las va a decir.",
+      lleva:"Chocolate y la receta de Clara. El resto de ingredientes, por confirmar", avisos:[0,0,"?",0,"?"], nota:"Ingredientes por confirmar: celíacas y alérgicos, preguntad a Clara antes.",
+      poder:"Subir de nivel de golpe", stats:[["Chocolate",5],["Amor",5],["Arrepentimiento",0]]},
+    cogollomanzana:{nombre:"Cogollo con manzana y mostaza", clase:"Sanador, segunda ronda",
+      texto:"Vuelves a la mesa jurando que no tienes hambre. Este cogollo ha venido a negociar: vinagreta suave de sidra, miel y mostaza en grano, con lascas de parmesano. En dos bocados has cambiado de opinión.",
+      lleva:"Cogollo, vinagre de manzana, mostaza en grano, miel, aceite de oliva y parmesano", avisos:[0,0,0,0,0],
+      poder:"Reiniciar el estómago", stats:[["Frescor",5],["Persuasión",5],["Remordimiento",0]]},
+    crema:{nombre:"Crema de calabaza", clase:"Maga de otoño",
+      texto:"Calabaza marcada a fuego muy vivo hasta que se carameliza y luego triturada hasta quedar de terciopelo. En chupito, para que quepa lo que viene detrás. No lleva nata, aunque nadie se lo cree.",
+      lleva:"Calabaza, zanahoria, puerro, ajo, aceite de oliva y caldo de pollo", avisos:[0,0,0,1,0], nota:"Parece vegetal, pero el caldo es de pollo.",
+      poder:"Abrazo líquido", stats:[["Suavidad",5],["Calorcito",5],["Nata",0]]},
+    gnocchi:{nombre:"Gnocchi de calabaza", clase:"Artesano paciente",
+      texto:"Hechos a mano, uno a uno, de calabaza, zanahoria y patata asadas. Van en cucharita con una salsa cremosa de tomate. Es uno por persona: mastícalo como si te fueran a hacer un examen.",
+      lleva:"Patata, calabaza, zanahoria, harina de trigo, yema de huevo, parmesano, nuez moscada, cebolla, ajo, tomate, vino y nata", avisos:[0,0,1,0,1], nota:"Llevan harina de trigo y no hay versión sin gluten.",
+      poder:"Sacar tu lado italiano", stats:[["Ternura",5],["Artesanía",5],["Cantidad",1]]},
+    lomoalto:{nombre:"Lomo alto", clase:"Guerrero de la brasa", estrella:true,
+      texto:"Horno muy suave, sonda dentro y, al final, treinta segundos por lado a fuego máximo. Se corta finísimo y sale volando a la mesa. Hay trozos más hechos y menos hechos: elige bando.",
+      lleva:"Lomo alto de vacuno y sal. Se acompaña con pan", avisos:[0,0,0,1,0], nota:"La carne no lleva gluten; el pan que la acompaña, sí.",
+      poder:"Silenciar a los que decían que ya no podían más", stats:[["Jugosidad",5],["Fuerza",5],["Cubiertos",0]]},
+    patatas:{nombre:"Patatas fritas", clase:"Compañero inseparable",
+      texto:"Cocidas, fritas, congeladas y vueltas a freír. Dos semanas de vida interior para llegar a tu mano crujientes por fuera y como puré por dentro. Van en fuente y se cogen con los dedos. No se comparten: se pelean.",
+      lleva:"Patata Agria, un poco de vinagre, aceite y sal", avisos:[0,0,0,0,0], nota:"Se fríen en aceite limpio, distinto del de las croquetas.",
+      poder:"Aparecer en tu mano sin que te des cuenta", stats:[["Crujido",5],["Adicción",5],["Las que sobran",0]]},
+    saam:{nombre:"Saam de costilla con chipotle", clase:"Jefe final de la noche",
+      texto:"Dieciocho horas a fuego lentísimo para que la costilla se rinda. Luego glaseado, mayonesa de chipotle y cebolla encurtida, todo envuelto en una hoja de cogollo. Se come con la mano, y la servilleta no es opcional.",
+      lleva:"Costilla de cerdo Duroc, su salsa reducida, mayonesa de chipotle, cebolla roja encurtida y hoja de cogollo", avisos:[0,0,"?",1,1], nota:"Falta confirmar si la salsa lleva soja (trigo) y la etiqueta del chipotle. Celíacas, preguntad antes.",
+      poder:"Combo final de dieciocho horas", stats:[["Ternura",5],["Humo",4],["Prisa",0]]},
+    tarta:{nombre:"Tarta de queso de Toti", clase:"Última pantalla",
+      texto:"En casa se llama así, de Toti, y así se queda. La hace Clara, y tiene una misión: desaparecer antes de las 23:30, que luego vienen las uvas. Confiamos en vosotros.",
+      lleva:"Queso y la receta de Toti. El resto de ingredientes, por confirmar", avisos:[0,0,"?",0,"?"], nota:"Ingredientes por confirmar: celíacas y alérgicos, preguntad a Clara antes.",
+      poder:"Guardar partida antes de las uvas", stats:[["Cremosidad",5],["Leyenda",5],["Tiempo restante",1]]},
+  },
   // votación de las uvas: canal, quién presenta y un detalle. px = ancho de la imagen del voto (no cambiar ni repetir: así se cuentan)
   uvas: [
     {id:"la1", px:1, canal:"La 1", quien:"Silvia Abril, Manuel Carrasco y Jesús Vázquez", nota:"Puerta del Sol · el trío nuevo de TVE"},
@@ -1059,6 +1198,177 @@ function escena(cv,id,f){
   g.drawImage(copa(id,f),36,suelo-44);
   [[34,8],[76,30],[78,6],[31,34]].forEach(([x,y],i)=>{const k=(f+i*4)%16;if(k<3)dib(BRI,x,y,"#ffffff");else if(k<5)b(x+2,y+2,1,1,"#ffffff")});
 }
+/* ---------- platos: bocados y escenas en pixel art ----------
+   bocado(id) dibuja el plato (48x36, base abajo); escenaPlato(cv,id,f) lo pone en su barra.
+   PLATO[id]: tile = color de la baldosa, fondo = escena (ver FONDO), hum = sale humo. */
+const PLATO={
+  caldo:{tile:"#a9c8ea",fondo:"nieve",hum:1}, gildas:{tile:"#a8e6b0",fondo:"bar"}, lomoiberico:{tile:"#f4c8a0",fondo:"campo"},
+  tortilla:{tile:"#ffe27a",fondo:"bar",hum:1}, croquetas:{tile:"#f7c98a",fondo:"cocina",hum:1},
+  ensaladilla:{tile:"#9fdcf0",fondo:"mar"}, coronation:{tile:"#f0b8d8",fondo:"palacio"}, tomate:{tile:"#c4ecb0",fondo:"campo"}, mac:{tile:"#c0b4f8",fondo:"peques",hum:1},
+  langostino:{tile:"#8fdcf0",fondo:"mar"}, nori:{tile:"#b8d4c8",fondo:"japon"}, salmonete:{tile:"#f7b0a8",fondo:"japon"}, wagyu:{tile:"#e8b8c4",fondo:"japon"},
+  cogollomiso:{tile:"#ffd9a0",fondo:"japon"}, tartar:{tile:"#d8c4b0",fondo:"bar"}, nacho:{tile:"#ffcf70",fondo:"desierto",hum:1}, canelon:{tile:"#e8d0a8",fondo:"cocina",hum:1}, bizcocho:{tile:"#f8c0d8",fondo:"dulce"},
+  cogollomanzana:{tile:"#c8f0a8",fondo:"campo"}, crema:{tile:"#c4b4ec",fondo:"noche",hum:1}, gnocchi:{tile:"#f8b8a0",fondo:"cocina",hum:1},
+  lomoalto:{tile:"#e0a8a0",fondo:"brasa",hum:1}, patatas:{tile:"#f8dc90",fondo:"brasa",hum:1}, saam:{tile:"#b8e0a0",fondo:"desierto",hum:1}, tarta:{tile:"#fbd0c0",fondo:"dulce"},
+};
+const tono=(b,o)=>mat(o||mezcla(b,"#140a10",.78),mezcla(b,"#2a0c10",.42),mezcla(b,"#401410",.2),b,mezcla(b,"#ffffff",.32),mezcla(b,"#ffffff",.68));
+const BOCADO={};
+{const T=tono,PAN=T("#d99a4e"),MIGA=T("#f6dca4"),PLATO_=T("#e6eef4","#1b1b22"),PLAT2=T("#c2ccd8","#1b1b22"),MAD=T("#b0703a"),ARROZ=T("#f4f2e6","#5a5448"),VERDE=T("#5cb43c"),VERD2=T("#9ada5a"),HOJA_=T("#c8ec84","#2c5a1c"),
+ PALO=T("#e0b878"),ACERO=T("#b8c2d0","#1b1b22"),QUESO=T("#ffd76a"),CARNE=T("#a8442e"),CRUDO=T("#d83440"),GRASA=T("#ffe4dc"),TOMATE=T("#e83a2a"),MIEL=T("#e8a02c"),NATA=T("#fff4dc","#6a5a40"),CHOCO=T("#6a3418"),NORI=T("#1f4a38","#0c1612"),PICO=T("#ff7a2c");
+ const plato=(y=30,rx=23)=>[[{e:[24,y+1,rx,4.6]},PLAT2,"pl"],[{e:[24,y,rx,3.8]},PLATO_,"pl2"]];
+ const tabla=[[{r:[2,30,46,35]},MAD,"tb"]];
+ const S=(sh,det)=>sprite(48,36,sh,det),pts=(c,a)=>a.map(([x,y])=>[x,y,c]);
+ const linea=(c,x0,x1,y,paso=1)=>{const r=[];for(let x=x0;x<=x1;x+=paso)r.push([x,y,c]);return r};
+ Object.assign(BOCADO,{
+  tortilla:()=>S([...plato(31),
+    [{p:[[2,27],[45,24],[47,28],[45,31],[4,33]]},PAN,"tosta"],
+    [{p:[[3,15],[45,11],[45,25],[4,29]]},T("#ffc81e","#7a4600"),"corte"],
+    [{e:[12,18.4,5,1.7]},T("#fff0b0","#d89010"),"p1"],[{e:[24,17,5,1.7]},T("#fff0b0","#d89010"),"p2"],[{e:[38,15.6,5.4,1.7]},T("#fff0b0","#d89010"),"p3"],
+    [{e:[11,24,4.6,1.7]},T("#fff0b0","#d89010"),"p4"],[{e:[37,21.4,5.6,1.8]},T("#fff0b0","#d89010"),"p5"],
+    [{p:[[2,15],[29,3],[39,4],[45,8],[46,11],[3,16.4]]},T("#eca02c","#6a3400"),"tapa"],
+    [{p:[[17,19],[30,18],[32,25],[31,32],[29,33],[27.4,28],[25.4,28],[24.6,31],[22.6,31],[21.6,26],[18,24]]},T("#ffa60a","#b05a00"),"jugo"],
+    [{r:[28,1,29.6,9]},PALO,"palo"],[{p:[[29,1],[36,2.6],[29,4.6]]},T("#e0362f"),"band"]],
+    [...pts("#a85418",[[13,12],[14,11],[15,11],[19,9],[20,9],[21,8],[24,10],[25,10],[33,7],[34,7],[37,6],[38,7],[40,9],[41,9],[35,10],[36,10],[9,14],[10,13],[23,6],[24,6]]),...pts("#ffd070",[[17,10],[27,5],[31,6],[32,9]]),...pts("#ffffff",[[20,20],[21,20],[20,21],[28,20],[30,29],[23,28],[7,17],[42,13]])]),
+  caldo:()=>S([...plato(32,15),[{e:[36,20,5,6]},PLATO_,"asa"],[{e:[36,20,2.4,3.2]},0],[{p:[[11,8],[36,8],[34,30],[31,32],[16,32],[13,30]]},PLATO_,"cop"],[{e:[23.5,9,12.5,4]},PLAT2,"boca"],[{e:[23.5,9.6,10.5,2.8]},T("#e8a030"),"cal"]],
+    [...pts("#fff0b0",[[18,9],[19,9],[26,10],[27,10],[22,11],[29,9]]),...pts("#5cb43c",[[23,9],[24,10]])]),
+  gildas:()=>S([[{p:[[5,5],[43,5],[47,33],[1,33]]},T("#dfe6ee","#1b1b22"),"band"],[{p:[[7,7.6],[41,7.6],[44,30],[4,30]]},T("#c6d0dc","#7c8898"),"band2"],...[0,1].flatMap(k=>{const y=k?23:12,x=0;return[
+      [{r:[3+x,y,45+x,y+1.4]},PALO,"pa"+k],[{e:[12+x,y+.7,5,4.4]},T("#8a9a34"),"a"+k],[{p:[[16+x,y-4],[22+x,y-5],[25+x,y+1],[23+x,y+6],[18+x,y+4]]},T("#eef2f8","#2a3a50"),"bo"+k],[{p:[[23+x,y-3],[29+x,y-5],[33+x,y-1],[31+x,y+5],[27+x,y+2],[24+x,y+4]]},T("#c4e63c"),"pi"+k],[{e:[36+x,y+.7,5,4.4]},T("#8a9a34"),"b"+k]]})],
+    [...[[12,12],[36,12],[12,23],[36,23]].flatMap(([x,y])=>[[x-1,y,"#c8402a"],[x,y,"#e8603a"],[x-1,y+1,"#c8402a"]]),...pts("#5a7090",[[19,11],[20,13],[21,10],[19,22],[20,24],[21,21]])]),
+  lomoiberico:()=>S([...tabla,[{p:[[14,6],[42,3],[47,8],[46,17],[40,21],[14,24]]},T("#8a3a20"),"pz"],[{e:[15,15,8.6,9.4]},T("#6a1c14"),"c"],[{e:[15,15,7,7.8]},T("#c4383a"),"l"],
+    ...[[42,27],[34,27.6],[26,28.2],[18,28.8]].flatMap(([x,y],i)=>[[{e:[x-2,y,7,3.6]},T("#6a1c14"),"d"+i],[{e:[x-2,y-.3,5.6,2.4]},T("#d8484a","#8a2420"),"m"+i]])],
+    [...pts("#ffd0c4",[[11,10],[12,11],[13,11],[14,12],[18,11],[19,12],[10,15],[11,16],[12,16],[16,16],[17,15],[18,15],[13,20],[14,19],[15,19],[19,18],[17,21],[15,28],[16,28],[24,27],[25,28],[32,27],[33,27],[40,27],[41,26]]),...pts("#e8d8c0",[[26,7],[27,8],[34,6],[35,7],[40,10],[30,14],[38,15],[43,12]])]),
+  croquetas:()=>S([...plato(31),[{p:[[4,30],[8,24],[40,24],[44,30],[24,33]]},T("#fffaf0","#8a8478"),"pap"],...[[24,11,9,6.4],[13,22,10,6.8],[35,22,10,6.8]].map(([x,y,a,b],i)=>[{e:[x,y,a,b]},T("#d8842c"),"c"+i])],
+    [...[[24,11],[13,22],[35,22]].flatMap(([x,y],q)=>[...Array(16)].map((_,i)=>[Math.round(x-6+(i*5+q)%13),Math.round(y-4+(i*3+q)%9),i%3?"#a85418":"#ffd48a"]))]),
+  ensaladilla:()=>S([...plato(32),[{p:[[4,25],[9,28],[24,29],[39,28],[44,24],[43,30],[36,33],[12,33],[5,30]]},T("#e8a850"),"cor"],[{e:[24,20,16,9]},NATA,"ens"],[{e:[24,13,10,7]},NATA,"ens"]],
+    [...pts("#ff8a2c",[[15,20],[16,20],[15,21],[16,21],[27,12],[28,12],[27,13],[28,13],[32,22],[33,22],[33,23]]),...pts("#8aa83a",[[20,16],[21,16],[21,17],[30,18],[31,18],[12,23],[13,23],[24,24],[25,24]]),...pts("#ffd23c",[[22,22],[23,22],[23,21],[34,18],[35,19],[18,11],[19,11]]),...pts("#e8b89c",[[26,18],[27,18],[28,19],[17,25],[18,25],[19,24]]),
+     ...pts("#8a4a1c",[[20,7],[22,8],[24,7],[26,8],[28,9],[19,9],[23,10],[30,11],[17,12],[25,11],[21,13]]),...pts("#d88a3c",[[21,7],[23,8],[25,9],[27,7],[20,10],[29,10],[22,11]])]),
+  coronation:()=>S([...plato(32),[{p:[[4,25],[42,23],[46,26],[44,31],[7,33],[4,30]]},PAN,"pan"],[{e:[24,19,17,7.6]},T("#f0b02c"),"cor"],[{e:[22,14,11,6]},T("#f0b02c"),"cor"],[{p:[[14,12],[20,6],[31,5],[37,9],[31,9],[22,11],[16,15]]},T("#a8d03c"),"pip"]],
+    [...pts("#fff0b8",[[14,18],[15,18],[16,17],[27,16],[28,16],[29,17],[20,20],[21,20],[34,20],[35,20],[24,23],[25,23]]),...pts("#c0601c",[[18,17],[25,19],[31,18],[37,21],[12,21],[22,17],[29,22]]),...pts("#5a3418",[[9,28],[14,29],[20,30],[27,29],[33,28],[39,27]]),...pts("#f8ecc8",[[11,30],[17,28],[24,31],[36,29],[42,28]])]),
+  tomate:()=>S([...plato(31),[{p:[[7,16],[12,26],[24,31],[36,27],[43,14]]},T("#d82a20"),"piel"],[{p:[[7,17],[24,7],[42,15],[34,24],[24,26],[13,23]]},T("#f4583c"),"pul"],[{e:[17,18.5,4.4,3]},T("#ffa878","#a81c14"),"s1"],[{e:[31,18,4.8,3]},T("#ffa878","#a81c14"),"s2"],[{r:[24,0,25.4,14]},PALO,"palo"]],
+    [...pts("#ffe8a0",[[15,18],[17,19],[19,18],[29,18],[31,17],[33,18],[31,19]]),...pts("#ffffff",[[12,16],[21,11],[27,11],[36,15],[23,21],[25,22]]),...pts("#4a9a2c",[[8,29],[9,30],[10,30],[36,31],[37,31],[38,30],[20,14],[21,14],[28,14],[25,24]])]),
+  mac:()=>S([[{p:[[3,17],[45,17],[41,33],[7,33]]},T("#4a8ad8"),"cz"],[{e:[24,17,21.5,5]},T("#4a8ad8"),"cz2"],[{e:[24,15,19,6.5]},QUESO,"q"],...[[12,14],[20,10],[29,10],[37,14],[24,15],[16,17],[32,17]].flatMap(([x,y],i)=>[[{e:[x,y,4.4,3.2]},T("#ffb830"),"m"+i],[{e:[x,y+1,1.8,1.3]},T("#c87010"),"n"+i]])],
+    [...pts("#a85c18",[[15,12],[25,8],[33,12],[28,18],[21,19],[10,17],[39,17]]),...pts("#fff8d8",[[11,12],[19,8],[28,8],[36,12]]),...pts("#ffd84a",[[23,24],[24,24],[22,25],[25,25],[23,27],[24,27],[21,26],[26,26]])]),
+  langostino:()=>S([[{p:[[2,27],[13,24],[24,27],[36,24],[46,27],[42,34],[6,34]]},T("#d4f0fa","#3a7a9a"),"hie"],
+    [{p:[[37,9],[45,2],[46,9],[39,12]]},T("#f0603c"),"co1"],[{p:[[37,11],[46,10],[45,17],[38,14]]},T("#f0603c"),"co2"],
+    [{e:[33,11,6.4,5]},T("#ffc0b0","#a04a3a"),"s5"],[{e:[26,10.5,6.6,5.8]},T("#ffb8a8","#a04a3a"),"s4"],[{e:[18.5,13,6.6,6.4]},T("#ffb8a8","#a04a3a"),"s3"],[{e:[14,19.5,6.8,6]},T("#ffc0b0","#a04a3a"),"s2"],[{e:[19,25,7,5]},T("#ffd0c4","#a04a3a"),"s1"]],
+    [...pts("#ffe04a",[[17,11],[24,8],[25,9],[31,9],[12,18],[18,23],[21,25],[15,15],[28,11]]),...pts("#ffffff",[[20,12],[27,7],[13,21],[34,8],[8,27],[9,27],[30,28],[31,28],[38,26]])]),
+  nori:()=>S([...plato(32),[{p:[[4,23],[38,19],[46,24],[12,30]]},NORI,"no"],[{p:[[4,23],[12,30],[12,32],[4,25]]},NORI,"no2"],[{p:[[12,30],[46,24],[46,26],[12,32]]},NORI,"no3"],
+    [{p:[[9,20],[15,13],[24,16],[31,10],[40,15],[41,21],[32,20],[24,25],[14,25]]},T("#ff7a48"),"sal"],[{p:[[14,19],[20,14],[28,18],[36,14],[38,19],[27,22],[18,23]]},T("#ff935e","#b0401c"),"sal2"]],
+    [...pts("#ffd0b0",[[17,17],[18,18],[19,18],[20,19],[29,19],[30,18],[31,17],[32,17],[24,20],[25,19]]),...pts("#1b2a22",[[16,15],[23,17],[30,14],[34,16],[21,21]]),...pts("#ffffff",[[15,17],[22,15],[27,15],[33,13],[36,17],[24,23],[19,21]]),...pts("#ffe08a",[[18,15],[26,17],[38,17],[30,20]])]),
+  salmonete:()=>S([...tabla,[{e:[24,24,18,7]},ARROZ,"ar"],[{p:[[2,20],[7,12],[20,8],[36,9],[46,15],[45,21],[36,18],[20,18],[8,23]]},T("#f0705c"),"pe"],[{p:[[7,18],[20,14],[36,15],[45,20],[36,19],[20,19],[8,22]]},T("#ffd8cc","#b05a4a"),"pe2"]],
+    [...linea("#ffb0a0",10,40,12,4),...pts("#a02c20",[[13,11],[14,13],[20,10],[21,12],[27,10],[28,12],[34,11],[35,13],[40,14]]),...pts("#5a2410",[[16,11],[17,11],[24,10],[31,10],[32,11],[38,12]]),...pts("#ffe070",[[18,12],[19,12],[29,12],[30,12]]),...pts("#ffffff",[[11,13],[25,12],[37,14],[22,9]]),...pts("#d8d4c0",[[12,25],[18,27],[25,26],[31,28],[36,25],[21,24]])]),
+  wagyu:()=>S([...tabla,[{e:[24,24,18,7]},ARROZ,"ar"],[{p:[[3,21],[7,12],[20,8],[37,9],[45,15],[44,23],[35,19],[20,19],[9,24]]},T("#d85860"),"wa"]],
+    [...pts("#ffe0dc",[[8,15],[9,15],[10,14],[11,14],[13,16],[14,16],[15,15],[16,13],[17,12],[18,12],[19,14],[20,15],[21,15],[23,11],[24,11],[25,12],[26,14],[27,14],[28,13],[30,16],[31,16],[32,15],[33,12],[34,12],[36,14],[37,15],[38,15],[40,17],[41,17],[7,18],[8,18],[12,19],[22,17],[23,17]]),...pts("#6a2418",[[12,11],[13,10],[22,9],[29,9],[36,10],[41,13]]),...pts("#ffffff",[[20,11],[29,11],[35,16],[15,13],[25,16]]),...pts("#d8d4c0",[[12,25],[18,27],[25,26],[31,28],[36,25],[21,24]])]),
+  cogollomiso:()=>S(cog(),[...cogd(),...pts("#ffd76a",[[14,15],[15,15],[16,14],[17,14],[26,12],[27,12],[28,11],[34,15],[35,15],[36,16],[21,20],[22,20]]),...pts("#f4408a",[[19,15],[25,17],[31,14],[38,18],[12,19]]),...pts("#fff8e0",[[17,18],[23,14],[29,18],[33,19],[20,12],[36,13]])]),
+  cogollomanzana:()=>S([...cog(),[{e:[41,27,5,5]},T("#e8403a"),"mz"],[{r:[41,20,42.2,24]},MAD,"mr"]],[...cogd(),...pts("#c88a1c",[[17,18],[19,15],[23,14],[25,17],[29,18],[31,14],[33,19],[14,20]]),...pts("#fff4c8",[[14,15],[15,15],[16,14],[26,12],[27,12],[28,11],[34,15],[35,15],[21,20],[22,20]])]),
+  tartar:()=>S([...plato(32),[{p:[[2,25],[14,22],[46,24],[43,28],[24,31],[6,29]]},T("#f0c878"),"pan"],[{p:[[9,14],[39,14],[40,24],[36,27],[12,27],[8,24]]},T("#c42c3a"),"ca"],[{e:[24,14,15,5]},T("#d83c48"),"ca2"],[{e:[24,12,5.4,3.4]},T("#ffb81c"),"ye"]],
+    [...[...Array(44)].map((_,i)=>[11+Math.floor(hash(i,3)*27),16+Math.floor(hash(i,8)*10),["#f07a78","#8a1420","#ffe0ec","#7ab03c"][i%4]]),...pts("#ffffff",[[22,10],[23,10],[15,13],[33,13],[29,16]]),...pts("#5a3a14",[[10,26],[20,29],[40,26]])]),
+  nacho:()=>S([...plato(32),[{p:[[3,28],[25,9],[46,28],[40,31],[9,31]]},T("#f0b83c"),"na"],[{e:[25,22,13,6.4]},T("#7a3014"),"ra"],[{e:[25,18,8.6,5]},T("#7a3014"),"ra"],[{e:[26,13,6.4,4.4]},T("#4a9a34"),"ja"],[{e:[26,13,3.8,2.4]},T("#c8ec9a","#2c5a1c"),"ja2"]],
+    [...pts("#c87838",[[16,22],[17,22],[18,21],[20,24],[21,24],[22,25],[29,23],[30,23],[31,22],[33,24],[27,20],[19,18]]),...pts("#ffc89a",[[18,19],[31,20],[24,26]]),...pts("#ffffd8",[[24,13],[28,13],[26,14]]),...pts("#a86a14",[[8,28],[11,29],[39,27],[42,28],[14,28]])]),
+  canelon:()=>S([[{p:[[32,24],[46,15],[48,18],[36,30]]},ACERO,"ma"],[{e:[20,27,19.5,7]},ACERO,"cu"],[{p:[[9,12],[34,9],[38,14],[37,22],[33,25],[10,28]]},T("#ffdf98"),"cn"],[{e:[9.5,20,6,8]},T("#ffdf98"),"bo"],[{e:[9.5,20,4,5.8]},T("#8a4826"),"re"],
+    [{p:[[13,12],[33,8],[37,12],[38,18],[35,16],[33,21],[30,17],[26,17],[24,23],[21,18],[17,19],[15,16]]},T("#fff8e0","#b8843c"),"be"]],
+    [...pts("#d8842c",[[17,13],[18,13],[23,11],[24,11],[25,12],[30,10],[31,10],[34,13],[28,14],[20,15],[32,15]]),...pts("#a85414",[[18,14],[24,12],[31,11]]),...pts("#d8a070",[[8,18],[10,20],[9,23],[11,17],[8,21]])]),
+  bizcocho:()=>S([...plato(32),[{p:[[5,14],[38,10],[43,13],[43,28],[9,31],[5,28]]},CHOCO,"bz"],[{p:[[5,20],[43,18],[43,21],[5,23]]},T("#3a1a10"),"cr"],[{p:[[4,12],[30,5],[44,10],[44,14],[38,15],[37,19],[34,15],[25,16],[24,21],[21,17],[13,17],[12,24],[9,18],[4,18]]},T("#4a2210"),"gl"]],
+    [...pts("#d8a070",[[14,9+3],[20,9],[28,8],[35,10]]),...pts("#ffffff",[[17,11],[24,8],[32,9],[10,14],[39,12]]),...pts("#a86a40",[[15,26],[20,27],[27,24],[33,26],[38,24],[30,28],[11,27]])]),
+  crema:()=>S([...plato(33,14),[{p:[[12,6],[36,6],[33,33],[15,33]]},T("#d4ecf8","#1b1b22"),"va"],[{p:[[14,11],[34,11],[32,30],[16,30]]},T("#ff9420"),"cr"],[{e:[24,11,10.4,2.6]},T("#ffb04a","#c86410"),"su"]],
+    [...linea("#ffffff",16,16,13),...pts("#ffffff",[[16,14],[16,15],[16,16],[17,19],[17,20],[14,8]]),...pts("#3a7a24",[[22,11],[25,10],[27,11],[24,11]]),...pts("#ffe8c0",[[19,11],[20,12],[29,11]])]),
+  gnocchi:()=>S([[{p:[[33,24],[46,15],[48,18],[36,30]]},ACERO,"ma"],[{e:[21,27,20,7]},ACERO,"cu"],[{e:[21,25,18,5.6]},T("#f0582c"),"sa"],[{p:[[8,17],[12,11],[29,8],[35,12],[36,20],[31,25],[13,27],[8,23]]},T("#ffc85a"),"gn"]],
+    [...[13,18,23,28].flatMap((x,i)=>[0,1,2,3,4,5,6,7,8].map(k=>[x+(k>1&&k<7?1:0),14-(i>>1)+k,"#d08420"])),...pts("#ff7a4a",[[10,24],[11,25],[15,25],[20,24],[21,25],[30,23],[31,24],[25,24]]),...pts("#ffffff",[[12,13],[16,12],[21,11],[26,10],[31,11]]),...pts("#e04a24",[[14,10],[15,10],[16,10],[22,9],[23,9],[24,9],[15,11],[23,10]]),...pts("#4a9a2c",[[27,14],[28,13]])]),
+  lomoalto:()=>S([...tabla,...[[30,18],[21,20],[12,22]].flatMap(([x,y],i)=>[[{p:[[x-9,y-9],[x+7,y-12],[x+14,y-4],[x+12,y+7],[x-4,y+9],[x-11,y+2]]},T("#4a2010"),"b"+i],[{p:[[x-7,y-7],[x+6,y-9],[x+11,y-3],[x+9,y+5],[x-4,y+7],[x-9,y+1]]},T("#a83c34"),"m"+i],[{e:[x+1,y-1,6.6,4.8]},T("#e0485a","#c04048"),"r"+i]])],
+    [...pts("#ffd8c8",[[7,19],[8,18],[9,18],[14,25],[15,25],[17,20],[13,16],[12,16]]),...pts("#ffffff",[[11,21],[15,18],[9,23],[16,23],[27,13],[35,12]])]),
+  patatas:()=>S([...[[8,8,-3],[14,3,-1],[20,6,1],[26,1,0],[32,5,2],[38,9,4],[11,13,-2],[23,10,0],[35,14,2],[17,12,1],[29,11,-1]].map(([x,y,d],i)=>[{p:[[x+d,y],[x+d+4.6,y],[x+5,27],[x,27]]},T(i%2?"#ffd05a":"#f8bc3c"),"p"+i]),[{p:[[4,20],[44,20],[40,33],[8,33]]},T("#f4f0e4","#1b1b22"),"f"],[{r:[4,19,44,22.4]},T("#d8d4c4","#1b1b22"),"f2"]],
+    [...pts("#e8453a",[[21,27],[22,26],[23,27],[24,28],[25,27],[26,26],[27,27]]),...pts("#ffffff",[[9,12],[15,7],[21,9],[27,5],[33,8],[39,13],[24,14],[18,16]]),...pts("#b87014",[[12,17],[36,17],[28,9],[16,5]])]),
+  saam:()=>S([...plato(32),[{p:[[1,20],[7,13],[14,17],[24,13],[34,17],[42,12],[47,19],[42,28],[30,32],[16,32],[5,27]]},HOJA_,"ho"],[{p:[[10,17],[20,10],[34,11],[40,18],[36,24],[22,27],[11,24]]},T("#8a3418"),"co"],[{p:[[13,17],[21,12],[33,13],[37,17],[30,18],[20,20]]},T("#c8602c"),"gl"]],
+    [...pts("#e8408a",[[14,14],[15,13],[16,12],[17,12],[18,13],[19,14],[24,10],[25,9],[26,9],[27,10],[28,11],[33,15],[34,14],[35,14],[36,15],[37,16]]),...pts("#ffc0dc",[[16,13],[26,10],[35,15]]),...pts("#ffa860",[[19,17],[20,16],[21,16],[22,17],[23,18],[24,17],[25,16],[26,16],[27,17],[28,18],[29,17],[30,16]]),...pts("#fff0d0",[[22,13],[31,13],[15,20]]),...pts("#eef8c8",[[6,20],[7,22],[9,25],[24,30],[25,30],[38,27],[41,23]])]),
+  tarta:()=>S([...plato(32),[{p:[[3,15],[45,12],[45,26],[5,29]]},T("#fff0c4","#8a6430"),"ta"],[{p:[[4,26],[45,23],[45,28],[5,31]]},T("#c08040"),"ba"],[{p:[[2,15],[32,4],[41,6],[46,10],[46,13],[3,17]]},T("#a85c20"),"to"],[{p:[[14,18],[24,17.4],[25,27],[22,30],[19,26],[16,27]]},T("#fff8dc","#d8b070"),"cr"]],
+    [...pts("#6a3410",[[15,12],[20,10],[21,10],[28,7],[33,6],[38,8],[40,10],[30,11],[24,12]]),...pts("#ffffff",[[17,19],[17,20],[20,27],[8,19],[36,16]]),...pts("#f0c878",[[30,19],[35,21],[40,17],[10,22],[28,22]])]),
+ });
+ function cog(){return[...plato(31),[{p:[[3,24],[8,13],[20,7],[33,7],[44,12],[46,18],[40,25],[24,30],[8,29]]},T("#6cc040"),"h1"],[{p:[[5,24],[11,15],[22,10],[34,11],[42,16],[36,22],[22,27],[9,27]]},T("#a4dc60"),"h2"],[{p:[[6,25],[16,18],[28,15],[36,17],[28,21],[16,26]]},T("#e4f4a8"),"h3"],[{p:[[2,25],[9,22],[12,26],[5,30]]},T("#fff8d8","#7a8a4a"),"tr"]]}
+ function cogd(){return pts("#4a9a2c",[[38,12],[39,13],[41,15],[33,9],[29,9],[24,9],[18,11],[37,22],[30,25]])}
+}
+const bocadoCache={};
+function bocado(id){return bocadoCache[id]||(bocadoCache[id]=BOCADO[id]())}
+const FONDO={
+  nieve:["#5a86c0","#80a8d8","#acccea","#dcecf6"],bar:["#f4e2b8","#f0d8a4","#e8ca90","#dfba7c"],campo:["#5ab4ec","#8accf0","#bce4f0","#f4f0c0"],cocina:["#f0b088","#eca078","#e08c68","#cc7858"],
+  mar:["#48a8e0","#78c4ec","#a8dcf0","#e0f4f0"],palacio:["#5a2478","#a03c8c","#e06c80","#ffb070"],peques:["#5a4ae0","#7a6cf4","#9c90fc","#c4b8ff"],japon:["#f8c4c0","#fad4c8","#fce4d4","#fff4e4"],
+  desierto:["#7a2c6a","#c84c5c","#f48048","#ffc45c"],dulce:["#ff9cc8","#ffb4d4","#ffcce0","#ffe8ec"],noche:["#0e1030","#1c1c50","#342870","#5a3c8c"],brasa:["#180a10","#3a1014","#6e1c14","#b83c14"],
+};
+function escenaPlato(cv,id,f){
+  const g=cv.getContext("2d"),w=cv.width,h=cv.height,P=PLATO[id],C=FONDO[P.fondo],suelo=48;
+  const b=(x,y,a,l,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),a,l)};
+  const disco=(x,y,r,c)=>{g.fillStyle=c;for(let j=-r;j<=r;j++){const k=Math.round(Math.sqrt(r*r-j*j));g.fillRect(x-k,y+j,k*2+1,1)}};
+  const monte=(cx,top,m,c)=>{for(let x=0;x<w;x++){const y=Math.round(top+Math.abs(x-cx)*m);if(y<suelo)b(x,y,1,suelo-y,c)}};
+  const loma=(base,a,k,q,c)=>{for(let x=0;x<w;x++){const y=Math.round(base+Math.sin(x*k+q)*a);b(x,y,1,suelo-y,c)}};
+  const nube=(x,y,c)=>{b(x+3,y-2,8,2,c);b(x,y,15,3,c)};
+  for(let y=0;y<suelo;y++)for(let x=0;x<w;x++){const t=y/suelo*C.length-.5,k=Math.floor(t),d=t-k>[.2,.7,.95,.45][(x&1)+(y&1)*2]?1:0;b(x,y,1,1,C[Math.max(0,Math.min(C.length-1,k+d))])}
+  const deriva=v=>((f*v)%(w+20))-16;
+  ({
+   nieve(){monte(22,14,.9,"#6c90b8");monte(88,10,1,"#5a7ca8");for(let y=10;y<18;y++)b(88-(y-10),y,(y-10)*2+1,1,"#ffffff");for(let y=14;y<20;y++)b(22-(y-14),y,(y-14)*2+1,1,"#ffffff");loma(42,2,.1,0,"#eef6fc");
+     for(let i=0;i<34;i++)b((i*37+Math.sin((f+i)*.2)*2+w)%w,(i*17+f*(1+i%2)*.6)%suelo,i%4?1:2,i%4?1:2,"#ffffff")},
+   bar(){if(id==="tortilla"){for(let y=0;y<suelo;y++)for(let x=0;x<w;x++){const a=Math.atan2(y-30,x-56)+f*.02,k=Math.floor(a/Math.PI*10+40)&1;b(x,y,1,1,k?"#d8342c":"#f04a34")}for(let x=0;x<w;x+=6)b(x,2,3,3,((x/6+f)>>1)&1?"#ffe98a":"#ffb02a");return}
+     for(let y=22;y<suelo;y+=8)for(let x=0;x<w;x+=8){b(x,y,8,8,"#c8a060");b(x,y,7,7,((x+y+2)>>3)&1?"#3a78b8":"#f4f0e0");if(((x+y+2)>>3)&1)b(x+2,y+2,3,3,"#f4f0e0");else b(x+3,y+3,1,1,"#e0862c")}b(0,20,w,2,"#7a4420");
+     [[4,"#4a8a3c"],[10,"#a82c2c"],[16,"#d89a2c"],[90,"#3a6ab0"],[96,"#4a8a3c"],[102,"#a82c2c"]].forEach(([x,c])=>{b(x,9,4,9,c);b(x+1,5,2,4,c);b(x+1,11,1,5,"#ffffff");b(x,13,4,3,"#fff4d8")});b(0,18,28,2,"#5a3018");b(86,18,26,2,"#5a3018");
+     {b(40,2,32,15,"#5a3018");b(41,3,30,13,"#24302c");[[44,6,20],[44,9,14],[44,12,22]].forEach(([x,y,l])=>{for(let k=0;k<l;k+=2)b(x+k,y,1,1,"#e8f0e0")})}},
+   campo(){disco(90,12,8,"#fff4b0");disco(90,12,6,"#ffd23a");nube(deriva(.3),9,"#ffffff");nube((deriva(.3)+66)%128-16,16,"#ffffff");loma(32,4,.06,1,"#7cc45c");loma(39,2,.09,3,"#52a044");for(let x=4;x<w;x+=12)for(let k=0;k<3;k++){b(x+k*3-2,42+k*2,3,2,"#2f7a34");if(id==="tomate")b(x+k*3-1,42+k*2,1,1,"#e83a2a")}
+     if(id==="lomoiberico")[[8,30],[96,31]].forEach(([x,y])=>{b(x+3,y+4,2,8,"#5a3a20");disco(x+4,y,5,"#3a6a2c")})},
+   cocina(){b(0,34,w,1,"#a85a40");for(let x=0;x<w;x+=10)for(let y=34;y<suelo;y+=7){b(x,y,9,6,"#f4e4d0")}b(4,7,24,22,"#6a3418");b(6,9,20,18,"#7cc4ec");disco(20,15,3,"#ffe070");b(15,9,2,18,"#6a3418");b(6,17,20,2,"#6a3418");b(78,6,32,2,"#3a2a2a");[[82,6],[92,8],[102,5]].forEach(([x,r])=>{b(x,8,1,5,"#3a2a2a");disco(x,13+r,r,"#4a4a58");disco(x-1,12+r,Math.max(1,r-3),"#7a7a8c")})},
+   mar(){disco(20,12,7,"#fff4b0");disco(20,12,5,"#ffd23a");nube(deriva(.25)+30,8,"#ffffff");b(0,28,w,20,"#2a8ac0");for(let y=30;y<suelo;y+=4)for(let x=0;x<w;x+=11)b((x+(f>>1)*(y%8?1:-1)+y*3+w*4)%w,y,5,1,"#8adcf4");const y=(f>>3)&1;b(88,24+y,16,4,"#a8322c");b(90,28+y,12,1,"#7a1c1c");b(95,10+y,1,14,"#5a3018");for(let k=0;k<11;k++)b(97,12+y+k,k*.7+1,1,"#ffffff")},
+   palacio(){disco(56,30,16,"#ffd890");const cup=(x,y,r,c)=>{disco(x,y,r,c);b(x-r,y,r*2+1,suelo-y,c);b(x,y-r-4,1,5,c)};cup(16,30,8,"#4a1c58");cup(96,30,8,"#4a1c58");cup(34,38,5,"#5e2468");cup(78,38,5,"#5e2468");for(const x of[12,17,92,97])b(x,36,3,6,(f>>3)%4?"#ffd84a":"#c8902c");for(let i=0;i<14;i++)if((f+i*3)%14>2)b((i*37+11)%w,(i*13+3)%20,1,1,"#ffffff")},
+   peques(){for(let x=0;x<w;x+=16){b(x,40,15,8,"#c8602c");b(x,40,15,1,"#f4a060");b(x+7,40,1,8,"#7a2c10")}[[10,16],[26,10],[82,10],[98,16]].forEach(([x,y],i)=>{const a=[6,4,1,4][((f>>1)+i)%4];b(x+3-a/2,y,a,8,"#ffd23a");b(x+3-a/2,y,1,8,"#fff4b0")});nube(deriva(.3),28,"#ffffff")},
+   japon(){disco(80,18,13,"#e8453a");monte(26,14,.95,"#7a94c0");for(let y=14;y<21;y++)b(26-(y-14),y,(y-14)*2+1,1,"#ffffff");loma(43,2,.12,0,"#5a9a6c");b(86,22,3,26,"#a82420");b(103,22,3,26,"#a82420");b(82,19,28,3,"#a82420");b(84,26,24,2,"#a82420");for(let i=0;i<16;i++)b((i*29+f*.7)%w,(i*19+f*.5+Math.sin((f+i*9)*.15)*3+suelo)%suelo,2,1,i%2?"#ff8ab0":"#ffb8d0")},
+   desierto(){disco(56,32,15,"#ffe490");loma(40,3,.05,2,"#a84430");loma(44,1.5,.1,0,"#6e2828");const cac=(x,y)=>{b(x,y,4,suelo-y,"#2f6a3c");b(x-5,y+6,3,7,"#2f6a3c");b(x-5,y+11,6,3,"#2f6a3c");b(x+6,y+4,3,7,"#2f6a3c");b(x+3,y+9,6,3,"#2f6a3c");b(x+1,y+1,1,14,"#6ab05c")};cac(12,24);cac(96,20)},
+   dulce(){nube(6,12,"#ffffff");nube(88,9,"#ffffff");loma(40,3,.08,1,"#ff78b0");loma(44,2,.1,4,"#e85498");[[14,30],[98,28]].forEach(([x,y],i)=>{b(x,y+5,2,14,"#ffffff");disco(x+1,y,6,i?"#7ad4f0":"#ffd23a");disco(x+1,y,4,"#ffffff");disco(x+1,y,2,i?"#7ad4f0":"#ffd23a")});for(let i=0;i<5;i++){const x=26+i*15,y=(60-(f*.8+i*13)%60);if(y<44){b(x,y,2,1,"#e8285a");b(x+3,y,2,1,"#e8285a");b(x,y+1,5,1,"#e8285a");b(x+1,y+2,3,1,"#e8285a");b(x+2,y+3,1,1,"#e8285a")}}},
+   noche(){for(let i=0;i<26;i++)if((f+i*3)%14>2)b((i*37+11)%w,(i*23+5)%36,1,1,i%3?"#ffffff":"#ffe98a");disco(90,13,8,"#fff4c0");disco(93,11,7,C[0]);loma(41,3,.07,2,"#141038");[[10,40],[22,43],[86,42],[99,40]].forEach(([x,y],i)=>{disco(x,y,5,"#e8781c");b(x-2,y-4,1,8,"#b04c10");b(x+2,y-4,1,8,"#b04c10");b(x,y-7,1,2,"#3a7a24");b(x-2,y-1,1,1,"#ffe070");b(x+2,y-1,1,1,"#ffe070")})},
+   brasa(){for(let x=0;x<w;x+=3){const l=8+Math.round(Math.abs(Math.sin(x*.35+f*.35))*10+Math.sin(x+f*.7)*3);b(x,suelo-l,3,l,"#e8481c");b(x,suelo-l*.62,3,l*.62+1,"#ff9a2c");b(x,suelo-l*.3,3,l*.3+1,"#ffe070")}for(let i=0;i<20;i++)b((i*31+Math.sin((f+i)*.2)*3+w)%w,suelo-(i*11+f*1.2)%suelo,1,1,i%2?"#ffb04a":"#ffe070")},
+  })[P.fondo]();
+  // barra
+  b(0,suelo,w,2,"#e0a060");b(0,suelo+2,w,3,"#b06a34");b(0,suelo+5,w,h-suelo-5,"#6a3a1c");for(let x=6;x<w;x+=16)b(x,suelo+5,1,h-suelo-5,"#45220f");
+  b(34,suelo+2,44,2,"#8a5228");
+  // plato, con un contorno claro que lo separa del fondo
+  const s=bocado(id),X=32,Y=suelo+2-36;
+  g.drawImage(s,X,Y);
+  if(id==="tortilla"){const k=f%16;if(k<9)b(X+25,Y+31+Math.min(k>>1,3),2,2,"#ffc23a")} // la gota de huevo
+  if(id==="salmonete"){const l=f&1;for(let k=0;k<12;k++){b(X+36+k,Y+2-k*.5,2,k>8?1:2,k<3?"#ffffff":k<7?"#5ad0ff":(k+l)&1?"#3a7ae0":"#8ae4ff")}b(X+48,Y-6,12,4,"#4a4a58");b(X+56,Y-3,4,8,"#c8302c")} // soplete
+  if(P.hum)for(let q=0;q<3;q++)for(let k=0;k<9;k++){const x=X+14+q*10+Math.round(Math.sin(k*.7+f*.25+q*2)*1.6);if((k+q+(f>>2))%4)b(x,Y-1-k*1.5+(id==="caldo"||id==="crema"?4:0),k<4?2:1,1,"#ffffffb0")}
+  [[26,10],[82,28],[84,6],[24,34]].forEach(([x,y],i)=>{const k=(f+i*4)%16;if(k<3){b(x+2,y,1,5,"#ffffff");b(x,y+2,5,1,"#ffffff")}else if(k<5)b(x+2,y+2,1,1,"#ffffff")});
+}
+/* iconos de los avisos de las fichas */
+ICON.gamba=()=>oflat([
+ "...oooo...",
+ ".oOooOoo..",
+ "ooOooOooo.",
+ "oo....oOoo",
+ ".......ooo",
+ "......oOo.",
+ "..r..ooo..",
+ ".rrrroo...",
+ "..r......."],{o:"#ff8a6a",O:"#d8503a",r:"#e0362f"});
+ICON.trigo=()=>oflat([
+ "....y....",
+ "...yYy...",
+ ".y.yYy.y.",
+ ".yy.Y.yy.",
+ "..yyYyy..",
+ ".y..Y..y.",
+ ".yy.Y.yy.",
+ "..yyYyy..",
+ "....Y....",
+ "....Y...."],{y:"#ffc83a",Y:"#c07a10"});
+ICON.carne=()=>oflat([
+ "..rrrrrr..",
+ ".rRRrrRrr.",
+ "rRrwwrRRrr",
+ "rRrwwrrRrr",
+ "rrRrrRRrrw",
+ ".rrRRrrrw.",
+ "..wwwwww.."],{r:"#d83440",R:"#f07a78",w:"#ffe4dc"});
+ICON.huevo=()=>oflat([
+ "...www....",
+ ".wwwwwww..",
+ "wwwyyywww.",
+ "wwyYyyywww",
+ "wwyyyyywww",
+ ".wwyyywww.",
+ "..wwwww..."],{w:"#ffffff",y:"#ffb81c",Y:"#ffe890"});
 function nodeFrame(){ // rounded pixel tile behind each phase icon
   const n=14,c=document.createElement("canvas");c.width=n;c.height=n;const g=c.getContext("2d"),T=[3,1,1];
   const sh=(x0,y0,x1,y1,col)=>{g.fillStyle=col;for(let i=0;i<y1-y0;i++){const k=i<T.length?T[i]:(y1-y0-1-i<T.length?T[y1-y0-1-i]:0);g.fillRect(x0+k,y0+i,x1-x0-2*k,1)}};
@@ -1135,7 +1445,8 @@ document.getElementById("maps").href="https://www.google.com/maps/search/?api=1&
 document.getElementById("pl").innerHTML=
   (CONFIG.spotifyInvite?`<a class="btn" href="${CONFIG.spotifyInvite}" target="_blank" rel="noopener">AÑADIR CANCIONES +</a> `:"")+
   (CONFIG.spotifyUrl?`<a class="btn" href="${CONFIG.spotifyUrl}" target="_blank" rel="noopener">ESCUCHAR ▶</a>`:"");
-let menuTab=null,cartaLista=null;
+let menuTab=null,cartaLista=null;const platosLista={};
+const AVISOS=[["pez","Pescado"],["gamba","Marisco"],["trigo","Gluten"],["carne","Carne"],["huevo","Huevo"]];
 {const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const box=document.getElementById("menu");
  if(!(CONFIG.menu&&CONFIG.menu.length)){box.innerHTML=`<p class="soon">COMING SOON...</p><p style="text-align:center">Estamos cocinando el menú. Vuelve pronto a mirar.</p>`}
@@ -1145,14 +1456,42 @@ let menuTab=null,cartaLista=null;
    CONFIG.menu.map((s,si)=>`<div class="m-serv" data-serv="${si}"${si?" hidden":""}><div class="m-head"><span class="m-ico" data-ico="${esc(s.icon)}"></span><span class="m-name">${esc(s.servicio)}</span><span class="m-hr">${esc(s.hora||"")}</span></div>`+
     (s.pronto?`<div class="m-soon"><p class="m-soon-t">Próximamente...</p><p class="m-soon-s">Menú de cócteles · tardeo</p><p>${esc(s.texto||"")}</p><p class="m-locked">${"<span>?</span>".repeat(4)}</p></div>`:"")+
     (s.cocteles?`<div id="carta"></div>`:"")+
-    s.niveles.map(l=>`<div class="lvl"><span class="m-ico" data-ico="${esc(l.icon)}"></span><div><h3>${esc(l.nombre)}${l.tag?` <span class="m-tag">${esc(l.tag)}</span>`:""}</h3><ul>${
-      l.platos.map(p=>{const st=/^★\s*/.test(p);return `<li${st?' class="st"':""}>${esc(p.replace(/^★\s*/,""))}</li>`}).join("")}</ul></div></div>`).join("")+`</div>`).join("")+
+    (s.niveles.length?`<div class="pl" data-pl="${si}"></div>`:"")+`</div>`).join("")+
    (CONFIG.powerup?`<p class="m-power"><span class="m-ico" data-ico="star"></span><span><b>Power-up</b> ${esc(CONFIG.powerup)}</span></p>`:"")+
    `<p class="m-foot">De pie y con la mano · un bocado de cada<br>Logro: probarlo todo sin llenarte</p>`;
   menuTab=i=>{i=String(i);box.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===i?"true":"false"));
-    box.querySelectorAll("[data-serv]").forEach(x=>x.hidden=x.dataset.serv!==i);if(cartaLista)cartaLista();inv.querySelector(".scroll").scrollTop=0};
+    box.querySelectorAll("[data-serv]").forEach(x=>x.hidden=x.dataset.serv!==i);if(cartaLista)cartaLista();Object.values(platosLista).forEach(l=>l());inv.querySelector(".scroll").scrollTop=0};
   box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;menuTab(b.dataset.tab)}));
   box.querySelectorAll("[data-ico]").forEach(e=>{if(ICON[e.dataset.ico])e.appendChild(iconImg(e.dataset.ico))});
+  /* platos: baldosas por nivel → ficha con dibujo animado, valoración, ingredientes y avisos */
+  const calma=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const pon=(el,sel)=>el.querySelectorAll(sel).forEach(e=>e.appendChild(iconImg(e.dataset.ai)));
+  box.querySelectorAll("[data-pl]").forEach(caja=>{
+   const srv=CONFIG.menu[+caja.dataset.pl],ids=srv.niveles.flatMap(l=>l.platos),F=CONFIG.fichas;let anim=0;
+   const chapas=c=>c.avisos.map((v,i)=>v===0?"":`<span class="av${v==="?"?" av-q":""}" data-ai="${AVISOS[i][0]}"></span>`).join("");
+   const dice=c=>c.avisos.map((v,i)=>v===1?"lleva "+AVISOS[i][1].toLowerCase():v==="?"?AVISOS[i][1].toLowerCase()+" sin confirmar":"").filter(Boolean).join(", ");
+   const lista=foco=>{clearInterval(anim);
+    caja.innerHTML=`<p class="ck-t pl-t">▼ Pulsa un plato ▼</p><p class="pl-ley">${AVISOS.map(a=>`<span><span class="av" data-ai="${a[0]}"></span>${a[1]}</span>`).join("")}<span><b>?</b> Pregunta</span></p>`+
+     srv.niveles.map(l=>`<div class="lvl-p"><div class="lvl-h"><span class="m-ico" data-ai="${esc(l.icon)}"></span><h3>${esc(l.nombre)}${l.tag?` <span class="m-tag">${esc(l.tag)}</span>`:""}</h3></div><div class="ck-grid">${l.platos.map(id=>{const c=F[id];
+      return `<button class="ck pt n${l.platos.length}${c.insignia||c.estrella?" top":""}" data-pt="${id}" style="--bg:${PLATO[id].tile}" aria-label="${esc(c.nombre)}${c.insignia?", plato insignia del chef":""}: ver ficha. ${esc(dice(c))}">${c.insignia?`<span class="ck-hi">Plato insignia</span>`:""}<span class="pt-ver" aria-hidden="true">+</span><span class="pt-av">${chapas(c)}</span><span class="ck-n">${esc((c.estrella||c.insignia?"★ ":"")+c.nombre)}</span></button>`}).join("")}</div></div>`).join("");
+    pon(caja,"[data-ai]");
+    caja.querySelectorAll("[data-pt]").forEach(b=>{const cv=document.createElement("canvas");cv.width=48;cv.height=36;cv.getContext("2d").drawImage(bocado(b.dataset.pt),0,0);b.insertBefore(cv,b.querySelector(".pt-av"));
+     b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(b.dataset.pt)})});
+    if(foco){const b=caja.querySelector(`[data-pt="${foco}"]`);b.focus({preventScroll:true});b.scrollIntoView({block:"center"})}};
+   const ficha=id=>{clearInterval(anim);const c=F[id];
+    caja.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3>${c.insignia?`<p class="ck-hi">★ Plato insignia del chef ★</p>`:`<p class="ck-c">${esc(c.clase)}</p>`}<p>${esc(c.texto).replace(/\n/g,"</p><p>")}</p>
+     <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
+     <p><b>Lleva:</b> ${esc(c.lleva)}.</p>
+     <div class="avs"><p class="avs-t">Antes de comer</p><ul>${c.avisos.map((v,i)=>`<li class="${v===1?"si":v==="?"?"qu":"no"}"><span class="av" data-ai="${AVISOS[i][0]}"></span><span>${AVISOS[i][1]}</span><b>${v===1?"SÍ":v==="?"?"PREGUNTA":"NO"}</b></li>`).join("")}</ul>${c.nota?`<p class="avs-n">${esc(c.nota)}</p>`:""}<p class="avs-p">Según nuestras recetas. En la cocina hay trigo, pescado y marisco, y puede haber trazas: con alergia o celiaquía, pregunta a Nico antes de cada bocado.</p></div>
+     <p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
+     <div class="ck-nav"><button class="btn" data-go="lista">◀ MENÚ</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
+    pon(caja,"[data-ai]");
+    const cv=caja.querySelector("canvas");let f=0;escenaPlato(cv,id,0);
+    if(!calma)anim=setInterval(()=>{if(!cv.isConnected){clearInterval(anim);return}if(cv.offsetParent)escenaPlato(cv,id,++f)},180);
+    caja.querySelector('[data-go="lista"]').addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;lista(id)});
+    caja.querySelector('[data-go="sig"]').addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(ids[(ids.indexOf(id)+1)%ids.length])});
+    inv.querySelector(".scroll").scrollTop=0;caja.querySelector("h3").focus({preventScroll:true})};
+   platosLista[caja.dataset.pl]=()=>lista();lista()});
   /* carta de cócteles: rejilla → ficha con dibujo animado */
   const carta=document.getElementById("carta"),CK=(CONFIG.menu.find(s=>s.cocteles)||{}).cocteles;
   if(carta&&CK){
