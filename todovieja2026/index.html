@@ -498,7 +498,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.60</div>
+  <div class="ver" id="ver">v1.61</div>
 </div>
 
 <script>
@@ -613,19 +613,19 @@ const CONFIG = {
       poder:"Oír las olas desde un primero", stats:[["Mar",5],["Valentía",5],["Fuego",0]]},
     nori:{nombre:"Nori con salmón ahumado", clase:"Ninja del bocado",
       texto:"Un cracker de alga que cruje, salmón ahumado y una lluvia de furikake, que es la purpurina de los japoneses. Se monta al momento porque el cracker no espera a nadie.",
-      lleva:"Cracker de alga nori, salmón ahumado y furikake", avisos:[1,0,"?",0,"?"], nota:"El cracker y el furikake pueden llevar trigo o huevo: falta confirmarlo. Si eres celíaca, no lo cojas sin preguntar.",
+      lleva:"Cracker de alga nori, salmón ahumado y furikake (sésamo, alga, bonito seco, azúcar, sal y salsa de soja)", avisos:[1,0,1,0,"?"], nota:"El furikake se hace con salsa de soja, que lleva trigo: si eres celíaca, este no. Algunos furikakes llevan también huevo.",
       poder:"Desaparecer de la bandeja sin dejar rastro", stats:[["Umami",5],["Crujido",5],["Duración",1]]},
     salmonete:{nombre:"Nigiri de salmonete al soplete", clase:"Samurái de fuego",
       texto:"Primero el arroz, bola a bola. Luego el salmonete con la piel hacia arriba. Y entonces, fuego: soplete hasta que la piel se tuesta y huele a chiringuito japonés. Sabe a mar de verdad, sin disimulo.",
-      lleva:"Salmonete, arroz de sushi, vinagre de arroz, wasabi, soja blanca, ponzu de yuzu y sal en escamas", avisos:[1,0,1,0,0], nota:"Lleva muy poco gluten, pero lleva: una pincelada de soja blanca y unas gotas de ponzu, que tienen trigo. Podemos hacerte uno 100 % sin gluten, solo con sal, pero TIENES QUE PEDIRLO: avisa en cocina antes de que salgan los nigiris, porque se monta aparte.",
+      lleva:"Salmonete, arroz de sushi, vinagre de arroz, wasabi, soja sin gluten, ponzu de yuzu (con la misma soja) y sal en escamas", avisos:[1,0,0,0,0], nota:"La soja de los nigiris es sin gluten, también la del ponzu.",
       poder:"Aliento de dragón", stats:[["Fuego",5],["Mar",5],["Timidez",0]]},
     wagyu:{nombre:"Nigiri de wagyu", clase:"Leyenda de cinco estrellas",
       texto:"Wagyu japonés A5, el nivel máximo del juego. Veinte segundos de sartén por un solo lado, sal y nada más, porque ponerle algo encima sería una falta de educación. Hay uno por persona. Cierra los ojos.",
-      lleva:"Wagyu japonés A5, arroz de sushi, vinagre de arroz y sal en escamas", avisos:["?",0,"?",1,0], nota:"No lleva soja ni pescado, pero sale junto al salmonete y puede tener trazas mínimas de los dos. Podemos hacerte uno 100 % sin gluten, o aparte si tienes alergia al pescado, pero TIENES QUE PEDIRLO: avisa en cocina antes de que salgan los nigiris.",
+      lleva:"Wagyu japonés A5, arroz de sushi, vinagre de arroz y sal en escamas", avisos:[0,0,0,1,0], nota:"Se le puede poner soja, y es sin gluten. No lleva pescado, pero se monta al lado del salmonete: si tienes alergia, avisa antes en cocina.",
       poder:"Dejarte sin palabras (literal)", stats:[["Se deshace",5],["Lujo",5],["Repetir",0]]},
     cogollomiso:{nombre:"Cogollo de miso y naranja", clase:"Sanador del grupo",
       texto:"Entre tanto combate, alguien tiene que curar. Cogollo crujiente empapado en miso y naranja, con lascas de comté y sésamo umeboshi, que es de color rosa y está buenísimo. Limpia el paladar y la conciencia.",
-      lleva:"Cogollo, miso blanco, naranja, vinagre de arroz, aceite de girasol y de sésamo, queso comté y sésamo umeboshi", avisos:["?",0,"?",0,0], nota:"El miso y el sésamo umeboshi pueden llevar cebada, trigo o pescado: falta confirmarlo. Si eres celíaca o tienes alergia al pescado, pregunta antes. Lleva sésamo.",
+      lleva:"Cogollo, miso blanco, naranja, vinagre de arroz, aceite de girasol y de sésamo, queso comté y sésamo umeboshi", avisos:[1,0,0,0,0], nota:"Ojo: el sésamo umeboshi, el rosa de encima, lleva salsa de anchoa. Con alergia al pescado, no lo cojas de la bandeja: pide en cocina uno sin ese sésamo.",
       poder:"Restaurar la barra de vida", stats:[["Frescor",5],["Crujido",5],["Culpa",0]]},
     tartar:{nombre:"Steak tartar", clase:"Bárbaro refinado",
       texto:"Picaña de ternera cortada a cuchillo esa misma mañana y aliñada en el último minuto. Cebolla roja, pepinillo agridulce y el punto justo de Tabasco. Salvaje por dentro, educadísimo por fuera.",
@@ -633,7 +633,7 @@ const CONFIG = {
       poder:"Rugir por dentro", stats:[["Cuchillo",5],["Carácter",5],["Cocción",0]]},
     nacho:{nombre:"Nacho con rabo de toro", clase:"Mestizo de dos mundos",
       texto:"Córdoba y México se encuentran en un totopo. Rabo de toro guisado con vino tinto hasta que se deshace solo, y una rodaja de jalapeño para que no te duermas. Cómetelo rápido, que el totopo tiene los minutos contados.",
-      lleva:"Rabo de toro, verduras, tomate, Pedro Ximénez, vino tinto, caldo, totopo de maíz y jalapeño", avisos:[0,0,"?",1,0], nota:"El guiso no lleva harina y el totopo es de maíz, pero falta mirar su etiqueta. Celíacas, preguntad antes.",
+      lleva:"Rabo de toro, verduras, tomate, Pedro Ximénez, vino tinto, caldo, totopo de maíz y jalapeño", avisos:[0,0,0,1,0], nota:"El totopo es de maíz y el guiso no lleva harina.",
       poder:"Olé y ándale en el mismo bocado", stats:[["Melosidad",5],["Picante",3],["Elegancia al comerlo",1]]},
     canelon:{nombre:"Canelón", clase:"Jefe final de la comida",
       texto:"Receta de Carme Ruscalleda en tamaño mini. Tres carnes asadas durante más de dos horas, bechamel sedosa y queso gratinado. Llega en su propia cucharita, recién salido del horno. Cuando creas que ya no puedes más, aparece él.",
@@ -665,7 +665,7 @@ const CONFIG = {
       poder:"Aparecer en tu mano sin que te des cuenta", stats:[["Crujido",5],["Adicción",5],["Las que sobran",0]]},
     saam:{nombre:"Saam de costilla con chipotle", clase:"Jefe final de la noche",
       texto:"Dieciocho horas a fuego lentísimo para que la costilla se rinda. Luego glaseado, mayonesa de chipotle y cebolla encurtida, todo envuelto en una hoja de cogollo. Se come con la mano, y la servilleta no es opcional.",
-      lleva:"Costilla de cerdo Duroc, su salsa reducida, mayonesa de chipotle, cebolla roja encurtida y hoja de cogollo", avisos:[0,0,"?",1,1], nota:"Falta confirmar si la salsa lleva soja (trigo) y la etiqueta del chipotle. Celíacas, preguntad antes.",
+      lleva:"Costilla de cerdo Duroc, su salsa reducida, mayonesa de chipotle, cebolla roja encurtida y hoja de cogollo", avisos:[0,0,0,1,1], nota:"La salsa no lleva soja. El huevo es el de la mayonesa.",
       poder:"Combo final de dieciocho horas", stats:[["Ternura",5],["Humo",4],["Prisa",0]]},
     tarta:{nombre:"Tarta de queso de Toti", clase:"Última pantalla",
       texto:"En casa se llama así, de Toti, y así se queda. La hace Clara, y tiene una misión: desaparecer antes de las 23:30, que luego vienen las uvas. Confiamos en vosotros.",
