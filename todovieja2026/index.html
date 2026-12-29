@@ -229,6 +229,7 @@
   .sec .ck-nav .btn{margin-top:10px;padding:9px 10px;font-size:clamp(9px,min(.8vw,1.5vh),12px)}
   .ck-w{text-align:center;font-size:.85em;color:#55555e}
   /* platos (v1.58): baldosas que se pulsan → ficha con avisos */
+  .num{font-family:"VT323",monospace;font-size:1.12em;line-height:1}
   .pl-t{animation:plt 1.2s steps(1) infinite}
   @keyframes plt{50%{color:var(--purple)}}
   .pl-ley{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:0 0 .5em!important;font-size:.8em;line-height:1.2}
@@ -497,7 +498,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.63</div>
+  <div class="ver" id="ver">v1.64</div>
 </div>
 
 <script>
@@ -603,7 +604,7 @@ const CONFIG = {
       lleva:"Tomate tipo Raf, aceite de oliva, albahaca y sal en escamas", avisos:[0,0,0,0,0], nota:"El único plato del aperitivo sin carne, pescado, huevo ni gluten.",
       poder:"Verano instantáneo", stats:[["Frescor",5],["Sencillez",5],["Artificio",0]]},
     mac:{nombre:"Mac and cheese (solo peques… o no)", clase:"Modo cooperativo infantil",
-      texto:"A las 15:00 en punto, en plato y para los peques. Tres quesos, costra crujiente y cero verduras a la vista. Los adultos podéis rondar la bandeja con cara de estar vigilando.",
+      texto:"Sale a las tres de la tarde, en punto, en plato y para los peques. Tres quesos, costra crujiente y cero verduras a la vista. Los adultos podéis rondar la bandeja con cara de estar vigilando.",
       lleva:"Pasta de trigo, cheddar, mozzarella, parmesano, leche, nata, mantequilla, harina, mostaza y panko", avisos:[0,0,1,0,0], nota:"Mucho gluten y mucho lácteo. No hay versión sin gluten.",
       poder:"Silencio absoluto en la mesa de los niños", stats:[["Queso",5],["Felicidad",5],["Verdura",0]]},
     langostino:{nombre:"Langostino crudo", clase:"Espadachín del Mediterráneo",
@@ -1490,6 +1491,7 @@ const AVISOS=[["pez","Pescado"],["gamba","Marisco"],["trigo","Gluten"],["carne",
   box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;menuTab(b.dataset.tab)}));
   box.querySelectorAll("[data-ico]").forEach(e=>{if(ICON[e.dataset.ico])e.appendChild(iconImg(e.dataset.ico))});
   /* platos: baldosas por nivel → ficha con dibujo animado, valoración, ingredientes y avisos */
+  const num=t=>t.replace(/A?\d[\d:]*/g,'<span class="num">$&</span>'); // el 5 de Pixelify parece una S
   const calma=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const pon=(el,sel)=>el.querySelectorAll(sel).forEach(e=>e.appendChild(iconImg(e.dataset.ai)));
   box.querySelectorAll("[data-pl]").forEach(caja=>{
@@ -1505,10 +1507,10 @@ const AVISOS=[["pez","Pescado"],["gamba","Marisco"],["trigo","Gluten"],["carne",
      b.addEventListener("click",e=>{e.stopPropagation();hoverOpen=false;ficha(b.dataset.pt)})});
     if(foco){const b=caja.querySelector(`[data-pt="${foco}"]`);b.focus({preventScroll:true});b.scrollIntoView({block:"center"})}};
    const ficha=id=>{clearInterval(anim);const c=F[id];
-    caja.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3>${c.insignia?`<p class="ck-hi">★ Plato insignia del chef ★</p>`:`<p class="ck-c">${esc(c.clase)}</p>`}<p>${esc(c.texto).replace(/\n/g,"</p><p>")}</p>
+    caja.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3>${c.insignia?`<p class="ck-hi">★ Plato insignia del chef ★</p>`:`<p class="ck-c">${esc(c.clase)}</p>`}<p>${num(esc(c.texto)).replace(/\n/g,"</p><p>")}</p>
      <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
-     <p><b>Lleva:</b> ${esc(c.lleva)}.</p>
-     <div class="avs"><p class="avs-t">Antes de comer</p><ul>${c.avisos.map((v,i)=>`<li class="${v===1?"si":v==="?"?"qu":"no"}"><span class="av" data-ai="${AVISOS[i][0]}"></span><span>${AVISOS[i][1]}</span><b>${v===1?"SÍ":v==="?"?"PREGUNTA":"NO"}</b></li>`).join("")}</ul>${c.nota?`<p class="avs-n">${esc(c.nota)}</p>`:""}</div>
+     <p><b>Lleva:</b> ${num(esc(c.lleva))}.</p>
+     <div class="avs"><p class="avs-t">Antes de comer</p><ul>${c.avisos.map((v,i)=>`<li class="${v===1?"si":v==="?"?"qu":"no"}"><span class="av" data-ai="${AVISOS[i][0]}"></span><span>${AVISOS[i][1]}</span><b>${v===1?"SÍ":v==="?"?"PREGUNTA":"NO"}</b></li>`).join("")}</ul>${c.nota?`<p class="avs-n">${num(esc(c.nota))}</p>`:""}</div>
      <p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
      <div class="ck-nav"><button class="btn" data-go="lista">◀ MENÚ</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
     pon(caja,"[data-ai]");
