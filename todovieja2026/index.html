@@ -498,7 +498,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.64</div>
+  <div class="ver" id="ver">v1.65</div>
 </div>
 
 <script>
@@ -568,7 +568,7 @@ const CONFIG = {
     ]},
   ],
   // fichas de los platos: id (dibujo, ver PLATO y BOCADO), nombre, clase, texto, lleva, poder y stats de 0 a 5.
-  // avisos: pescado, marisco, gluten, carne, huevo → 1 = lleva · 0 = no lleva (según la receta) · "?" = sin confirmar, que pregunten. nota = aviso importante; insignia:true = plato insignia
+  // avisos: pescado, marisco, gluten, carne, huevo → 1 = lleva · 0 = no lleva (según la receta) · "?" = sin confirmar, que pregunten · null = no se muestra. nota = aviso importante; insignia:true = plato insignia
   // La tabla completa y lo que falta por confirmar están en el repo todovieja2026-catering (alergenos.md): si cambia allí, cambiarlo aquí.
   fichas: {
     caldo:{nombre:"Caldo en copita", clase:"Poción de inicio",
@@ -613,7 +613,7 @@ const CONFIG = {
       poder:"Oír las olas desde un primero", stats:[["Mar",5],["Valentía",5],["Fuego",0]]},
     nori:{nombre:"Nori con salmón ahumado", clase:"Ninja del bocado",
       texto:"Un cracker de alga que cruje, salmón ahumado y una lluvia de furikake, que es la purpurina de los japoneses. Se monta al momento porque el cracker no espera a nadie.",
-      lleva:"Cracker de alga nori, salmón ahumado y furikake (sésamo, alga, bonito seco, azúcar, sal y salsa de soja)", avisos:[1,0,1,0,"?"], nota:"El furikake se hace con salsa de soja, que lleva trigo: si eres celíaca, este no. Algunos furikakes llevan también huevo.",
+      lleva:"Cracker de alga nori, salmón ahumado y furikake (sésamo, alga, bonito seco, azúcar, sal y salsa de soja)", avisos:[1,0,1,0,null], nota:"El furikake se hace con salsa de soja, que lleva trigo: si eres celíaca, este no.",
       poder:"Desaparecer de la bandeja sin dejar rastro", stats:[["Umami",5],["Crujido",5],["Duración",1]]},
     salmonete:{nombre:"Nigiri de salmonete al soplete", clase:"Samurái de fuego",
       texto:"Primero el arroz, bola a bola. Luego el salmonete con la piel hacia arriba. Y entonces, fuego: soplete hasta que la piel se tuesta y huele a chiringuito japonés. Sabe a mar de verdad, sin disimulo.",
@@ -1496,10 +1496,10 @@ const AVISOS=[["pez","Pescado"],["gamba","Marisco"],["trigo","Gluten"],["carne",
   const pon=(el,sel)=>el.querySelectorAll(sel).forEach(e=>e.appendChild(iconImg(e.dataset.ai)));
   box.querySelectorAll("[data-pl]").forEach(caja=>{
    const srv=CONFIG.menu[+caja.dataset.pl],ids=srv.niveles.flatMap(l=>l.platos),F=CONFIG.fichas;let anim=0;
-   const chapas=c=>c.avisos.map((v,i)=>v===0?"":`<span class="av${v==="?"?" av-q":""}" data-ai="${AVISOS[i][0]}"></span>`).join("");
+   const chapas=c=>c.avisos.map((v,i)=>!v?"":`<span class="av${v==="?"?" av-q":""}" data-ai="${AVISOS[i][0]}"></span>`).join("");
    const dice=c=>c.avisos.map((v,i)=>v===1?"lleva "+AVISOS[i][1].toLowerCase():v==="?"?AVISOS[i][1].toLowerCase()+" sin confirmar":"").filter(Boolean).join(", ");
    const lista=foco=>{clearInterval(anim);
-    caja.innerHTML=`<p class="ck-t pl-t">▼ Pulsa un plato ▼</p><p class="pl-ley">${AVISOS.map(a=>`<span><span class="av" data-ai="${a[0]}"></span>${a[1]}</span>`).join("")}<span><b>?</b> Pregunta</span></p>`+
+    caja.innerHTML=`<p class="ck-t pl-t">▼ Pulsa un plato ▼</p><p class="pl-ley">${AVISOS.map(a=>`<span><span class="av" data-ai="${a[0]}"></span>${a[1]}</span>`).join("")}</p>`+
      srv.niveles.map(l=>`<div class="lvl-p"><div class="lvl-h"><span class="m-ico" data-ai="${esc(l.icon)}"></span><h3>${esc(l.nombre)}${l.tag?` <span class="m-tag">${esc(l.tag)}</span>`:""}</h3></div><div class="ck-grid">${l.platos.map(id=>{const c=F[id];
       return `<button class="ck pt n${l.platos.length}${c.insignia||c.estrella?" top":""}" data-pt="${id}" style="--bg:${PLATO[id].tile}" aria-label="${esc(c.nombre)}${c.insignia?", plato insignia del chef":""}: ver ficha. ${esc(dice(c))}">${c.insignia?`<span class="ck-hi">Plato insignia</span>`:""}<span class="pt-ver" aria-hidden="true">+</span><span class="pt-av">${chapas(c)}</span><span class="ck-n">${esc((c.estrella||c.insignia?"★ ":"")+c.nombre)}</span></button>`}).join("")}</div></div>`).join("");
     pon(caja,"[data-ai]");
@@ -1510,7 +1510,7 @@ const AVISOS=[["pez","Pescado"],["gamba","Marisco"],["trigo","Gluten"],["carne",
     caja.innerHTML=`<canvas class="ck-art" width="112" height="60" role="img" aria-label="${esc(c.nombre)} en pixel art"></canvas><div class="ck-f"><h3 tabindex="-1">${esc(c.nombre)}</h3>${c.insignia?`<p class="ck-hi">★ Plato insignia del chef ★</p>`:`<p class="ck-c">${esc(c.clase)}</p>`}<p>${num(esc(c.texto)).replace(/\n/g,"</p><p>")}</p>
      <dl class="ck-s">${c.stats.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="ck-b" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(x=>`<i${x<=v?' class="on"':""}></i>`).join("")}</dd>`).join("")}</dl>
      <p><b>Lleva:</b> ${num(esc(c.lleva))}.</p>
-     <div class="avs"><p class="avs-t">Antes de comer</p><ul>${c.avisos.map((v,i)=>`<li class="${v===1?"si":v==="?"?"qu":"no"}"><span class="av" data-ai="${AVISOS[i][0]}"></span><span>${AVISOS[i][1]}</span><b>${v===1?"SÍ":v==="?"?"PREGUNTA":"NO"}</b></li>`).join("")}</ul>${c.nota?`<p class="avs-n">${num(esc(c.nota))}</p>`:""}</div>
+     <div class="avs"><p class="avs-t">Antes de comer</p><ul>${c.avisos.map((v,i)=>v===null?"":`<li class="${v===1?"si":v==="?"?"qu":"no"}"><span class="av" data-ai="${AVISOS[i][0]}"></span><span>${AVISOS[i][1]}</span><b>${v===1?"SÍ":v==="?"?"PREGUNTA":"NO"}</b></li>`).join("")}</ul>${c.nota?`<p class="avs-n">${num(esc(c.nota))}</p>`:""}</div>
      <p><b>Poder especial:</b> ${esc(c.poder)}</p></div>
      <div class="ck-nav"><button class="btn" data-go="lista">◀ MENÚ</button><button class="btn" data-go="sig">SIGUIENTE ▶</button></div>`;
     pon(caja,"[data-ai]");
