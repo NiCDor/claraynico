@@ -159,7 +159,7 @@
   .m-foot{margin:.8em 0 0;font-family:"Press Start 2P",monospace;font-size:clamp(7px,min(.6vw,1.1vh),10px);line-height:1.8;color:var(--purple);text-align:center}
   .m-serv[hidden]{display:none}
   .m-serv .m-head{display:none}
-  .m-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:.7em 3px 0}
+  .m-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:.7em 3px 0}
   .m-tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px 6px;text-align:center;background:#d9d8cc;color:#55555e;
      font-family:"Press Start 2P",monospace;font-size:clamp(8px,min(.66vw,1.3vh),11px);letter-spacing:-.5px;
      box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
@@ -283,7 +283,7 @@
   .ruta .node canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
   .ruta .node img{position:relative;width:62%;image-rendering:pixelated}
   .ruta .lbl{margin-top:.35em;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none;font-weight:500;
-     font-size:clamp(14px,min(1.3vw,2.5vh),24px);line-height:1.1;color:var(--ink);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+     font-size:clamp(12px,min(1.05vw,2.1vh),22px);line-height:1.1;color:var(--ink);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
   .ruta .hr{font-family:"Press Start 2P",monospace;font-size:clamp(9px,min(.85vw,1.6vh),14px);color:var(--red);margin-top:.35em;text-shadow:1px 1px 0 #fff}
   /* uvas: votación de canal */
   .sec .uv-list{list-style:none;margin:.6em 0 0;padding:0 8px 0 3px;display:grid;gap:14px}
@@ -382,11 +382,11 @@
     .sec .lvl li{font-size:15px;line-height:1.1}
     .m-tag{font-size:8px;padding:1px 4px 0}
     .m-tabs{gap:7px}
-    .m-tabs button{font-size:7px;padding:6px 1px 5px;gap:3px;letter-spacing:-.6px}
+    .m-tabs button{font-family:"Pixelify Sans","VT323",monospace;font-size:12px;line-height:1;padding:6px 0 5px;gap:3px;letter-spacing:-.2px}
     .m-tabs .m-ico img{width:16px}
     .m-goal{font-size:8px}
   }
-  @media (max-width:380px){.m-tabs{gap:5px;margin-inline:0}.m-tabs button{padding-inline:0;letter-spacing:-.8px}}
+  @media (max-width:380px){.m-tabs{gap:5px;margin-inline:0}.m-tabs button{padding-inline:0;letter-spacing:-.4px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -473,7 +473,7 @@
           <h2>Ayuda</h2>
           <dl>
             <dt>¿Tengo que llegar a las 14h?</dt>
-            <dd>No. La partida dura todo el día: súmate al aperitivo, a la comida, al tardeo, a la cena, a las uvas o a la fiesta de después.</dd>
+            <dd>No. La partida dura todo el día: súmate al aperitivo, a la comida, al tardeo, a la cena, a las uvas, a la fiesta de después o, si llegas en pie, a la recena.</dd>
             <dt>¿Puedo traer a alguien?</dt>
             <dd>Pregúntanos antes, que el mapa es pequeño.</dd>
             <dt>¿Hay que disfrazarse?</dt>
@@ -487,7 +487,7 @@
           <h2>Confirma asistencia</h2>
           <p>¿Te unes a la partida?</p>
           <p class="big">Contacta con Clara y Nico</p>
-          <p>y te apuntamos al equipo. Dinos a qué fases vienes: aperitivo, comida, tardeo, cena, uvas o fiesta.</p>
+          <p>y te apuntamos al equipo. Dinos a qué fases vienes: aperitivo, comida, tardeo, cena, uvas, fiesta o recena.</p>
           <p>Y recuerda: <b>sólo hielo</b>.</p>
         </section>
         </div>
@@ -498,7 +498,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.70</div>
+  <div class="ver" id="ver">v1.71</div>
 </div>
 
 <script>
@@ -514,24 +514,24 @@ const CONFIG = {
   spotifyUrl: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc",
   spotifyInvite: "https://open.spotify.com/playlist/0EMgXdtuVSUg26pygrqNuc?si=DQLfHPopRdufb0CdOEUs4Q&pt=20711c01899f707477094613a63d1158&pi=Bwu-Ke2-RTyzm",
   // fases del día (icono, nombre, hora opcional)
-  fases: [["aperitivo","Aperitivo","14h"],["comida","Comida",""],["tardeo","Tardeo",""],["cena","Cena",""],["uvas","Uvas","00h"],["fiesta","Fiesta",""]],
+  fases: [["aperitivo","Aperitivo","14h"],["comida","Comida",""],["tardeo","Tardeo",""],["cena","Cena",""],["uvas","Uvas","00h"],["fiesta","Fiesta",""],["recena","Recena","02h"]],
   // menú: vacío = "coming soon". Cada servicio tiene niveles; cada nivel, icono (ver ICON), etiqueta opcional y platos.
   // Cada plato es el id de su ficha (ver "fichas", más abajo). Para mover un plato, muévelo de lista.
   menu: [
-    {servicio:"Aperitivo", hora:"14h", icon:"aperitivo", nuevo:true, niveles:[
+    {servicio:"Aperitivo", hora:"14h", icon:"aperitivo", niveles:[
       {nombre:"Nivel 1 · Bienvenida", icon:"aperitivo", platos:["caldo","gildas","lomoiberico"]},
       {nombre:"Nivel 2 · Los clásicos", icon:"sarten", platos:["tortilla","croquetas"]},
       {nombre:"Nivel 3 · Ensaladillas", icon:"hoja", platos:["ensaladilla","coronation","tomate"]},
       {nombre:"Modo peques · 15:00", icon:"star", platos:["mac"]},
     ]},
-    {servicio:"Comida", hora:"", icon:"comida", nuevo:true, niveles:[
+    {servicio:"Comida", hora:"", icon:"comida", niveles:[
       {nombre:"Nivel 4 · Mar", icon:"pez", platos:["langostino","nori"]},
       {nombre:"Nivel 5 · Combo nigiri", icon:"nigiri", tag:"x2", platos:["salmonete","wagyu"]},
       {nombre:"Nivel 6 · Carnes", icon:"comida", platos:["cogollomiso","tartar","nacho"]},
       {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["canelon"]},
       {nombre:"Level up · postre", icon:"tarta", platos:["bizcocho"]},
     ]},
-    {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", nuevo:true, niveles:[],
+    {servicio:"Cócteles", hora:"tardeo", icon:"tardeo", niveles:[],
       // cada cóctel: id (dibujo, ver TRAGO), nombre, clase, texto, lleva, poder y stats de 0 a 5. firma:true = cóctel de la casa; bienvenida:true = copa de bienvenida
       cocteles:[
         {id:"ondarito", nombre:"Ondarito", clase:"Bebida ceremonial", firma:true, bienvenida:true,
@@ -559,12 +559,16 @@ const CONFIG = {
           texto:"El modo libre: tú eliges el alcohol, tú eliges el refresco y tú das las explicaciones mañana. Para quien lleva pidiendo lo mismo desde 2004 y no piensa cambiar ahora.",
           lleva:"Tu copa de siempre + tu refresco de siempre", poder:"«Ponme lo mío»", stats:[["Nostalgia",5],["Libertad",5],["Sorpresa",1]]},
       ]},
-    {servicio:"Cena", hora:"22h", icon:"cena", nuevo:true, niveles:[
+    {servicio:"Cena", hora:"22h", icon:"cena", niveles:[
       {nombre:"Nivel 7 · Abrir apetito", icon:"hoja", platos:["cogollomostaza","crema"]},
       {nombre:"Nivel 8 · Para entrar en calor", icon:"sarten", platos:["gnocchi"]},
       {nombre:"Nivel 9 · Combo", icon:"comida", tag:"x2", platos:["lomoalto","patatas"]},
       {nombre:"Jefe final", icon:"corona", tag:"boss", platos:["saam"]},
       {nombre:"Level up · postre", icon:"tarta", platos:["tarta"]},
+    ]},
+    {servicio:"Recena", hora:"02h", icon:"recena", nuevo:true, niveles:[
+      {nombre:"Nivel secreto · Lunes de Aguas", icon:"luna", platos:["hornazo"]},
+      {nombre:"El malo final de verdad", icon:"corona", tag:"boss", platos:["mixto"]},
     ]},
   ],
   // fichas de los platos: id (dibujo, ver PLATO y BOCADO), nombre, clase, texto, lleva, poder y stats de 0 a 5.
@@ -671,6 +675,14 @@ const CONFIG = {
       texto:"En casa se llama así, de Toti, y así se queda. La hace Clara, y tiene una misión: desaparecer antes de las 23:30, que luego vienen las uvas. Confiamos en vosotros.",
       lleva:"Queso y otros lácteos, huevos y una pizca de harina", avisos:[0,0,1,0,1], nota:"Solo lleva una pizca de harina de trigo, pero la lleva. Si eres celíaca, no es apta; si solo evitas el gluten, tú decides.",
       poder:"Guardar partida antes de las uvas", stats:[["Cremosidad",5],["Leyenda",5],["Tiempo restante",1]]},
+    hornazo:{nombre:"Hornazo de Salamanca", clase:"Reliquia del Tormes",
+      texto:"Salamanca, 1543. El príncipe Felipe, futuro Felipe II, visita la ciudad días antes de su boda, se escandaliza con tanta fiesta y ordena que, durante la Cuaresma, las prostitutas se marchen al otro lado del Tormes.\nDe vigilarlas allí, y de traerlas de vuelta, se encargaba el Padre Lucas. Para toda Salamanca, el Padre Putas.\nVolvían el Lunes de Aguas, una semana después del Lunes de Pascua. Los estudiantes las esperaban en la orilla con barcas adornadas, música, vino y comida de sobra, que ya tocaba romper el ayuno. De aquella fiesta queda la merienda en el campo, y el hornazo.\nEl nuestro ha venido desde Salamanca para cruzar contigo la última orilla: la de las dos de la mañana.",
+      lleva:"Masa de pan de trigo rellena de embutidos", avisos:[0,0,1,1,"?"], nota:"Lleva gluten y no hay versión sin él. ¿Alergia al huevo? Pregunta antes de comerlo.",
+      poder:"Levantar cualquier ayuno", stats:[["Historia",5],["Contundencia",5],["Cuaresma",0]]},
+    mixto:{nombre:"Sándwich mixto", clase:"El malo final. Este sí",
+      texto:"El canelón y el saam eran los jefes que te ponen para que te confíes. El malo final de verdad es este, y solo aparece si llegas en pie a las dos de la mañana.\nPan de Panic, pavo, emmental y mantequilla por fuera, a la sartén, hasta que cruje y el queso se rinde. No hay más ingredientes porque no hacen falta: es el verdadero umami, la cumbre de la gastronomía española.\nSi lo tienes en la mano, enhorabuena. Te has pasado el juego.",
+      lleva:"Pan de molde integral, pavo, queso emmental y mantequilla", avisos:[0,0,1,1,"?"], nota:"Lleva gluten y no hay versión sin él. ¿Alergia al huevo? Pregunta antes de comerlo.",
+      poder:"Desbloquear los créditos finales", stats:[["Umami",5],["Gloria",5],["Remordimientos",0]]},
   },
   // votación de las uvas: canal, quién presenta y un detalle. px = ancho de la imagen del voto (no cambiar ni repetir: así se cuentan)
   uvas: [
@@ -1067,6 +1079,28 @@ ICON.sarten=()=>oflat([
  "oyyyyyyyyo...",
  ".oyyyyyyo....",
  "..oooooo....."],{o:"#3a3a44",y:"#ffd06a",Y:"#f0a030",h:"#7a5232"});
+ICON.recena=()=>oflat([
+ ".....tt.....",
+ "....tTTt....",
+ "...tTTTTt...",
+ "..tTTTTTTt..",
+ ".tTTTTTTTTt.",
+ "tttttttttttt",
+ "yyyyyyyyyyyy",
+ "rryrrrryrrrr",
+ "bbybbbbbbybb",
+ "tttttttttttt"],{t:"#b8702c",T:"#f0b860",y:"#ffd84a",r:"#f08a9a",b:"#f8e4b8"});
+ICON.luna=()=>oflat([
+ "...yyyy...",
+ ".yyyy.....",
+ ".yyy....w.",
+ "yyy....www",
+ "yyy.....w.",
+ "yyy.......",
+ "yyyy.....y",
+ ".yyyy..yyy",
+ ".Yyyyyyyy.",
+ "...YYYY..."],{y:"#ffe070",Y:"#e0a830",w:"#ffffff"});
 ICON.misterio=()=>oflat([
  "yyyyyyyyyy",
  "yyyddddyyy",
@@ -1212,6 +1246,7 @@ const PLATO={
   cogollomiso:{tile:"#ffd9a0",fondo:"japon"}, tartar:{tile:"#d8c4b0",fondo:"bar"}, nacho:{tile:"#ffcf70",fondo:"desierto",hum:1}, canelon:{tile:"#e8d0a8",fondo:"cocina",hum:1}, bizcocho:{tile:"#f8c0d8",fondo:"dulce"},
   cogollomostaza:{tile:"#c8f0a8",fondo:"campo"}, crema:{tile:"#c4b4ec",fondo:"noche",hum:1}, gnocchi:{tile:"#f8b8a0",fondo:"cocina",hum:1},
   lomoalto:{tile:"#e0a8a0",fondo:"brasa",hum:1}, patatas:{tile:"#f8dc90",fondo:"brasa",hum:1}, saam:{tile:"#b8e0a0",fondo:"desierto",hum:1}, tarta:{tile:"#fbd0c0",fondo:"dulce"},
+  hornazo:{tile:"#f6d894",fondo:"salamanca",hum:1}, mixto:{tile:"#c8b0f4",fondo:"victoria",hum:1},
 };
 const tono=(b,o)=>mat(o||mezcla(b,"#140a10",.78),mezcla(b,"#2a0c10",.42),mezcla(b,"#401410",.2),b,mezcla(b,"#ffffff",.32),mezcla(b,"#ffffff",.68));
 const BOCADO={};
@@ -1294,6 +1329,16 @@ const BOCADO={};
     [...r.filter(([X,Y])=>Y<22),...pts("#4a86c8",[[13,29],[14,29],[18,30],[19,30],[23,30],[24,30],[28,30],[29,30],[33,29],[34,29]])])},
   saam:()=>S([...plato(32),[{p:[[1,20],[7,13],[14,17],[24,13],[34,17],[42,12],[47,19],[42,28],[30,32],[16,32],[5,27]]},HOJA_,"ho"],[{p:[[10,17],[20,10],[34,11],[40,18],[36,24],[22,27],[11,24]]},T("#8a3418"),"co"],[{p:[[13,17],[21,12],[33,13],[37,17],[30,18],[20,20]]},T("#c8602c"),"gl"]],
     [...pts("#e8408a",[[14,14],[15,13],[16,12],[17,12],[18,13],[19,14],[24,10],[25,9],[26,9],[27,10],[28,11],[33,15],[34,14],[35,14],[36,15],[37,16]]),...pts("#ffc0dc",[[16,13],[26,10],[35,15]]),...pts("#ffa860",[[19,17],[20,16],[21,16],[22,17],[23,18],[24,17],[25,16],[26,16],[27,17],[28,18],[29,17],[30,16]]),...pts("#fff0d0",[[22,13],[31,13],[15,20]]),...pts("#eef8c8",[[6,20],[7,22],[9,25],[24,30],[25,30],[38,27],[41,23]])]),
+  hornazo:()=>S([...plato(32),[{e:[23,21,21.5,11]},T("#b8661c","#4a2408"),"ba"],[{e:[23,18,21.5,11]},T("#e09a34","#5a2c0a"),"tp"],[{e:[23,17,17.6,8]},T("#eeb04a","#a8641c"),"in"],
+    [{p:[[25,19],[47,17],[46,27],[33,32]]},0],[{p:[[25,18],[33,27],[33,33],[25,24]]},T("#d8343a","#5a1408"),"f1"],[{p:[[25,18],[46,15.6],[46,21.6],[25,24]]},T("#c42c34","#5a1408"),"f2"]],
+    [...horn(),...pts("#fff4d8",[[28,22],[29,23],[28,23],[36,18],[37,18],[36,19],[37,19]]),...pts("#ffc02c",[[29,24],[38,18],[38,19]]),...pts("#ff9a8a",[[27,21],[31,27],[32,29],[30,20],[31,20],[41,18],[42,18],[34,21]]),...pts("#8a1418",[[26,22],[30,27],[32,21],[40,19],[43,18],[35,20]])]),
+  mixto:()=>S([...plato(32),
+    [{p:[[20,29],[33,6],[47,25],[47,30],[22,33]]},T("#9a5a24","#3a1c08"),"b1"],[{p:[[21,27],[33,5],[46,24]]},T("#e8a444","#5a2c0a"),"b2"],
+    [{p:[[1,24],[17,5],[31,22],[31,25],[1,27]]},T("#e8a444","#5a2c0a"),"a1"],
+    [{p:[[1,26],[31,24],[31,27],[1,29]]},T("#ffcf3a","#a8641c"),"q"],[{p:[[1,28.6],[31,26.6],[31,29],[1,31]]},T("#f49aa8","#8a3a4a"),"pv"],[{p:[[1,30.6],[31,28.6],[31,31],[2,33.4]]},T("#d8923a","#5a2c0a"),"a2"]],
+    [...pts("#a85a18",[[17,9],[14,13],[15,13],[20,13],[21,14],[10,17],[11,17],[17,17],[18,17],[24,18],[25,18],[7,21],[13,21],[14,21],[21,21],[33,9],[31,13],[35,13],[29,17],[37,18],[40,20],[34,21],[41,22]]),
+     ...pts("#ffe0a0",[[16,7],[13,11],[9,15],[6,19],[18,14],[12,18],[20,18],[33,7],[36,15],[38,20]]),
+     ...pts("#ffcf3a",[[5,29],[5,30],[6,29],[6,30],[6,31],[13,28],[14,28],[14,29],[14,30],[14,31],[14,32],[15,29],[15,30],[23,27],[24,27],[24,28],[24,29]]),...pts("#fff2b0",[[4,26],[5,26],[12,26],[13,26],[21,25],[22,25],[6,28],[14,27]])]),
   tarta:()=>S([...plato(32),[{p:[[3,15],[45,12],[45,26],[5,29]]},T("#fff0c4","#8a6430"),"ta"],[{p:[[4,26],[45,23],[45,28],[5,31]]},T("#c08040"),"ba"],[{p:[[2,15],[32,4],[41,6],[46,10],[46,13],[3,17]]},T("#a85c20"),"to"],[{p:[[14,18],[24,17.4],[25,27],[22,30],[19,26],[16,27]]},T("#fff8dc","#d8b070"),"cr"]],
     [...pts("#6a3410",[[15,12],[20,10],[21,10],[28,7],[33,6],[38,8],[40,10],[30,11],[24,12]]),...pts("#ffffff",[[17,19],[17,20],[20,27],[8,19],[36,16]]),...pts("#f0c878",[[30,19],[35,21],[40,17],[10,22],[28,22]])]),
  });
@@ -1306,6 +1351,11 @@ const BOCADO={};
    const w=Math.asin(u)/Math.PI*4+4,f=w-Math.floor(w),d=((x+y)&1)*.12,t=Math.max(0,Math.min(1,(v+.75)/1.25+d+(f<.5?.06:-.06)));let c=mezcla("#3f6a2a","#e2492c",Math.round(t*5)/5);
    c=f<.1?mezcla(c,"#1c1408",.55):f>.16&&f<.42?mezcla(c,"#fff0c0",.24-(v>0?.1:0)):f>.8?mezcla(c,"#2a0c08",.28):c;r.push([x,y,c])}
   return[...r,...pts("#244a1c",[[17,6],[17,7],[16,8],[17,8],[18,8],[14,9],[15,9],[19,9],[20,9],[13,10],[21,10],[17,9],[17,10],[12,9],[22,9]]),...pts("#7ab04a",[[16,7],[18,7],[16,9],[18,9]])]}
+ // hornazo: enrejado de masa, borde repulgado y brillo de huevo
+ function horn(){const r=[],cx=23,cy=17;for(let y=7;y<28;y++)for(let x=3;x<44;x++){const u=(x+.5-cx)/16.6,v=(y+.5-cy)/7.4,cu=x>=25&&y>=18-(x-25)*.12;if(cu)continue;
+   if(u*u+v*v<1){const p=((x+y*2)%12+12)%12,q=((x-y*2)%12+12)%12;if(p<2||q<2)r.push([x,y,p===0||q===0?"#ffdc8a":"#c47a24"])}}
+  for(let i=0;i<34;i++){const a=i/34*Math.PI*2,x=Math.round(cx+Math.cos(a)*19.4),y=Math.round(18+Math.sin(a)*9.4);if(!(x>=24&&y>=17))r.push([x,y,i%2?"#8a4a14":"#ffd890"])}
+  return r}
  function cog(){return[...plato(31),[{p:[[3,24],[8,13],[20,7],[33,7],[44,12],[46,18],[40,25],[24,30],[8,29]]},T("#6cc040"),"h1"],[{p:[[5,24],[11,15],[22,10],[34,11],[42,16],[36,22],[22,27],[9,27]]},T("#a4dc60"),"h2"],[{p:[[6,25],[16,18],[28,15],[36,17],[28,21],[16,26]]},T("#e4f4a8"),"h3"],[{p:[[2,25],[9,22],[12,26],[5,30]]},T("#fff8d8","#7a8a4a"),"tr"]]}
  function cogd(){return pts("#4a9a2c",[[38,12],[39,13],[41,15],[33,9],[29,9],[24,9],[18,11],[37,22],[30,25]])}
 }
@@ -1314,7 +1364,7 @@ function bocado(id){return bocadoCache[id]||(bocadoCache[id]=BOCADO[id]())}
 const FONDO={
   nieve:["#5a86c0","#80a8d8","#acccea","#dcecf6"],bar:["#f4e2b8","#f0d8a4","#e8ca90","#dfba7c"],campo:["#5ab4ec","#8accf0","#bce4f0","#f4f0c0"],cocina:["#f0b088","#eca078","#e08c68","#cc7858"],
   mar:["#48a8e0","#78c4ec","#a8dcf0","#e0f4f0"],palacio:["#5a2478","#a03c8c","#e06c80","#ffb070"],peques:["#5a4ae0","#7a6cf4","#9c90fc","#c4b8ff"],japon:["#f8c4c0","#fad4c8","#fce4d4","#fff4e4"],
-  salamanca:["#4a7ccc","#7aa8dc","#f0c49c","#ffd880"],desierto:["#7a2c6a","#c84c5c","#f48048","#ffc45c"],dulce:["#ff9cc8","#ffb4d4","#ffcce0","#ffe8ec"],noche:["#0e1030","#1c1c50","#342870","#5a3c8c"],brasa:["#180a10","#3a1014","#6e1c14","#b83c14"],
+  salamanca:["#4a7ccc","#7aa8dc","#f0c49c","#ffd880"],desierto:["#7a2c6a","#c84c5c","#f48048","#ffc45c"],dulce:["#ff9cc8","#ffb4d4","#ffcce0","#ffe8ec"],noche:["#0e1030","#1c1c50","#342870","#5a3c8c"],victoria:["#1a1040","#2a1860","#4a2488","#7a34a0"],brasa:["#180a10","#3a1014","#6e1c14","#b83c14"],
 };
 function escenaPlato(cv,id,f){
   const g=cv.getContext("2d"),w=cv.width,h=cv.height,P=PLATO[id],C=FONDO[P.fondo],suelo=48;
@@ -1344,6 +1394,11 @@ function escenaPlato(cv,id,f){
      pin(6,15,4);pin(21,15,4);b(9,13,11,5,P1);b(9,13,2,5,P4);b(12,14,2,4,"#5a3414");b(16,14,2,4,"#5a3414");disco(14,12,4,P2);b(12,9,2,4,P4);b(13,4,3,5,P1);b(14,1,1,3,P3);
      b(82,27,24,21,P1);b(82,27,24,1,P4);for(let x=84;x<106;x+=5)b(x,33,2,6,"#5a3414");pin(81,24,8);pin(105,24,8);
      disco(94,20,9,P2);disco(92,19,6,P1);b(84,21,21,7,P1);b(84,21,21,1,P3);for(let x=86;x<104;x+=4)b(x,23,2,4,"#5a3414");for(const x of[90,94,98])b(x,13,1,8,P3);b(92,7,5,5,P1);b(93,8,1,3,"#5a3414");b(95,8,1,3,"#5a3414");b(93,5,3,2,P2);b(94,1,1,4,P3)},
+   victoria(){ // rayos dorados que giran, fuegos artificiales y confeti: partida ganada
+     for(let y=0;y<suelo;y++)for(let x=0;x<w;x++){const a=Math.atan2(y-32,x-56)+f*.025;if(Math.floor(a/Math.PI*9+40)&1&&((x+y)&1||Math.hypot(x-56,y-32)<30))b(x,y,1,1,"#e8a020")}
+     disco(56,32,17,"#ffd84a");disco(56,32,14,"#fff0a8");
+     [[16,13,"#ff6a8a"],[96,12,"#6ae0ff"],[34,8,"#9aff8a"]].forEach(([x,y,c],i)=>{const k=(f+i*5)%14;if(k<9)for(let a=0;a<8;a++){const q=a*Math.PI/4;b(x+Math.cos(q)*k,y+Math.sin(q)*k*.9,k>6?1:2,k>6?1:2,c)}});
+     for(let i=0;i<26;i++)b((i*31+Math.sin((f+i)*.25)*2+w)%w,(i*13+f*(.7+i%3*.3))%suelo,2,1,["#ff5a5a","#ffd84a","#6ae0ff","#9aff8a","#ffffff"][i%5])},
    palacio(){disco(56,30,16,"#ffd890");const cup=(x,y,r,c)=>{disco(x,y,r,c);b(x-r,y,r*2+1,suelo-y,c);b(x,y-r-4,1,5,c)};cup(16,30,8,"#4a1c58");cup(96,30,8,"#4a1c58");cup(34,38,5,"#5e2468");cup(78,38,5,"#5e2468");for(const x of[12,17,92,97])b(x,36,3,6,(f>>3)%4?"#ffd84a":"#c8902c");for(let i=0;i<14;i++)if((f+i*3)%14>2)b((i*37+11)%w,(i*13+3)%20,1,1,"#ffffff")},
    peques(){for(let x=0;x<w;x+=16){b(x,40,15,8,"#c8602c");b(x,40,15,1,"#f4a060");b(x+7,40,1,8,"#7a2c10")}[[10,16],[26,10],[82,10],[98,16]].forEach(([x,y],i)=>{const a=[6,4,1,4][((f>>1)+i)%4];b(x+3-a/2,y,a,8,"#ffd23a");b(x+3-a/2,y,1,8,"#fff4b0")});nube(deriva(.3),28,"#ffffff")},
    japon(){disco(80,18,13,"#e8453a");monte(26,14,.95,"#7a94c0");for(let y=14;y<21;y++)b(26-(y-14),y,(y-14)*2+1,1,"#ffffff");loma(43,2,.12,0,"#5a9a6c");b(86,22,3,26,"#a82420");b(103,22,3,26,"#a82420");b(82,19,28,3,"#a82420");b(84,26,24,2,"#a82420");for(let i=0;i<16;i++)b((i*29+f*.7)%w,(i*19+f*.5+Math.sin((f+i*9)*.15)*3+suelo)%suelo,2,1,i%2?"#ff8ab0":"#ffb8d0")},
@@ -1548,13 +1603,13 @@ const AVISOS=[["pez","Pescado"],["gamba","Marisco"],["trigo","Gluten"],["carne",
    const m=document.querySelector('[data-open="menu"]');m.insertAdjacentHTML("beforeend",'<span class="nuevo">¡NUEVO!</span>');
   }
  }}
-/* phases path: aperitivo → comida → tardeo → cena → uvas → fiesta */
+/* phases path: aperitivo → comida → tardeo → cena → uvas → fiesta → recena */
 {const ruta=document.getElementById("ruta");
  CONFIG.fases.forEach(([ico,name,hr],i)=>{const li=document.createElement("li");const n=document.createElement("div");n.className="node";
    n.appendChild(nodeFrame());n.appendChild(iconImg(ico));li.appendChild(n);
    const l=document.createElement("span");l.className="lbl";l.textContent=name;li.appendChild(l);
    if(hr){const h=document.createElement("span");h.className="hr";h.textContent=hr;li.appendChild(h)}
-   // pulsar una fase: aperitivo, comida, tardeo y cena abren el Menú en su pestaña; uvas, la votación; fiesta, la Playlist
+   // pulsar una fase: aperitivo, comida, tardeo, cena y recena abren el Menú en su pestaña; uvas, la votación; fiesta, la Playlist
    const t=CONFIG.menu?CONFIG.menu.findIndex(s=>s.icon===ico):-1;
    const dest=t>=0?"menu":ico==="uvas"?"uvas":ico==="fiesta"?"playlist":null;
    if(dest){
