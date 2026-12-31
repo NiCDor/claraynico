@@ -498,7 +498,7 @@
   <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.72</div>
+  <div class="ver" id="ver">v1.73</div>
 </div>
 
 <script>
@@ -624,7 +624,7 @@ const CONFIG = {
       lleva:"Salmonete, arroz de sushi, vinagre de arroz, wasabi, soja sin gluten, sirope de yuzu (yuzu y azúcar) y sal en escamas", avisos:[1,0,0,0,0], nota:"La soja de los nigiris es sin gluten.",
       poder:"Aliento de dragón", stats:[["Fuego",5],["Mar",5],["Timidez",0]]},
     wagyu:{nombre:"Nigiri de wagyu", clase:"Leyenda de cinco estrellas",
-      texto:"Wagyu japonés A5, el nivel máximo del juego. Veinte segundos de sartén por un solo lado, sal y poco más, porque taparlo sería una falta de educación. Hay uno por persona. Cierra los ojos.",
+      texto:"Wagyu japonés A5, el nivel máximo del juego. Un golpe de soplete ya montado sobre el arroz, sal y poco más, porque taparlo sería una falta de educación. Hay uno por persona. Cierra los ojos.",
       lleva:"Wagyu japonés A5, arroz de sushi, vinagre de arroz y sal en escamas", avisos:[0,0,0,1,0], nota:"Se le puede poner soja, y es sin gluten. No lleva pescado, pero se monta al lado del salmonete: si tienes alergia, avisa antes en cocina.",
       poder:"Dejarte sin palabras (literal)", stats:[["Se deshace",5],["Lujo",5],["Repetir",0]]},
     cogollomiso:{nombre:"Cogollo de miso y naranja", clase:"Sanador del grupo",
@@ -632,8 +632,8 @@ const CONFIG = {
       lleva:"Cogollo, miso blanco, naranja, vinagre de arroz, aceite de girasol y de sésamo, queso comté y sésamo umeboshi", avisos:[1,0,0,0,0], nota:"Ojo: el sésamo umeboshi, el rosa de encima, lleva salsa de anchoa. Con alergia al pescado, no lo cojas de la bandeja: pide en cocina uno sin ese sésamo.",
       poder:"Restaurar la barra de vida", stats:[["Frescor",5],["Crujido",5],["Culpa",0]]},
     tartar:{nombre:"Steak tartar", clase:"Bárbaro refinado",
-      texto:"Picaña de ternera cortada a cuchillo esa misma mañana y aliñada en el último minuto. Cebolla roja, pepinillo agridulce y el punto justo de Tabasco. Salvaje por dentro, educadísimo por fuera.",
-      lleva:"Ternera cruda, cebolla roja, pepinillo agridulce, yema pasteurizada, mostaza de Dijon, soja sin gluten, Tabasco, aceite de oliva y pan pergamino", avisos:[0,0,1,1,1], nota:"El gluten está en el pan. ¿Celíaca o sin gluten? No cojas de la bandeja: pide el tuyo en tosta especial sin gluten. Pregunta en cocina.",
+      texto:"Picaña de añojo de Cárnico, cortada a cuchillo esa misma mañana y aliñada en el último minuto. Cebolla roja, pepinillo agridulce y el punto justo de Tabasco. Salvaje por dentro, educadísimo por fuera.",
+      lleva:"Picaña de añojo cruda (vacuno), cebolla roja, pepinillo agridulce, yema pasteurizada, mostaza de Dijon, soja sin gluten, Tabasco, aceite de oliva y pan pergamino", avisos:[0,0,1,1,1], nota:"El gluten está en el pan. ¿Celíaca o sin gluten? No cojas de la bandeja: pide el tuyo en tosta especial sin gluten. Pregunta en cocina.",
       poder:"Rugir por dentro", stats:[["Cuchillo",5],["Carácter",5],["Cocción",0]]},
     nacho:{nombre:"Nacho con rabo de toro", clase:"Mestizo de dos mundos",
       texto:"Córdoba y México se encuentran en un totopo. Rabo de toro guisado con vino tinto hasta que se deshace solo, y una rodaja de jalapeño para que no te duermas. Cómetelo rápido, que el totopo tiene los minutos contados.",
@@ -641,7 +641,7 @@ const CONFIG = {
       poder:"Olé y ándale en el mismo bocado", stats:[["Melosidad",5],["Picante",3],["Elegancia al comerlo",1]]},
     canelon:{nombre:"Canelón", clase:"Jefe final de la comida",
       texto:"Receta de Carme Ruscalleda en tamaño mini. Tres carnes asadas durante más de dos horas, bechamel sedosa y queso gratinado. Llega en su propia cucharita, recién salido del horno. Cuando creas que ya no puedes más, aparece él.",
-      lleva:"Pollo, cerdo y ternera asados, verduras, miga de pan, nata, leche, harina, mantequilla, placa de canelón, emmental y parmesano", avisos:[0,0,1,1,0], nota:"Lleva gluten y no hay versión sin él. La cucharita sale caliente: cuidado.",
+      lleva:"Pollo, cerdo y ternera asados, verduras, miga de pan, nata, leche, harina, mantequilla, un toque de vino fino, placa de canelón, emmental y parmesano", avisos:[0,0,1,1,0], nota:"Lleva gluten y no hay versión sin él. La cucharita sale caliente: cuidado.",
       poder:"Golpe crítico de bechamel", stats:[["Contundencia",5],["Mimo",5],["Hueco para el postre",1]]},
     bizcocho:{nombre:"Bizcocho de chocolate de Clara", clase:"Hechizo de la anfitriona",
       texto:"Aquí Nico no toca nada. Lo hace Clara, con su receta y sus reglas. Tú pon la mano, di gracias y no preguntes cuántas calorías tiene, porque no te las va a decir.",
@@ -659,9 +659,9 @@ const CONFIG = {
       texto:"Hechos a mano, de calabaza, zanahoria y patata asadas. Van en cucharita con una salsa cremosa de tomate. Es uno por persona: mastícalo como si te fueran a hacer un examen.",
       lleva:"Patata, calabaza, zanahoria, harina de trigo, yema de huevo, parmesano, nuez moscada, cebolla, ajo, tomate, vino, caldo de pollo y nata", avisos:[0,0,1,1,1], nota:"Llevan harina de trigo y no hay versión sin gluten. La salsa lleva un poco de caldo de pollo.",
       poder:"Sacar tu lado italiano", stats:[["Ternura",5],["Artesanía",5],["Cantidad",1]]},
-    lomoalto:{nombre:"Lomo alto", clase:"Guerrero de la brasa", estrella:true,
-      texto:"Horno muy suave, sonda dentro y, al final, treinta segundos por lado a fuego máximo. Se corta finísimo y sale volando a la mesa. Hay trozos más hechos y menos hechos: elige bando.",
-      lleva:"Lomo alto de vacuno y sal. Se acompaña con pan", avisos:[0,0,0,1,0], nota:"La carne no lleva gluten; el pan que la acompaña, sí.",
+    lomoalto:{nombre:"Ojo de bife Hereford", clase:"Guerrero de la brasa", estrella:true,
+      texto:"Ojo de bife Hereford, de Cárnico. Horno muy suave, sonda dentro y, al final, treinta segundos por lado a fuego máximo. Se corta finísimo y sale volando a la mesa. Hay trozos más hechos y menos hechos: elige bando.",
+      lleva:"Ojo de bife Hereford (lomo alto de vacuno) de Cárnico y sal. Se acompaña con pan", avisos:[0,0,0,1,0], nota:"La carne no lleva gluten; el pan que la acompaña, sí.",
       poder:"Silenciar a los que decían que ya no podían más", stats:[["Jugosidad",5],["Fuerza",5],["Cubiertos",0]]},
     patatas:{nombre:"Patatas fritas", clase:"Compañero inseparable",
       texto:"Cocidas, fritas, congeladas y vueltas a freír. Dos semanas de vida interior para llegar a tu mano crujientes por fuera y como puré por dentro. Van en fuente y se cogen con los dedos. No se comparten: se pelean.",
@@ -669,7 +669,7 @@ const CONFIG = {
       poder:"Aparecer en tu mano sin que te des cuenta", stats:[["Crujido",5],["Adicción",5],["Las que sobran",0]]},
     saam:{nombre:"Saam de costilla con chipotle", clase:"Jefe final de la noche",
       texto:"Dieciocho horas a fuego lentísimo para que la costilla se rinda. Luego glaseado, mayonesa de chipotle y cebolla encurtida, todo envuelto en una hoja de cogollo. Se come con la mano, y la hoja hace de guante: ni te manchas. Como toda la cena, vamos. A estas horas, los tenedores ya han pedido el finiquito.",
-      lleva:"Costilla de cerdo Duroc, su salsa reducida, mayonesa de chipotle, cebolla roja encurtida y hoja de cogollo", avisos:[0,0,0,1,1], nota:"La salsa no lleva soja. El huevo es el de la mayonesa.",
+      lleva:"Costilla de cerdo Duroc, su salsa reducida con caldo de huesos, mayonesa de chipotle, cebolla roja encurtida y hoja de cogollo", avisos:[0,0,0,1,1], nota:"La salsa no lleva soja. El huevo es el de la mayonesa.",
       poder:"Combo final de dieciocho horas", stats:[["Ternura",5],["Humo",4],["Prisa",0]]},
     tarta:{nombre:"Tarta de queso de Toti", clase:"Última pantalla",
       texto:"En casa se llama así, de Toti, y así se queda. La hace Clara, y tiene una misión: desaparecer antes de las 23:30, que luego vienen las uvas. Confiamos en vosotros.",
