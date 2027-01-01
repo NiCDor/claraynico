@@ -322,6 +322,9 @@
        font-family:"Press Start 2P",monospace;font-size:13px;text-shadow:2px 2px 0 #a24500;
        box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),inset -4px -4px 0 #c25400}
   .btn:hover,.btn:focus-visible{background:#ffa53d}
+  .btn.foto{position:relative;background:#16843a;text-shadow:2px 2px 0 #0a4a1e;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),inset -4px -4px 0 #0d5f28}
+  .btn.foto:hover,.btn.foto:focus-visible{background:var(--yellow);color:var(--ink);text-shadow:none}
+  .btn.foto .nuevo{right:-16px;top:-13px}
   .close{all:unset;cursor:pointer;position:absolute;top:10px;right:14px;z-index:3;font-family:"Press Start 2P",monospace;font-size:14px;padding:6px}
   .close:hover,.close:focus-visible{color:var(--red)}
   
@@ -388,6 +391,37 @@
   }
   @media (max-width:380px){.m-tabs{gap:5px;margin-inline:0}.m-tabs button{padding-inline:0;letter-spacing:-.4px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  /* ---------- pantalla final (v1.74) ---------- */
+  .fin{box-sizing:border-box;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:4px solid var(--ink);outline:4px solid var(--yellow);
+     background:#e4e4da;color:var(--ink);overflow:hidden;font-family:"Pixelify Sans","VT323",monospace;font-variant-ligatures:none}
+  .fin[open]{display:flex;flex-direction:column;animation:popin .24s steps(4)}
+  .fin::backdrop{background:rgba(20,18,50,.72)}
+  .fin-in{position:relative;overflow:auto;overscroll-behavior:contain;padding:20px 20px 18px;text-align:center}
+  .fin .close{top:8px;right:8px;z-index:4;width:32px;height:32px;box-sizing:border-box;padding:0;display:grid;place-items:center;background:#e4e4da}
+  .fin p{margin:0}
+  .fin-k{font-family:"Press Start 2P",monospace;font-size:clamp(9px,2.6vw,14px);line-height:1.5;color:var(--purple);white-space:nowrap;animation:plt 1s steps(1) infinite}
+  .fin h2{margin:.65em 0 .5em;font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(17px,5.3vw,29px);line-height:1.35;color:var(--red);outline:none}
+  .fin-n{display:block;font-size:1.45em;line-height:1.2;color:var(--orange);text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),4px 4px 0 #0003}
+  .fin-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fin-p{font-size:clamp(18px,4.8vw,22px);line-height:1.25;text-wrap:balance}
+  .fin-l{list-style:none;margin:14px 0 0;padding:8px 12px;background:var(--ink);color:#fff;text-align:left;font-size:clamp(16px,4.3vw,19px);line-height:1.2}
+  .fin-l li{display:flex;align-items:center;gap:10px;padding:3px 0}
+  .fin-l img.px{width:22px;flex:none}
+  .fin-l b{margin-left:auto;flex:none;font-family:"Press Start 2P",monospace;font-size:.62em;font-weight:400;color:var(--yellow)}
+  .fin[open] .fin-l li{animation:finli .01s steps(1) both;animation-delay:calc(.35s + var(--i)*.22s)}
+  @keyframes finli{from{opacity:0}to{opacity:1}}
+  .fin .fin-tot{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--yellow);font-family:"Press Start 2P",monospace;font-size:clamp(10px,2.9vw,13px);line-height:1.3}
+  .fin-tot b{font-weight:400;color:var(--red)}
+  .fin-m{margin-top:16px;font-size:clamp(17px,4.5vw,20px);line-height:1.25}
+  .fin-m p b{color:var(--red);font-weight:500}
+  .fin .fin-mt{margin-bottom:.4em;font-family:"Press Start 2P",monospace;font-size:clamp(11px,3.2vw,15px);color:var(--purple)}
+  .fin .btn{margin:14px 4px 6px}
+  .fin .fin-f{margin-top:10px;font-size:clamp(17px,4.5vw,20px);line-height:1.25}
+  .fin-f span{color:var(--red)}
+  .fin-conf{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+  .fin-conf i{position:absolute;top:-12px;width:8px;height:8px;animation:finconf 2.6s steps(26) both}
+  @keyframes finconf{to{transform:translate(var(--dx),105vh)}}
+  @media (prefers-reduced-motion:reduce){.fin-conf{display:none}}
 </style>
 </head>
 <body>
@@ -410,7 +444,7 @@
       <h1>TODOVIEJA<span class="yr">2026</span></h1>
       <p class="sub a">EMPIEZA LA AVENTURA...</p>
       <p class="sub b">31 DIC · DESDE LAS 14H!</p>
-      <button class="btn cta" id="cta">▶ CONFIRMA ASISTENCIA</button>
+      <button class="btn cta foto" id="cta">▶ SUBE TUS FOTOS<span class="nuevo" aria-hidden="true">¡NUEVO!</span></button>
     </section>
 
     <aside class="right">
@@ -464,7 +498,7 @@
 
         <section class="sec" data-sec="bitacora">
           <h2>Fotos</h2>
-          <p>Las capturas de la partida: <b>sube tus fotos</b> del día y mira las de los demás.</p>
+          <p>La partida ha terminado, pero falta el álbum: <b>sube tus fotos</b> de la noche y mira las de los demás.</p>
           <div id="gal-up"></div>
           <div class="gal" id="gal"></div>
         </section>
@@ -482,24 +516,35 @@
             <dd>Escríbenos a Clara o a Nico.</dd>
           </dl>
         </section>
-
-        <section class="sec" data-sec="rsvp">
-          <h2>Confirma asistencia</h2>
-          <p>¿Te unes a la partida?</p>
-          <p class="big">Contacta con Clara y Nico</p>
-          <p>y te apuntamos al equipo. Dinos a qué fases vienes: aperitivo, comida, tardeo, cena, uvas, fiesta o recena.</p>
-          <p>Y recuerda: <b>sólo hielo</b>.</p>
-        </section>
         </div>
       </div>
     </aside>
   </div>
 
-  <button class="bubble rsvp" id="rsvp">Confirma<br>asistencia<span class="bang-b" aria-hidden="true">!</span></button>
+  <button class="bubble rsvp" id="rsvp">¡Un millón<br>de gracias!<span class="bang-b" aria-hidden="true">!</span></button>
   <div class="burst wow" id="wow"></div>
   <div class="burst bang" id="bang"></div>
-  <div class="ver" id="ver">v1.73</div>
+  <div class="ver" id="ver">v1.74</div>
 </div>
+
+<!-- v1.74: pantalla final de agradecimiento. Sale al entrar y al pulsar el bocadillo; textos aquí, logros en CONFIG.logros -->
+<dialog class="fin" id="fin" aria-labelledby="fin-t">
+  <div class="fin-conf" id="fin-conf" aria-hidden="true"></div>
+  <button class="close" id="fin-x" aria-label="Cerrar">X</button>
+  <div class="fin-in">
+    <p class="fin-k">★ PARTIDA COMPLETADA ★</p>
+    <h2 id="fin-t" tabindex="-1"><span class="fin-n" id="fin-n" aria-hidden="true">1.000.000</span><span class="fin-vh">Un millón</span> DE GRACIAS</h2>
+    <p class="fin-p">Por venir, por darlo todo y por compartir con nosotros una noche tan importante.</p>
+    <ul class="fin-l" id="fin-l"></ul>
+    <p class="fin-tot"><span>TOTAL</span><b>100 % + BONUS</b></p>
+    <div class="fin-m">
+      <p class="fin-mt">TE FALTA UN LOGRO</p>
+      <p>¿Tienes fotos de la noche? <b>Súbelas</b>, que queremos verlas todas. También la que sales con los ojos cerrados.</p>
+      <button class="btn foto" id="fin-fotos">▶ SUBIR FOTOS</button>
+    </div>
+    <p class="fin-f">¡Feliz 2027!<br>Clara, Nico y Laika <span aria-hidden="true">♥</span></p>
+  </div>
+</dialog>
 
 <script>
 /* =====================================================================
@@ -700,7 +745,8 @@ const CONFIG = {
   cloudName: "zwyod1yq",
   uploadPreset: "todovieja2026",
   photoTag: "todovieja2026",
-  rsvpUrl: "",         // p.ej. un Google Form o "https://wa.me/34600000000?text=Me%20apunto%20a%20TODOVIEJA%202026"
+  // logros de la pantalla final (icono, texto, marcador). Platos, cócteles y jefes salen del menú: si cambia, cambiar aquí
+  logros: [["fiesta","Fases superadas","7/7"],["sarten","Platos desbloqueados","27/27"],["tardeo","Cócteles de la carta","8/8"],["corona","Jefes finales","3/3"],["luna","Nivel secreto: recena","¡SÍ!"],["star","Extras y bonus","TODOS"]],
 };
 
 /* =====================================================================
@@ -1756,13 +1802,33 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   inv.addEventListener("click",()=>{hoverOpen=false});
 }
 document.getElementById("panel-close").addEventListener("click",closePanel);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&current)closePanel()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&current&&!fin.open)closePanel()});
 document.addEventListener("click",e=>{if(current&&!inv.contains(e.target)&&!e.target.closest("#rsvp,#cta"))closePanel()});
 new ResizeObserver(()=>{if(!inv.hidden)drawInv()}).observe(inv);
 {const r=document.getElementById("rsvp");["mouseenter","focus"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=true;drawBubble(true)}));["mouseleave","blur"].forEach(e=>r.addEventListener(e,()=>{rsvpHot=false;drawBubble(false)}))}
-document.getElementById("cta").addEventListener("click",e=>{e.stopPropagation();openSec("rsvp")});
-document.getElementById("rsvp").addEventListener("click",e=>{e.stopPropagation();if(CONFIG.rsvpUrl)window.open(CONFIG.rsvpUrl,"_blank","noopener");else openSec("rsvp")});
-{const h=location.hash.slice(1);if(h&&inv.querySelector(`.sec[data-sec="${CSS.escape(h)}"]`))openSec(h)}
+document.getElementById("cta").addEventListener("click",e=>{e.stopPropagation();openSec("bitacora")});
+document.getElementById("rsvp").addEventListener("click",e=>{e.stopPropagation();openFin(true)});
+/* ---------- pantalla final de agradecimiento (v1.74) ---------- */
+const fin=document.getElementById("fin"),finN=document.getElementById("fin-n");let finT=0;
+CONFIG.logros.forEach(([ic,t,v],i)=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b");li.style.setProperty("--i",i);a.textContent=t;b.textContent=v;li.append(iconImg(ic),a,b);document.getElementById("fin-l").appendChild(li)});
+function openFin(snd){
+  if(fin.open||!fin.showModal)return;
+  if(current)closePanel();
+  fin.showModal();fin.querySelector(".fin-in").scrollTop=0;document.getElementById("fin-t").focus({preventScroll:true});
+  const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,"."),quiet=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  clearInterval(finT);finN.textContent=fmt(1000000);
+  if(!quiet){ // marcador que sube hasta el millón + confeti
+    let k=0;finN.textContent="0";finT=setInterval(()=>{k++;const q=k/28;finN.textContent=fmt(q>=1?1000000:Math.round(1000000*q*q/7777)*7777);if(q>=1)clearInterval(finT)},50);
+    const C=["#ff8c1a","#ffd84a","#e0262b","#4b2f9a","#8ee6ee"],box=document.getElementById("fin-conf");
+    box.replaceChildren(...Array.from({length:36},(_,i)=>{const d=document.createElement("i");d.style.cssText=`left:${(i*37+11)%100}%;background:${C[i%5]};animation-delay:${((i*29)%40)/20}s;--dx:${(i*53)%60-30}px`;return d}))}
+  if(snd)try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+    [[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(([f,t],i)=>tone("square",f,f,t,i===5?.45:.11,.14,3000))}catch(e){}
+}
+document.getElementById("fin-x").addEventListener("click",()=>fin.close());
+document.getElementById("fin-fotos").addEventListener("click",e=>{e.stopPropagation();fin.close();openSec("bitacora")});
+fin.addEventListener("click",e=>{e.stopPropagation();if(e.target===fin)fin.close()});
+fin.addEventListener("close",()=>clearInterval(finT));
+{const h=location.hash.slice(1);if(h&&inv.querySelector(`.sec[data-sec="${CSS.escape(h)}"]`))openSec(h);else openFin()}
 
 const FS={
   dog:{pal:{"o": "#1c1c20", "g": "#55555b", "G": "#6a6a72", "h": "#3a3a40", "D": "#2e2e33", "k": "#0a0a0c", "t": "#ee7080", "p": "#c87880"},rows:[".........o...o..............", "........oho.ogo.............", ".......ohhooggo.............", "......ohhhoopgo.............", "......ohhhogpgo.............", "....oohhhhoppgo.............", "...oGGggggggggo.............", ".ooGgggggggggo............o.", "oGGgggkggggggo...........oGo", "okggggggggggggo.........oggo", "oggggggggggggo..........ogo.", ".ottggggggggo..........oggo.", "..otooooggggoooooooooooggo..", "...o...oggggGGGGGGGGGGGggo..", "......oggggggggggggggggggo..", ".....ogggggggggggggggggggo..", ".....ogggggggggggggggggggo..", "......oggggggggggggggggggo..", "......ohggggggggggggggghgo..", "......ohggohgoooooohggohgo..", "......ohggohgo....ohggohgo..", "......ohggohgo....ohggohgo..", "......ohggohgo....oohgohgo..", ".....ohhggohgo...ohhggohgo..", "......oooo.oo.....oooo.oo..."]},
@@ -2150,7 +2216,7 @@ function speak(id){
   if(id==="chick")L.thug=/Na na/.test(txt)?{t0:performance.now(),end:performance.now()+2600}:null;
   if(id==="clara")L.flam=/Soria/.test(txt)?performance.now()+2600:0;
   if(id==="nico"){L.foil=/ovni/i.test(txt)?performance.now()+2000:0;L.ufoT0=performance.now();
-    // hueco de cielo libre: en móvil entre el botón de confirmar y las fases; en ordenador entre el "wow" y la roca
+    // hueco de cielo libre: en móvil entre el botón de las fotos y las fases; en ordenador entre el "wow" y la roca
     const st=stage.getBoundingClientRect(),cta=document.getElementById("cta").getBoundingClientRect(),fs=document.getElementById("fases").getBoundingClientRect();
     L.ufoPos=L.narrow?[Math.round(W*0.6),Math.round(((cta.bottom-st.top)+(fs.top-st.top))/2/P)-4]:[hb.x-25,L.groundY-70]}
   let el=document.getElementById("say-"+id);
